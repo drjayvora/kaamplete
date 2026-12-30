@@ -443,3 +443,5 @@ section{padding-block:clamp(76px,9.5vw,144px)}
 footer .wrap{padding-block:64px 28px}
 .trap{position:absolute;left:-9999px}
 @media(max-width:700px){.bento>li,.bento .big{padding:28px 24px}.posts{gap:52px}.next{padding:28px 22px}.vow,.how ol{gap:36px}.svc .wrap{gap:36px}.svc .txt>p{font-size:19px}}
+
+.wa{gap:10px;margin-top:28px;min-height:52px;background:#0c7a43}.wa:hover{background:#0a6939}.wa svg{width:22px;height:22px;fill:currentColor}
