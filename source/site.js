@@ -16,11 +16,13 @@ d.addEventListener('click',e=>{if(!has.contains(e.target))open(false)});
 $$('header nav a').forEach(a=>a.addEventListener('click',shut));
 wide.addEventListener('change',shut);
 // step-by-step flows
-const step=(p,k)=>{const n=+p.dataset.n;p.dataset.step=k;$$('[data-at]',p).forEach(x=>x.classList.toggle('on',+x.dataset.at<=k));
+const step=(p,k)=>{const n=+p.dataset.n;p.dataset.step=k;$$('[data-at]',p).forEach(x=>{const a=+x.dataset.at;x.classList.toggle('on',a<=k);x.classList.toggle('now',a===k&&k<n)});
  $$('.rail4 li',p).forEach(x=>x.classList.toggle('past',+x.dataset.at<k));p.classList.toggle('fin',k>=n)};
-const play=p=>{clearInterval(p.t);if(still)return step(p,+p.dataset.n);step(p,0);let k=0;p.t=setInterval(()=>{step(p,++k);if(k>=+p.dataset.n)clearInterval(p.t)},950)};
+// a flow never starts empty: step one is already lit when it comes into view
+const first=p=>Math.min(1,+p.dataset.n-1);
+const play=p=>{clearInterval(p.t);if(still)return step(p,+p.dataset.n);let k=first(p);step(p,k);p.t=setInterval(()=>{step(p,++k);if(k>=+p.dataset.n)clearInterval(p.t)},1000)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);play(e.target.closest('.play'))}}),{threshold:.35});
-$$('.play').forEach(p=>{if(still)return step(p,+p.dataset.n);step(p,0);io.observe(p.querySelector('.stage')||p.querySelector('.rail4,.hb')||p);const b=p.querySelector('.again');b&&b.addEventListener('click',()=>play(p))});
+$$('.play').forEach(p=>{if(still)return step(p,+p.dataset.n);step(p,first(p));io.observe(p.querySelector('.stage')||p.querySelector('.rail4,.hb')||p);const b=p.querySelector('.again');b&&b.addEventListener('click',()=>play(p))});
 // services sub menu
 const jump=$$('.jump a');
 if(jump.length){const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;jump.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('now',on);if(on){a.setAttribute('aria-current','true');const u=a.closest('ul');u.scrollTo({left:a.offsetLeft-u.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});$$('.svc').forEach(s=>so.observe(s))}
