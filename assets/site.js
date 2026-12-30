@@ -33,7 +33,7 @@ if(f){const cs=$$('.chips button',f);cs.forEach(c=>c.addEventListener('click',()
  const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');
  f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=cs.find(x=>x.getAttribute('aria-pressed')==='true'),about=c?c.textContent:'General';
   if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent(v.message+'\n\n'+v.name+'\n'+v.email);
-   return say('Your email app should now be open with the message written. If it is not, copy the address and write to me directly.')}
+   return say('Your email app should now be open with the message written. If it is not, write to me directly at jayhvora@hotmail.com.')}
   btn.disabled=true;say('Sending');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',about,...v,botcheck:!!v.botcheck})});
    const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();cs.forEach(x=>x.setAttribute('aria-pressed',false));say('Message sent. I will reply to your email.')}
