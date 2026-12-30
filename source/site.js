@@ -2,12 +2,13 @@
 const d=document,$$=(s,r=d)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // menu
 const burger=d.querySelector('.burger'),has=d.querySelector('.has'),drop=has.querySelector('button'),wide=matchMedia('(min-width:821px)');
-const open=v=>{has.classList.toggle('open',v);drop.setAttribute('aria-expanded',v)};
+const menu=has.querySelector('.menu');
+const open=v=>{if(v&&wide.matches)document.body.style.setProperty('--mh',menu.offsetHeight+'px');has.classList.toggle('open',v);drop.setAttribute('aria-expanded',v)};
 let t;
 burger.addEventListener('click',()=>{const v=burger.getAttribute('aria-expanded')!=='true';burger.setAttribute('aria-expanded',v);d.documentElement.style.overflow=v?'hidden':'';});
 const shut=()=>{burger.setAttribute('aria-expanded',false);d.documentElement.style.overflow='';open(false)};
 drop.addEventListener('click',()=>open(!has.classList.contains('open')));
-has.addEventListener('pointerenter',e=>{if(wide.matches&&e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>open(true),90)}});
+has.addEventListener('pointerenter',e=>{if(wide.matches&&e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>open(true),140)}});
 has.addEventListener('pointerleave',e=>{if(wide.matches&&e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>open(false),220)}});
 has.addEventListener('focusout',e=>{if(wide.matches&&e.relatedTarget&&!has.contains(e.relatedTarget))open(false)});
 d.addEventListener('keydown',e=>{if(e.key==='Escape'){if(has.contains(d.activeElement)&&has.classList.contains('open'))drop.focus();clearTimeout(t);shut()}});
@@ -29,10 +30,15 @@ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria
 // contact form: writes the email, the visitor sends it
 const f=d.getElementById('write');
 if(f){const cs=$$('.chips button',f);cs.forEach(c=>c.addEventListener('click',()=>{const v=c.getAttribute('aria-pressed')!=='true';cs.forEach(x=>x.setAttribute('aria-pressed',v&&x===c))}));
- f.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=cs.find(x=>x.getAttribute('aria-pressed')==='true');
-  const body=['Hello Dr Vora,','',v.task||'',v.now?'\nHow it works today: '+v.now:'','','Regards,',v.name||''].join('\n');
-  location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent(c?c.textContent+': can this be automated?':'A task we want to automate')+'&body='+encodeURIComponent(body);
-  d.getElementById('sent').textContent='Your email app should now be open with the message written. If it is not, copy the address and write to me directly.'})}
+ const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');
+ f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=cs.find(x=>x.getAttribute('aria-pressed')==='true'),about=c?c.textContent:'General';
+  if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent(v.message+'\n\n'+v.name+'\n'+v.email);
+   return say('Your email app should now be open with the message written. If it is not, copy the address and write to me directly.')}
+  btn.disabled=true;say('Sending');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',about,...v,botcheck:!!v.botcheck})});
+   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();cs.forEach(x=>x.setAttribute('aria-pressed',false));say('Message sent. I will reply to your email.')}
+  catch{say('That did not go through, and your message is still here. Try again, or write to jayhvora@hotmail.com.')}
+  btn.disabled=false})}
 const cp=d.getElementById('copy');
 cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jayhvora@hotmail.com');cp.textContent='Copied'}catch{cp.textContent='Select the address above to copy it'}});
 }

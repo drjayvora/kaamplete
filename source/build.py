@@ -8,6 +8,7 @@ from services import S,I,T,ico
 import covers
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
 BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
+FORM_KEY=''  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
 DAY=datetime.date(2026,12,30);MAIL='jayhvora@hotmail.com';LI='https://www.linkedin.com/in/jayhvora'
 e=html.escape
 import hashlib
@@ -127,39 +128,44 @@ GRAPH=[{"@type":"WebSite","@id":BASE+"#site","url":BASE,"name":"Kaamplete","inLa
 P=load();BYP={p['slug']:p for p in P}
 def tile(p,lead=False):
     img=f'<img src="{{R}}blog/{p["slug"]}/cover.svg" width="1200" height="675" alt="" loading="{"eager" if lead else "lazy"}">'
-    return f'<li data-c="{p["cat"]}"{" class=lead1 data-lead" if lead else ""}><a href="{{R}}blog/{p["slug"]}/">{img}<div><h3>{p["title"]}</h3><p>{p["desc"]}</p><small>{mins(p)} min read</small></div></a></li>'
+    return f'<li data-c="{p["cat"]}"{" class=lead1 data-lead" if lead else ""}><a href="{{R}}blog/{p["slug"]}/">{img}<div><h3>{p["title"]}</h3>{"<p>"+p["desc"]+"</p>" if lead else ""}<small>{mins(p)} min read</small></div></a></li>'
 mins=lambda p:max(2,round(p['words']/220))
 # ---------- home
 old=(H/'home.html').read_text()
 hero=old[old.index('<div class="hero">'):old.index('<section id="services">')].replace('href="#contact"','href="{R}contact/"')
 serv=old[old.index('<section id="services">'):old.index('<section id="about"')]
-for s in S:
-    assert f'<h3>{s[1]}</h3>' in serv,s[1]
-    serv=serv.replace(f'<h3>{s[1]}</h3>',f'<h3><a href="{{R}}services/#{s[0]}">{s[1]}</a></h3>')
-serv=serv.replace('all on one connected system.</p>','all on one connected system. <a href="{R}services/">See how each one works</a></p>')
-ab=old[old.index('<section id="about"'):old.index('<section class="how">')].replace('src="jay','src="{R}jay')
-ab=re.sub(r'<dl>.*?</dl>','<a class="btn" href="{R}about/">More about Kaamplete</a>',ab,flags=re.S).replace(' id="about"','')
+hero=re.sub(r'<p class="lead">.*?</p>','<p class="lead">AI automation for growing companies. Your team keeps the decisions.</p>',hero)
+top=serv[serv.index('<ul class="bento">'):serv.index('</ul>\n<ul class="bento rail"')]
+top=re.sub(r'<ul class="kinds">.*?</ul>','',top,flags=re.S)
+for n,t in(('Process automation','Scattered steps become one flow.'),('AI assistants','They draft. You decide.'),('Learning and training','Portals, live training and AI-made lessons for your team.')):
+    k=next(x[0] for x in S if x[1]==n)
+    top,c=re.subn(f'<h3>{n}</h3><p>.*?</p>',f'<h3><a href="{{R}}services/#{k}">{n}</a></h3><p>{t}</p>',top,flags=re.S);assert c==1,n
+rest=[x for x in S if x[0] not in('process-automation','ai-assistants','learning-and-training')]
+names=[f'<a href="{{R}}services/#{x[0]}">{x[1]}</a>' for x in rest]
+serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See all ten at work</a></p></div></section>'
+ab='<section class="about"><div class="wrap"><div class="panel"><img src="{R}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt" loading="lazy"><div><h2>AI pays off when people use it.</h2><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across multiple MNCs, with a strong impact on the top and bottom line.</p><a class="btn" href="{R}about/">About me</a></div></div></div></section>'
 top3=[BYP[x] for x in('what-281-firms-taught-me-about-ai','which-process-to-automate-first','manuals-into-training-with-ai')]
 latest='<section class="blog latest"><div class="wrap"><div class="intro"><h2>Read before you spend.</h2><p><a href="{R}blog/">All articles</a></p></div><ul class="posts">'+''.join(tile(p) for p in top3)+'</ul></div></section>'
 page('','AI automation and digital transformation, Mumbai | Kaamplete',BIZ,hero+serv+ab+latest+band(),js='demo.js')
 # ---------- services
-sv='<div class="wrap ptop"><h1>See the work do itself.</h1><p>Ten things I build for companies. Each one below runs through a small example, so you can see what changes before we talk.</p></div>'
+sv='<div class="wrap ptop"><h1>See the work do itself.</h1><p>Ten things I build for companies, each with a small example.</p></div>'
 sv+='<nav class="jump" aria-label="Services on this page"><div class="wrap"><ul>'+''.join(f'<li><a href="#{s[0]}">{s[1]}</a></li>' for s in S)+'</ul></div></nav>'
+EXTRA={'learning-and-training':'<ul class="gets">'+''.join(f'<li>{T}{g}</li>' for g in('E-learning portals','Live, hands-on training','AI-made lessons, videos and quizzes','Progress and certificates'))+'</ul>'}
 for s in S:
     slug,name,ic,ml,hd,ld,gets,col,scene,flow,post,pt=s
     sv+=f'''<section class="svc play" data-n="4" id="{slug}" aria-label="{name}"><div class="wrap">
-<div class="txt"><h2>{name}</h2><p><strong style="font-weight:500;color:var(--ink)">{hd}</strong> {ld}</p><ul class="gets">{''.join(f'<li>{T}{g}</li>' for g in gets)}</ul><p class="links"><a href="{{R}}contact/">Ask about this</a><a href="{{R}}blog/{post}/">{pt}</a></p></div>
+<div class="txt"><h2>{name}</h2><p>{hd}</p>{EXTRA.get(slug,"")}<p class="links"><a href="{{R}}blog/{post}/">{pt}</a></p></div>
 <div class="stage {col}" aria-hidden="true">{scene}<button class="again" type="button" tabindex="-1">Play again</button></div>
 {rail(flow)}</div></section>'''
 page('services/','Services: AI automation, ERP, CRM, HR and e-learning | Kaamplete','See how process automation, AI assistants, e-learning portals, CRM, ERP, HR, support, dashboards, portals and custom apps work, step by step.',sv+band('Not sure which one you need?','Describe the problem in a line or two. Picking the right place to start is my job.'),cur='services',crumbs=[('Services','services/')],
  ld=[{"@type":"Service","name":s[1],"description":s[5],"url":BASE+"services/#"+s[0],"provider":{"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE},"areaServed":"IN"} for s in S])
 # ---------- about
-abt=f'''<div class="wrap who"><div><h1>AI pays off when people use it.</h1><p>I’m <strong>Dr Jay Vora</strong>, and I started Kaamplete because most companies do not need more software. They need the work to move without someone chasing it.</p><p>I have transformed how work gets done across <strong>multiple MNCs</strong>, with a <strong>strong impact on both the top and bottom line</strong>. Now I bring that to companies directly, one process at a time.</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
+abt=f'''<div class="wrap who"><div><h1>AI pays off when people use it.</h1><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across <strong>multiple MNCs</strong>, with a <strong>strong impact on both the top and bottom line</strong>. Now I do it for growing companies, directly.</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
 <img src="{{R}}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt"></div>
-<section class="dark play" data-n="4"><div class="wrap"><div class="intro"><h2>What 281 firms showed me.</h2><p>My doctoral research looked at why some companies grow after buying AI while others only get a bill.</p></div>
+<section class="dark play" data-n="4"><div class="wrap"><div class="intro"><h2>What 281 firms showed me.</h2><p>Growth went with everyday use, not with the purchase.</p></div>
 {rail([('AI is bought','On its own, this did not link to growth.'),('Teams use it daily','The deeper the use, the stronger the effect.'),('Work gets easier','This is the step that carries the value.'),('The business grows','Growth followed the easier work.')])}
 <p class="note">A survey shows links between things, not proof that one caused the other. <a href="{{R}}blog/what-281-firms-taught-me-about-ai/">Read what I take from it</a></p></div></section>
-<section><div class="wrap"><h2>Three promises.</h2><div class="vow"><div><h3>Results first</h3><p>We start where time or money is leaking, not with a tool. If automating something will not pay you back, I will say so.</p></div><div><h3>Direct with me</h3><p>The person you talk to is the person who builds it. Nothing gets lost between a sales call and the work.</p></div><div><h3>Yours to run</h3><p>Your team learns it, uses it and owns it. The aim is that you need me less each month, not more.</p></div></div></div></section>
+<section><div class="wrap"><h2>Three promises.</h2><div class="vow"><div><h3>Results first</h3><p>We start where time or money is leaking, not with a tool.</p></div><div><h3>Direct with me</h3><p>The person you talk to is the person who builds it.</p></div><div><h3>Yours to run</h3><p>Your team learns it, uses it and owns it.</p></div></div></div></section>
 {old[old.index('<section class="how">'):old.index('<section id="contact"')]}'''
 page('about/','About Dr Jay Vora and Kaamplete | AI automation, Mumbai','Dr Jay Vora has transformed how work gets done across multiple MNCs. Kaamplete brings that to your company: results first, direct with me, yours to run.',abt+band(),cur='about',crumbs=[('About','about/')],img='og.png',ld=[{"@type":"ProfilePage","url":BASE+"about/","mainEntity":GRAPH[2]}])
 # ---------- contact
@@ -168,12 +174,13 @@ FAQ=[('Do we need to replace the software we have?','Usually not. Most first pro
 ('Is our company too small?','If one task takes a person several hours every week, it is worth a look. Small teams often feel the difference first, because the same person does everything.'),
 ('What should I bring to the first conversation?','One real example: an invoice, a report, an enquiry, or the spreadsheet everyone is afraid to touch. Please remove private details before you send it.'),
 ('What will it cost?','It depends on the process, so I would rather look before quoting. You will know the price and what is included before any work starts.')]
-ct=f'''<div class="wrap ptop"><h1>Tell me what slows you down.</h1><p>One honest paragraph is enough. I read every message myself.</p></div>
-<div class="wrap reach"><form id="write"><fieldset><legend>What is it about?</legend><div class="chips">{''.join(f'<button type="button" aria-pressed="false">{c}</button>' for c in('Chasing payments','Weekly reports','Answering enquiries','Copying data','Approvals','Staff training','Something else'))}</div></fieldset>
-<label for="task">The task you would hand over</label><textarea id="task" name="task" required></textarea>
-<label for="now">How it works today <small>(optional)</small></label><input id="now" name="now" autocomplete="off">
+ct=f'''<div class="wrap ptop"><h1>Tell me what slows you down.</h1><p>A few lines are enough. I read every message myself.</p></div>
+<div class="wrap reach"><form id="write" data-key="{FORM_KEY}"><fieldset><legend>What is it about?</legend><div class="chips">{''.join(f'<button type="button" aria-pressed="false">{c}</button>' for c in('Automation','AI assistant','Training','CRM or ERP','Something else'))}</div></fieldset>
 <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-<button class="btn" type="submit">Open the email</button><p class="hint" id="sent" role="status">This writes the message in your own email app. Nothing is sent until you press send there.</p></form>
+<label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="task">The task that slows you down</label><textarea id="task" name="message" required></textarea>
+<input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">{'Send message' if FORM_KEY else 'Open the email'}</button><p class="hint" id="sent" role="status">{'Goes straight to my inbox, delivered by Web3Forms.' if FORM_KEY else 'This writes the message in your own email app. Nothing is sent until you press send there.'}</p></form>
 <div class="direct"><div><h2>Write directly</h2><p class="em"><a href="mailto:{MAIL}">{MAIL}</a></p><button type="button" id="copy">Copy the address</button></div><div><h2>LinkedIn</h2><p><a href="{LI}">linkedin.com/in/jayhvora</a></p></div><div><h2>Where I am</h2><p>Mumbai, India. We can meet, call or work online.</p></div></div></div>
 <section class="play" data-n="4" style="background:var(--mist)"><div class="wrap"><div class="intro"><h2>What happens next.</h2><p>No pitch and no slides. We look at the work itself.</p></div>{rail([('You write','A few lines about the task.'),('We talk','You show me how it runs today.'),('You get a plan','What to automate, what to leave alone, and the price.'),('You decide','Start, wait, or take the plan away.')])}</div></section>
 <section><div class="wrap faq"><h2 style="margin-bottom:18px">Before you ask.</h2>{''.join(f'<details><summary>{q}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></summary><p>{a}</p></details>' for q,a in FAQ)}</div></section>'''

@@ -8,4 +8,6 @@ Plain HTML, served by GitHub Pages from the root of `main`. The pages are genera
 
 Rebuild after a change: `pip install markdown && python3 source/build.py`
 
+Contact form: put a Web3Forms access key in `FORM_KEY` in `source/build.py` and rebuild. While it is empty, the form opens the visitor's email app.
+
 Moving to a new domain: change `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
