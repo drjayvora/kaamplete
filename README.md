@@ -1,8 +1,11 @@
-# Kaamplete, by Dr Jay Vora: AI automation for companies
+# Kaamplete website
 
-One-page website, served by GitHub Pages from the root of `main`. Everything is in `index.html` (no build step).
+Plain HTML, served by GitHub Pages from the root of `main`. The pages are generated from `source/`.
 
-- Text: edit it directly in `index.html`.
-- Hero examples (enquiry, invoice, report): the `demos` object at the bottom of `index.html`.
-- `icon.svg` and `apple-touch-icon.png` are the browser tab and phone icons; the logo is inline in the header.
-- `og.png` is the preview picture shown when the link is shared.
+- Articles: `source/posts/*.md`. Services: `source/services.py`. Other pages and menus: `source/build.py`.
+- Look: `source/base.css` and `source/extra.css`. Behaviour: `source/site.js` and `source/demo.js`.
+- Illustrations: `source/covers.py`. `share.jpg` in each article folder and `og.png` are the link preview pictures.
+
+Rebuild after a change: `pip install markdown && python3 source/build.py`
+
+Moving to a new domain: change `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
