@@ -194,7 +194,7 @@ page('contact/','Contact Kaamplete | Talk to Dr Jay Vora about automation','Tell
 # ---------- blog
 cats=[];[cats.append(p['cat']) for p in P if p['cat'] not in cats]
 lead=BYP['what-281-firms-taught-me-about-ai'];rest=[lead]+[p for p in P if p is not lead]
-bl='<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><ul class="posts">'+''.join(tile(p,p is lead) for p in rest)+'</ul></div></section>'
+bl='<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><h2 class="vh">All articles</h2><ul class="posts">'+''.join(tile(p,p is lead) for p in rest)+'</ul></div></section>'
 page('blog/','Blog: AI automation, ERP, CRM and training guides | Kaamplete','Practical guides by Dr Jay Vora on AI automation, ERP, CRM, payroll, dashboards and staff training for growing companies in India.',bl+band(),cur='blog',crumbs=[('Blog','blog/')],ld=[{"@type":"Blog","name":"Kaamplete blog","url":BASE+"blog/","author":GRAPH[2]}])
 nice=f'{DAY.day} {DAY:%B %Y}'
 for p in P:

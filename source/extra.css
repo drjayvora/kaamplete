@@ -108,7 +108,7 @@ header .menu .all{display:inline-block;margin:10px 0 0;padding:0 14px;line-heigh
 .js [data-step="1"] .gbars u{transform:scaleY(.45)}
 .s-web{border-radius:16px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,40,90,.5)}
 .s-web .bar{display:flex;gap:6px;padding:12px 14px;background:var(--mist)}.bar i{width:10px;height:10px;border-radius:50%;background:#d2d2d7}
-.s-web .in{padding:22px}.s-web h4{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.s-web .in{padding:22px}.s-web .h{display:block;margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em}
 .trk{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;font-size:13px;color:#56565b;text-align:center}
 .trk::before,.trk::after{content:"";position:absolute;top:10px;left:12.5%;right:12.5%;height:3px;border-radius:3px;background:var(--hair)}
 .trk::after{background:var(--blue);transform-origin:left;transition:transform .7s}
@@ -277,3 +277,6 @@ footer .wrap{padding-block:64px 28px}
 @media(min-width:901px){.way{flex:1;max-height:112px}}
 .way[href^=mailto] small,.way[href*=linkedin] small{color:var(--link)}.way:hover small{text-decoration:underline}
 .ls svg{flex:none}.js .play .stage .on .tick{border-width:0}
+@media(max-width:600px){.s-kan u{padding:0 5px;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}.s-kan>div:not(.notes){padding-inline:5px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s-web .cardw small{color:#56565b}
