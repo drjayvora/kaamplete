@@ -330,3 +330,11 @@ footer .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,2.4fr) minmax(0,2.1f
 @media(max-width:820px){header nav{gap:0}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tl li{grid-template-columns:40px minmax(0,1fr);gap:8px 14px}.tl .get{grid-column:2}.s-mkt{grid-template-columns:minmax(0,1fr)}.s-mkt .art{min-height:110px}.talk .res{padding:28px 22px}.five .other{padding:30px 24px}.gd .cardw{padding:10px}.gd b{font-size:14px}}
 footer .base a,#sent a{text-decoration:underline}
+
+/* voice agent */
+.s-call{display:grid;gap:12px;max-width:400px!important}.s-call .top{display:flex;justify-content:space-between;align-items:center;gap:16px}.wv{display:flex;align-items:center;gap:4px;height:34px}.wv i{width:4px;height:var(--h);border-radius:4px;background:var(--blue)}
+.js [data-step="1"] .wv i,.js [data-step="2"] .wv i,.js [data-step="3"] .wv i{animation:wv .7s calc(var(--i)*-130ms) infinite alternate ease-in-out}@keyframes wv{to{height:22%}}
+.s-call .q,.s-call .r{justify-self:start;max-width:86%;padding:12px 17px;border-radius:20px 20px 20px 6px;background:#2c2c2e;color:#fff;font-size:16px}.s-call .r{justify-self:end;border-radius:20px 20px 6px 20px;background:var(--blue)}
+.js .play .stage.ink .now:not(svg,span){box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+@media(min-width:1001px){.menu ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.wv i{animation:none!important}}

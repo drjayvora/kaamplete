@@ -147,7 +147,7 @@ CALC0='<p class="also-do">Curious what one task costs you? <a href="{R}calculato
 CALC0='<p class="also-do">Made for '+', '.join(f'<a href="{{R}}industries/{g["slug"]}/">{g["name"].lower()}</a>' for g in IN[:-1])+f' and <a href="{{R}}industries/{IN[-1]["slug"]}/">{IN[-1]["name"].lower()}</a>.<br>'+CALC0[19:]
 rest=[x for x in S if x[0] not in('process-automation','ai-assistants','learning-and-training')]
 names=[f'<a href="{{R}}services/{x[0]}/">{x[1]}</a>' for x in rest]
-serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See all ten at work</a></p>'+CALC0+'</div></section>'
+serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See every service at work</a></p>'+CALC0+'</div></section>'
 ab='<section class="about"><div class="wrap"><div class="panel"><img src="{R}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt" loading="lazy"><div><h2>AI pays off when people use it.</h2><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across multiple MNCs, with a strong impact on the top and bottom line.</p><a class="btn" href="{R}about/">About me</a></div></div></div></section>'
 top3=[BYP[x] for x in('what-281-firms-taught-me-about-ai','which-process-to-automate-first','manuals-into-training-with-ai')]
 latest='<section class="blog latest"><div class="wrap"><div class="intro"><h2>Read before you spend.</h2><p><a href="{R}blog/">All articles</a></p></div><ul class="posts">'+''.join(tile(p) for p in top3)+'</ul></div></section>'
@@ -155,11 +155,11 @@ page('','AI automation and digital transformation, Mumbai | Kaamplete',BIZ,hero+
 # ---------- services
 def stage(s):return f'<div class="stage {s[7]}" aria-hidden="true">{s[8]}<button class="again" type="button" tabindex="-1">Play again</button></div>'
 AREA={"@type":"Country","name":"India"};PROV={"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE}
-sv='<div class="wrap ptop"><h1>AI automation services, shown at work.</h1><p>Ten things I build for companies. Pick one to see how it runs.</p></div><section class="all10"><div class="wrap"><ul>'
+sv='<div class="wrap ptop"><h1>AI automation services, shown at work.</h1><p>Eleven things I build for companies. Pick one to see how it runs.</p></div><section class="all10 five"><div class="wrap"><ul>'
 for s in S:
     sv+=f'''<li class="play" data-n="4" id="{s[0]}">{stage(s)}<h2><a href="{{R}}services/{s[0]}/">{s[1]}</a></h2><p>{s[4]}</p></li>'''
-sv+='</ul></div></section>'
-page('services/','AI automation, ERP, CRM and training services | Kaamplete','See how process automation, AI assistants, e-learning portals, CRM, ERP, HR, support, dashboards, portals and custom apps work, step by step.',sv+band('Not sure which one you need?','Describe the problem in a line or two. Picking the right place to start is my job.'),cur='services',crumbs=[('Services','services/')],
+sv+='<li class="other"><h2>Not sure which one?</h2><p>Describe the problem in a line or two. Picking the right place to start is my job.</p><a class="btn" href="{R}contact/">Tell me about it</a></li></ul></div></section>'
+page('services/','AI automation, ERP, CRM and training services | Kaamplete','See how process automation, AI assistants, voice agents, e-learning, CRM, ERP, HR, support, dashboards, portals and custom apps work, step by step.',sv,cur='services',crumbs=[('Services','services/')],
  ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":s[1],"url":BASE+"services/"+s[0]+"/"} for i,s in enumerate(S)]}])
 def faqs(q):return ''.join(f'<details><summary>{a}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></summary><p>{b}</p></details>' for a,b in q)
 def faqld(q):return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in q]}

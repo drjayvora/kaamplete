@@ -15,7 +15,15 @@ PG={
  after=['Anyone can ask, and see the page the answer came from','A reply is drafted while the question is still fresh','One approved assistant, with limits you set'],
  ex=[('Policy questions','Leave, travel and returns, answered from the real document.'),('Contracts','Dates, renewals and unusual clauses pulled out for review.'),('Quotes and proposals','A first draft made from your own past work.'),('Meeting notes','Turned into tasks, each with an owner and a date.')],
  faq=[('Can it make things up?','Any AI can. So yours is told to answer from your files, show the source, and say when it cannot find one. Important replies wait for a person.'),('Who can see our data?','That is settled before we build: which files it may read, who may ask, where the data is processed and how long it is kept.'),('How is this different from a chatbot?','A chatbot follows a script. An assistant reads your material, prepares the work and hands it to you to approve.')],
- posts=['ai-assistant-vs-chatbot','keeping-a-person-in-the-loop','what-281-firms-taught-me-about-ai'],rel=['process-automation','customer-support','learning-and-training']),
+ posts=['ai-assistant-vs-chatbot','keeping-a-person-in-the-loop','what-281-firms-taught-me-about-ai'],rel=['ai-voice-agents','process-automation','learning-and-training']),
+'ai-voice-agents':dict(
+ seo='AI voice agents for business calls in India',desc='AI voice agents that answer calls in Hindi and English, book appointments, reply to common questions and pass the rest to your team.',
+ h1='AI voice agents that pick up every call.',
+ today=['Calls ring out after hours and at lunch','The same five questions take up the morning','Nobody notes down what the caller wanted'],
+ after=['Someone always answers, politely','Bookings and common questions are settled on the call','Every call leaves a short note in your system'],
+ ex=[('Reception','Clinics, salons, schools and offices, answered day and night.'),('New enquiries','A call back while the person is still interested.'),('Reminders','Appointments, deliveries and payments due.'),('After hours','Urgent calls passed on, the rest noted for morning.')],
+ faq=[('Will callers know they are talking to AI?','I recommend telling them in the first sentence. People are usually fine with it when the call is quick and a person is easy to reach.'),('Can it call people for us as well?','Yes, for people who asked for a call or agreed to one. In India, calls placed by software must be declared to the phone company first. I do not build cold calling.'),('What if it does not understand?','It asks once more, then passes the call to your team or takes a message. We test it on real accents and noisy lines before it goes live.')],
+ posts=['ai-assistant-vs-chatbot','why-leads-go-cold','keeping-a-person-in-the-loop'],rel=['customer-support','crm-and-sales','ai-assistants']),
 'learning-and-training':dict(
  seo='E-learning portals and AI training for companies',desc='E-learning portals, live AI training and AI-made lessons, videos and quizzes for your staff and customers, with progress tracking and certificates.',
  h1='E-learning and training people finish.',
@@ -55,7 +63,7 @@ PG={
  after=['Every request has one owner and a clock','The full history is there before you reply','Urgent ones move to the front by themselves'],
  ex=[('One queue','Email, web forms, chat and calls in the same list.'),('Service visits','Booked, assigned and confirmed with the customer.'),('Drafted replies','Prepared from answers your team has already given.'),('Help page','Common questions answered before they reach you.')],
  faq=[('Will customers be talking to a robot?','Not unless you choose that. The usual setup is AI drafting and your team sending, so the voice stays yours.'),('Can we keep our support email address?','Yes. Customers write to the same address. Only what happens behind it changes.'),('How do we know it is working?','Watch two numbers: how long people wait for a first reply, and how many come back with the same problem.')],
- posts=['helpdesk-vs-shared-inbox','ai-assistant-vs-chatbot','why-leads-go-cold'],rel=['ai-assistants','crm-and-sales','portals-and-websites']),
+ posts=['helpdesk-vs-shared-inbox','ai-assistant-vs-chatbot','why-leads-go-cold'],rel=['ai-voice-agents','ai-assistants','crm-and-sales']),
 'dashboards':dict(
  seo='Business dashboards and automated reports',desc='Business dashboards and automated reports for growing companies: sales, stock and cash on one screen, with a short note on what changed.',
  h1='Business dashboards people open.',
