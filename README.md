@@ -2,7 +2,7 @@
 
 Plain HTML, served by GitHub Pages from the root of `main`. The pages are generated from `source/`.
 
-- Articles: `source/posts/*.md`. Services: `source/services.py`. Other pages and menus: `source/build.py`.
+- Articles: `source/posts/*.md`. Services: `source/services.py` and `source/pages.py`. Other pages and menus: `source/build.py`.
 - Look: `source/base.css` and `source/extra.css`. Behaviour: `source/site.js` and `source/demo.js`.
 - Illustrations: `source/covers.py`. `share.jpg` in each article folder and `og.png` are the link preview pictures.
 

@@ -6,6 +6,7 @@ import markdown
 H=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(H))
 from services import S,I,T,ico
 import covers
+from pages import PG
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
 BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
 import urllib.parse
@@ -49,20 +50,20 @@ def load():
         m['words']=len(re.sub(r':::|\|','',body).split())
         body=re.sub(r'^::: (\w+) (.+?)\n(.*?)^:::$',keep,body,flags=re.S|re.M)
         h=markdown.markdown(body,extensions=['smarty']);h=re.sub(r'<p>FIG(\d+)FIG</p>',lambda x:figs[int(x[1])],h)
-        m['html']=re.sub(r'href="s:([\w-]+)"',r'href="../../services/#\1"',re.sub(r'href="b:([\w-]+)"',r'href="../\1/"',h))
+        m['html']=re.sub(r'href="s:([\w-]+)"',r'href="../../services/\1/"',re.sub(r'href="b:([\w-]+)"',r'href="../\1/"',h))
         m['src']=markdown.markdown(src.strip(),extensions=['smarty']) if src else '';ps.append(m)
     return ps
 def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: the busywork runs itself',typ='website',ld=None,js='',noindex=False,cls=''):
     R='../'*path.count('/') if path!='404' else ROOT
     url=BASE+('' if path in('','404') else path)
     at=lambda k:' aria-current="page"' if cur==k else ''
-    mi=''.join(f'<li><a href="{R}services/#{s[0]}">{ico(I[s[2]])}<b>{s[1]}</b><small>{s[3]}</small></a></li>' for s in S)
+    mi=''.join(f'<li><a href="{R}services/{s[0]}/">{ico(I[s[2]])}<b>{s[1]}</b><small>{s[3]}</small></a></li>' for s in S)
     g=[]
     if path=='':g=GRAPH
     if crumbs:g=[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+p} for i,(n,p) in enumerate([('Home','')]+crumbs)]}]
     g=g+(ld or [])
     lds=f'<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)}</script>' if g else ''
-    fs=''.join(f'<li><a href="{R}services/#{s[0]}">{s[1]}</a></li>' for s in S)
+    fs=''.join(f'<li><a href="{R}services/{s[0]}/">{s[1]}</a></li>' for s in S)
     d=f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -125,7 +126,7 @@ def band(h='What would you hand over first?',p='Tell me the task that eats your 
     return f'<section class="contact"><div class="wrap"><h2>{h}</h2><p>{p}</p><p style="margin-top:28px"><a class="btn" href="{{R}}contact/">Tell me about it</a></p></div></section>'
 BIZ="Kaamplete helps companies go digital with AI automation, ERP, CRM, HR, e-learning and custom apps your team will use. By Dr Jay Vora, Mumbai, India."
 GRAPH=[{"@type":"WebSite","@id":BASE+"#site","url":BASE,"name":"Kaamplete","inLanguage":"en-IN","publisher":{"@id":BASE+"#business"}},
-{"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE,"description":BIZ,"image":BASE+"og.png","logo":BASE+"apple-touch-icon.png","email":MAIL,"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"founder":{"@id":BASE+"#jay"},"knowsAbout":["Digital transformation","AI automation"]+[s[1] for s in S],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s[1],"url":BASE+"services/#"+s[0]}} for s in S]},
+{"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE,"description":BIZ,"image":BASE+"og.png","logo":BASE+"apple-touch-icon.png","email":MAIL,"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"founder":{"@id":BASE+"#jay"},"knowsAbout":["Digital transformation","AI automation"]+[s[1] for s in S],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s[1],"url":BASE+"services/"+s[0]+"/"}} for s in S]},
 {"@type":"Person","@id":BASE+"#jay","name":"Dr Jay Vora","jobTitle":"Founder","url":BASE+"about/","image":BASE+"jay-vora.jpg","worksFor":{"@id":BASE+"#business"},"sameAs":[LI]}]
 P=load();BYP={p['slug']:p for p in P}
 def tile(p,lead=False):
@@ -141,26 +142,36 @@ top=serv[serv.index('<ul class="bento">'):serv.index('</ul>\n<ul class="bento ra
 top=re.sub(r'<ul class="kinds">.*?</ul>','',top,flags=re.S)
 for n,t in(('Process automation','Scattered steps become one flow.'),('AI assistants','They draft. You decide.'),('Learning and training','Portals, live training and AI-made lessons for your team.')):
     k=next(x[0] for x in S if x[1]==n)
-    top,c=re.subn(f'<h3>{n}</h3><p>.*?</p>',f'<h3><a href="{{R}}services/#{k}">{n}</a></h3><p>{t}</p>',top,flags=re.S);assert c==1,n
+    top,c=re.subn(f'<h3>{n}</h3><p>.*?</p>',f'<h3><a href="{{R}}services/{k}/">{n}</a></h3><p>{t}</p>',top,flags=re.S);assert c==1,n
 rest=[x for x in S if x[0] not in('process-automation','ai-assistants','learning-and-training')]
-names=[f'<a href="{{R}}services/#{x[0]}">{x[1]}</a>' for x in rest]
+names=[f'<a href="{{R}}services/{x[0]}/">{x[1]}</a>' for x in rest]
 serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See all ten at work</a></p></div></section>'
 ab='<section class="about"><div class="wrap"><div class="panel"><img src="{R}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt" loading="lazy"><div><h2>AI pays off when people use it.</h2><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across multiple MNCs, with a strong impact on the top and bottom line.</p><a class="btn" href="{R}about/">About me</a></div></div></div></section>'
 top3=[BYP[x] for x in('what-281-firms-taught-me-about-ai','which-process-to-automate-first','manuals-into-training-with-ai')]
 latest='<section class="blog latest"><div class="wrap"><div class="intro"><h2>Read before you spend.</h2><p><a href="{R}blog/">All articles</a></p></div><ul class="posts">'+''.join(tile(p) for p in top3)+'</ul></div></section>'
 page('','AI automation and digital transformation, Mumbai | Kaamplete',BIZ,hero+serv+ab+latest+band(),js='demo.js')
 # ---------- services
-sv='<div class="wrap ptop"><h1>See the work do itself.</h1><p>Ten things I build for companies, each with a small example.</p></div>'
-sv+='<nav class="jump" aria-label="Services on this page"><div class="wrap"><ul>'+''.join(f'<li><a href="#{s[0]}">{s[1]}</a></li>' for s in S)+'</ul></div></nav>'
-EXTRA={'learning-and-training':'<ul class="gets">'+''.join(f'<li>{T}{g}</li>' for g in('E-learning portals','Live, hands-on training','AI-made lessons, videos and quizzes','Progress and certificates'))+'</ul>'}
+def stage(s):return f'<div class="stage {s[7]}" aria-hidden="true">{s[8]}<button class="again" type="button" tabindex="-1">Play again</button></div>'
+AREA={"@type":"Country","name":"India"};PROV={"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE}
+sv='<div class="wrap ptop"><h1>AI automation services, shown at work.</h1><p>Ten things I build for companies. Pick one to see how it runs.</p></div><section class="all10"><div class="wrap"><ul>'
 for s in S:
-    slug,name,ic,ml,hd,ld,gets,col,scene,flow,post,pt=s
-    sv+=f'''<section class="svc play" data-n="4" id="{slug}" aria-label="{name}"><div class="wrap">
-<div class="txt"><h2>{name}</h2><p>{hd}</p>{EXTRA.get(slug,"")}<p class="links"><a href="{{R}}blog/{post}/">{pt}</a></p></div>
-<div class="stage {col}" aria-hidden="true">{scene}<button class="again" type="button" tabindex="-1">Play again</button></div>
-{rail(flow)}</div></section>'''
-page('services/','Services: AI automation, ERP, CRM, HR and e-learning | Kaamplete','See how process automation, AI assistants, e-learning portals, CRM, ERP, HR, support, dashboards, portals and custom apps work, step by step.',sv+band('Not sure which one you need?','Describe the problem in a line or two. Picking the right place to start is my job.'),cur='services',crumbs=[('Services','services/')],
- ld=[{"@type":"Service","name":s[1],"description":s[5],"url":BASE+"services/#"+s[0],"provider":{"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE},"areaServed":"IN"} for s in S])
+    sv+=f'''<li class="play" data-n="4" id="{s[0]}">{stage(s)}<h2><a href="{{R}}services/{s[0]}/">{s[1]}</a></h2><p>{s[4]}</p></li>'''
+sv+='</ul></div></section>'
+page('services/','AI automation, ERP, CRM and training services | Kaamplete','See how process automation, AI assistants, e-learning portals, CRM, ERP, HR, support, dashboards, portals and custom apps work, step by step.',sv+band('Not sure which one you need?','Describe the problem in a line or two. Picking the right place to start is my job.'),cur='services',crumbs=[('Services','services/')],
+ ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":s[1],"url":BASE+"services/"+s[0]+"/"} for i,s in enumerate(S)]}])
+def faqs(q):return ''.join(f'<details><summary>{a}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></summary><p>{b}</p></details>' for a,b in q)
+def faqld(q):return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in q]}
+for s in S:
+    g=PG[s[0]];path=f'services/{s[0]}/';low=s[1] if s[1][:2] in('AI','CR','ER','HR') else s[1][0].lower()+s[1][1:]
+    b=f'''<section class="sp play" data-n="4"><div class="wrap"><div class="txt"><p class="crumb"><a href="{{R}}services/">Services</a></p><h1>{g['h1']}</h1><p>{s[5]}</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
+{stage(s)}
+{rail(s[9])}</div></section>
+<section class="chg"><div class="wrap"><h2>What changes.</h2><div class="cmp"><div><h3>Today</h3><ul>{''.join(f'<li>{x}</li>' for x in g['today'])}</ul></div><div><h3>After</h3><ul>{''.join(f'<li>{T}{x}</li>' for x in g['after'])}</ul></div></div></div></section>
+<section class="exs"><div class="wrap"><h2>Where it helps.</h2><ul>{''.join(f'<li><h3>{x}</h3><p>{y}</p></li>' for x,y in g['ex'])}</ul></div></section>
+<section class="ask2"><div class="wrap"><h2>Before you ask.</h2><div class="faq">{faqs(g['faq'])}</div></div></section>
+<section class="blog more2"><div class="wrap"><h2>Read more on {low}.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul><p class="also-do">Works well with {'{}, {} and {}'.format(*[f'<a href="{{R}}services/{x}/">{BYS[x][1]}</a>' for x in g['rel']])}.</p></div></section>'''
+    page(path,g['seo']+' | Kaamplete',g['desc'],b+band(),cur='services',crumbs=[('Services','services/'),(s[1],path)],
+     ld=[{"@type":"Service","name":s[1],"serviceType":g['seo'],"description":g['desc'],"url":BASE+path,"provider":PROV,"areaServed":AREA},faqld(g['faq'])])
 # ---------- about
 abt=f'''<div class="wrap who"><div><h1>AI pays off when people use it.</h1><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across <strong>multiple MNCs</strong>, with a <strong>strong impact on both the top and bottom line</strong>. Now I do it for growing companies, directly.</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
 <img src="{{R}}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt"></div>
@@ -204,7 +215,7 @@ for p in P:
 <div class="cover"><img src="cover.svg" width="1200" height="675" alt="{e(p['alt'])}"></div>
 <div class="wrap"><div class="prose">{p['html']}</div>
 {f'<div class="srcl"><h2>Sources</h2>{p["src"]}</div>' if p['src'] else ''}
-<aside class="next"><h2>{p['ask']}</h2><p>{s[4]} That is what I build under {s[1]}.</p><a class="btn" href="{{R}}services/#{s[0]}">See how it works</a></aside></div></article>
+<aside class="next"><h2>{p['ask']}</h2><p>{s[4]} That is what I build under {s[1]}.</p><a class="btn" href="{{R}}services/{s[0]}/">See how it works</a></aside></div></article>
 <section class="more"><div class="wrap"><h2>Read next.</h2><ul class="posts">{''.join(tile(r) for r in rel)}</ul></div></section>'''
     page(path,p['seo']+' | Kaamplete',p['desc'],b,cur='blog',crumbs=[('Blog','blog/'),(p['title'],path)],img=path+'share.jpg',alt=p['title'],typ='article',
       ld=[{"@type":"BlogPosting","headline":p['title'],"description":p['desc'],"image":BASE+path+'share.jpg',"datePublished":str(DAY),"dateModified":str(DAY),"inLanguage":"en-IN","mainEntityOfPage":BASE+path,"author":{"@type":"Person","name":"Dr Jay Vora","url":BASE+"about/"},"publisher":{"@type":"Organization","name":"Kaamplete","url":BASE,"logo":BASE+"apple-touch-icon.png"}}])
@@ -214,7 +225,7 @@ page('404','Page not found | Kaamplete','This page does not exist.','<div class=
 a=OUT/'assets';a.mkdir(exist_ok=True)
 (a/'site.css').write_text((H/'base.css').read_text()+(H/'extra.css').read_text())
 for f in('site.js','demo.js'):shutil.copy(H/f,a/f)
-urls=['','services/','about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
+urls=['','services/']+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{DAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 (OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{DAY:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in rest)+'</channel></rss>\n')
 (OUT/'.nojekyll').touch()
