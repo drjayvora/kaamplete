@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaamplete | AI automation for companies, by Dr Jay Vora</title>
+<meta name="description" content="Kaamplete, by Dr Jay Vora, helps companies move manual, spreadsheet-driven work onto AI automations their teams actually use, with AI assistants, ERPNext, CRM, HR, helpdesk and custom apps on Frappe. Based in Mumbai, India.">
+<link rel="canonical" href="https://drjayvora.github.io/kaamplete/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaamplete | AI automation for companies, by Dr Jay Vora">
+<meta property="og:description" content="Manual, spreadsheet-driven work, rebuilt as AI automations your team will actually use.">
+<meta property="og:url" content="https://drjayvora.github.io/kaamplete/">
+<meta property="og:image" content="https://drjayvora.github.io/kaamplete/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+:root{--ink:#1d1d1f;--soft:#6e6e73;--mist:#f5f5f7;--line:#d2d2d7;--blue:#0071e3;--link:#0066cc;--green:#1a7f37}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+h3{font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.025em}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:auto;padding-inline:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--blue);color:#fff;font:inherit;cursor:pointer}
+.btn:hover{background:#0077ed;text-decoration:none}
+.btn:disabled{background:#e8e8ed;color:var(--soft);cursor:default}
+
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+header .wrap{display:flex;align-items:center;gap:28px;height:52px;font-size:14px;letter-spacing:-.01em}
+header a{color:var(--ink);line-height:44px}
+header .name{font-weight:600;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:8px}
+header svg{width:22px;flex:none}
+
+.hero{text-align:center;padding-block:clamp(36px,6vh,68px) 0}
+.hero .lead{max-width:34em;margin:18px auto 24px;font-size:clamp(18px,2vw,21px);line-height:1.4;color:var(--soft);text-wrap:balance}
+
+.stage{margin-top:clamp(32px,5vh,52px);background:var(--mist);padding-block:30px 44px}
+.pick{display:inline-flex;padding:3px;border-radius:99px;background:#e3e3e8}
+.pick button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;color:var(--ink);font:500 15px/1 inherit;font-family:inherit;letter-spacing:-.015em;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:900px;margin:22px auto 0;border-radius:22px;background:#fff;text-align:left;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.22)}
+.in{padding:28px;border-right:1px solid #e8e8ed}
+.out{padding:28px;display:flex;flex-direction:column}
+.cap{font-size:14px;color:var(--soft);letter-spacing:-.01em}
+.bubble{margin-top:12px;padding:14px 18px;border-radius:20px 20px 20px 6px;background:#e9e9eb;font-size:17px;line-height:1.4}
+.in .cap+.bubble+.cap{margin-top:12px}
+.steps{margin-top:12px;min-height:148px}
+.steps li{position:relative;padding:5px 0 5px 32px;font-size:16px;line-height:1.45;color:#86868b;transition:color .3s}
+.steps li::before{content:"";position:absolute;left:0;top:7px;width:19px;height:19px;border-radius:50%;border:1.5px solid #c7c7cc;transition:.3s}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:18px}
+.ask p{font-size:15px;line-height:1.35;color:var(--soft)}
+.ask .btn{flex:none;font-size:15px;min-width:132px}
+
+section{padding-block:clamp(56px,6vw,80px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.tiles li{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:var(--mist)}
+.tiles li:first-child{background:var(--blue);color:#fff}
+.tiles p{margin-top:8px;color:var(--soft)}
+.tiles li:first-child p{color:#fff}
+.art{margin-top:auto;padding-top:28px}
+.art svg{display:block;width:100%;height:auto;max-height:120px}
+.art .say{width:fit-content;max-width:88%;padding:9px 15px;border-radius:18px;background:#fff;font-size:15px;line-height:1.35}
+.art .say+.say{margin:8px 0 0 auto;background:var(--blue);color:#fff}
+
+.base{margin-top:clamp(56px,6vw,80px)}
+.base>p{max-width:38em;margin-top:16px;font-size:19px;line-height:1.45;color:var(--soft)}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-top:36px}
+.apps svg{display:block;width:52px;border-radius:13px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.apps h3{margin-top:14px;font-size:19px}
+.apps p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--soft)}
+
+.about{background:#000;color:#f5f5f7}
+.about .cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:clamp(32px,5vw,64px)}
+.about img{display:block;width:100%;height:auto;border-radius:24px}
+.about .cols p{margin-top:20px;font-size:19px;line-height:1.45;color:#a1a1a6;max-width:33em}
+.about strong{font-weight:500;color:#f5f5f7}
+.about dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:clamp(36px,4vw,52px) 0 0;padding-block:24px;border-block:1px solid #333336}
+.about dt{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.about dd{margin:3px 0 0;color:#a1a1a6;font-size:16px;line-height:1.4}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(32px,3vw,40px);counter-reset:s}
+.how li{counter-increment:s}
+.how h3::before{content:counter(s) ". "}
+.how p{margin-top:6px;color:#a1a1a6}
+
+.contact{text-align:center}
+.contact>.wrap>p{margin:16px auto 26px;max-width:31em;font-size:19px;color:var(--soft);text-wrap:balance}
+.contact .also{display:block;margin-top:18px;font-size:17px}
+footer{background:var(--mist);font-size:13px;color:var(--soft);letter-spacing:-.005em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:18px}
+footer .legal{flex-basis:100%}
+
+@media(max-width:760px){
+header .wrap{gap:16px}
+.demo{grid-template-columns:minmax(0,1fr)}
+.in{border-right:0;border-bottom:1px solid #e8e8ed}.in,.out{padding:22px}
+.pick button{padding:0 16px}
+.tiles{grid-template-columns:minmax(0,1fr);gap:12px}
+.tiles li{padding:24px}
+.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+.about .cols,.about dl,.how{grid-template-columns:minmax(0,1fr)}
+.about dl{gap:18px}
+.about img{max-width:260px}
+}
+@media(max-width:350px){.opt{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><path d="M9 17l5 5 9-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Kaamplete</a>
+<a href="#services">Services</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a>
+</nav></header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<h1>The busywork runs itself.</h1>
+<p class="lead">I’m Dr Jay Vora. Kaamplete is how I help companies go digital, with AI automations that take over the repetitive work and leave the decisions with your team.</p>
+<a class="btn" href="#contact">Talk to me</a>
+</div>
+<div class="stage"><div class="wrap">
+<div class="pick" role="group" aria-label="Choose an example">
+<button type="button" data-k="enquiry" aria-pressed="true">Enquiry</button><button type="button" data-k="invoice" aria-pressed="false">Invoice</button><button type="button" data-k="report" aria-pressed="false">Report</button>
+</div>
+<div class="demo">
+<div class="in"><p class="cap" id="from">A customer writes in</p><p class="bubble" id="msg">Can you quote for 120 units, delivered to Pune by the 14th?</p><p class="cap">Illustrative example</p></div>
+<div class="out"><p class="cap">The automation handles it</p>
+<ol class="steps" id="steps"><li class="done">Reads the quantity, city and date</li><li class="done">Checks stock and the price list</li><li class="done">Drafts the quote and a reply</li><li class="done">Adds the enquiry to your CRM</li></ol>
+<div class="ask"><p id="note" aria-live="polite">Nothing goes out until you say so.</p><button class="btn" type="button" id="go">Send quote</button></div>
+</div></div>
+</div></div>
+</div>
+
+<section id="services"><div class="wrap">
+<h2>What I can take off your plate.</h2>
+<ul class="tiles">
+<li><h3>Process automation</h3><p>Work that hops between email, spreadsheets and approvals becomes one flow that runs on its own.</p>
+<div class="art"><svg viewBox="0 0 420 110" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M22 18C120 18 120 55 205 55M22 55H205M22 92C120 92 120 55 205 55M205 55H352"/><g fill="#0071e3"><circle cx="22" cy="18" r="10"/><circle cx="22" cy="55" r="10"/><circle cx="22" cy="92" r="10"/></g><circle cx="205" cy="55" r="17" fill="#fff"/><circle cx="376" cy="55" r="24" fill="#fff"/><path d="M365 56l8 8 14-17" stroke="#0071e3" stroke-width="4" stroke-linejoin="round"/></svg></div></li>
+<li><h3>AI assistants</h3><p>They read documents, sort requests and draft replies, and ask a person when they are not sure.</p>
+<div class="art" aria-hidden="true"><p class="say" style="color:var(--ink);margin:0">Which contracts renew this month?</p><p class="say" style="color:#fff">Three. I have drafted a note for each.</p></div></li>
+</ul>
+<div class="base">
+<h2>Then one system for the whole company.</h2>
+<p>I build on Frappe, the open-source platform behind ERPNext. Start with the part you need most and add the rest when you are ready. I set it up, move your data in, connect your other tools and look after it.</p>
+<ul class="apps">
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#0071e3"><path d="M8 11h16v14H8zM8 16h16M14 16v9M12 7h8v4h-8z"/></svg><h3>ERP</h3><p>Accounts, stock, buying and selling in one place, on ERPNext.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#d6336c"><path d="M16 15a4 4 0 100-8 4 4 0 000 8zM8 25c0-5 3.5-7 8-7s8 2 8 7"/></svg><h3>CRM and sales</h3><p>Every lead tracked, routed and followed up, on Frappe CRM.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#1a7f37"><path d="M7 10h18v15H7zM7 15h18M12 7v5M20 7v5M12.5 20l2.5 2.5 4.5-4.5"/></svg><h3>HR and payroll</h3><p>Attendance, leave, expenses and salaries, on Frappe HR.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#c2410c"><path d="M7 8h18v13H15l-5 4v-4H7z"/></svg><h3>Customer support</h3><p>Tickets, replies and response times, on Frappe Helpdesk.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#6741d9"><path d="M8 25V17M13.5 25V11M19 25v-6M24.5 25V8"/></svg><h3>Dashboards</h3><p>One trusted view of the business, on Frappe Insights.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#0b7285"><path d="M5 13l11-5 11 5-11 5zM10 16v6c3 2.5 9 2.5 12 0v-6"/></svg><h3>Staff training</h3><p>Courses and onboarding your team can finish, on Frappe Learning.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#495057"><path d="M6 8h20v16H6zM6 13h20M9.5 10.5h.1M12.5 10.5h.1"/></svg><h3>Portals and websites</h3><p>Pages where customers and suppliers help themselves.</p></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true" style="background:#1d1d1f"><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg><h3>Custom apps</h3><p>Your own process as software, on the Frappe Framework.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+<div class="cols"><img src="jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt"><div>
+<h2>AI pays off when people use it.</h2>
+<p>That is what my doctoral research across <strong>281 firms</strong> points to. Buying AI was not enough. Growth followed where it made daily work more efficient, and the link was stronger where teams used it deeply.</p>
+<p>I have done this from the inside too. At upGrad I rebuilt manual sales and revenue processes as automated workflows, which <strong>cut the wait for data by 80%</strong>, and led teams of up to 40 people.</p>
+</div></div>
+<dl>
+<div><dt>Doctorate in Business Administration, AI</dt><dd>ESGCI, Paris</dd></div>
+<div><dt>Master’s in Analytics and Management</dt><dd>Northeastern University, Toronto</dd></div>
+<div><dt>Engineer by training</dt><dd>Electronics and Telecommunication, D. J. Sanghvi College of Engineering, Mumbai</dd></div>
+</dl>
+<ol class="how">
+<li><h3>Find</h3><p>We walk through how work happens today and pick the one process worth fixing first.</p></li>
+<li><h3>Build</h3><p>I build it on Frappe, connect the tools you want to keep, and test it on your real cases.</p></li>
+<li><h3>Embed</h3><p>Your team learns it, uses it and owns it. Then we choose the next one.</p></li>
+</ol>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>What would you hand over first?</h2>
+<p>Tell me about one task that eats your team’s week. I will tell you whether it is worth automating.</p>
+<a class="btn" href="mailto:jayhvora@hotmail.com?subject=A%20task%20we%20want%20to%20automate">Email jayhvora@hotmail.com</a>
+<a class="also" href="https://www.linkedin.com/in/jayhvora">Connect on LinkedIn</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Kaamplete, the independent practice of Dr Jay Vora</span><span>Mumbai, India</span><span class="legal">Frappe and ERPNext are trademarks of Frappe Technologies. This is an independent practice, not affiliated with or endorsed by Frappe.</span></div></footer>
+
+<script>
+{
+const demos={
+ enquiry:{from:'A customer writes in',msg:'Can you quote for 120 units, delivered to Pune by the 14th?',steps:['Reads the quantity, city and date','Checks stock and the price list','Drafts the quote and a reply','Adds the enquiry to your CRM'],go:'Send quote',note:'Nothing goes out until you say so.',done:'Quote sent. A follow-up is set for Thursday.'},
+ invoice:{from:'A supplier sends a bill',msg:'Invoice attached for this month’s packaging: ₹48,600, due in 15 days.',steps:['Reads the invoice, line by line','Matches it to the purchase order','Flags a delivery charge you never agreed','Prepares the entry for your books'],go:'Approve',note:'The odd charge is yours to judge.',done:'Entry saved. The charge is queried with the supplier.'},
+ report:{from:'It is Monday, 8 am',msg:'The weekly sales report is due before the 9 o’clock meeting.',steps:['Pulls figures from the CRM and spreadsheets','Removes duplicate entries','Compares the week with the last one','Writes a five-line summary'],go:'Share report',note:'Read it first, then share it.',done:'Shared with the sales team, before the meeting.'}
+};
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur='enquiry',timers=[];
+const show=k=>{
+ cur=k;const d=demos[k];timers.forEach(clearTimeout);timers=[];
+ document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('from').textContent=d.from;$('msg').textContent=d.msg;$('note').textContent=d.note;$('go').textContent=d.go;$('go').disabled=!still;
+ $('steps').replaceChildren(...d.steps.map((s,i)=>{const li=document.createElement('li');li.textContent=s;
+  if(still)li.className='done';else timers.push(setTimeout(()=>li.className='done',600+i*550));return li}));
+ if(!still)timers.push(setTimeout(()=>$('go').disabled=false,600+d.steps.length*550));
+};
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+$('go').addEventListener('click',()=>{$('note').textContent=demos[cur].done;$('go').textContent='Kaamplete';$('go').disabled=true});
+show(cur);
+}
+</script>
+</body>
+</html>
