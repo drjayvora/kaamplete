@@ -10,6 +10,8 @@ OUT=pathlib.Path(os.environ.get('OUT',H.parent))
 BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
 DAY=datetime.date(2026,12,30);MAIL='jayhvora@hotmail.com';LI='https://www.linkedin.com/in/jayhvora'
 e=html.escape
+import hashlib
+VER=hashlib.md5(b''.join((H/f).read_bytes() for f in('base.css','extra.css','site.js','demo.js'))).hexdigest()[:8]
 CH='<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg>'
 LOGO=(H/'logo.svg').read_text()
 BYS={s[0]:s for s in S}
@@ -85,7 +87,7 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css">
+<link rel="stylesheet" href="{R}assets/site.css?v={VER}">
 {lds}
 </head>
 <body{f' class="{cls}"' if cls else ''}>
@@ -109,8 +111,8 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <div><h2>Kaamplete</h2><ul><li><a href="{R}about/">About</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
 <p class="base">Mumbai, India</p>
 </div></footer>
-<script src="{R}assets/site.js" defer></script>
-{f'<script src="{R}assets/{js}" defer></script>' if js else ''}
+<script src="{R}assets/site.js?v={VER}" defer></script>
+{f'<script src="{R}assets/{js}?v={VER}" defer></script>' if js else ''}
 </body>
 </html>
 '''
