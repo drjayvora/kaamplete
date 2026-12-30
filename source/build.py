@@ -111,7 +111,7 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <footer><div class="wrap">
 <div>{LOGO}<p>Digital transformation and AI automation for companies, by Dr Jay Vora.</p></div>
 <div><h2>Services</h2><ul class="two">{fs}</ul></div>
-<div><h2>Kaamplete</h2><ul><li><a href="{R}about/">About</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
+<div><h2>Kaamplete</h2><ul><li><a href="{R}about/">About</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 <p class="base">Mumbai, India</p>
 </div></footer>
 <script src="{R}assets/site.js?v={VER}" defer></script>
