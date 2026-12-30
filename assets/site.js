@@ -22,7 +22,7 @@ const step=(p,k)=>{const n=+p.dataset.n;p.dataset.step=k;$$('[data-at]',p).forEa
 const first=p=>Math.min(1,+p.dataset.n-1);
 const play=p=>{clearInterval(p.t);if(still)return step(p,+p.dataset.n);let k=first(p);step(p,k);p.t=setInterval(()=>{step(p,++k);if(k>=+p.dataset.n)clearInterval(p.t)},1000)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);play(e.target.closest('.play'))}}),{threshold:.35});
-$$('.play').forEach(p=>{if(still)return step(p,+p.dataset.n);step(p,first(p));io.observe(p.querySelector('.stage')||p.querySelector('.rail4,.hb')||p);const b=p.querySelector('.again');b&&b.addEventListener('click',()=>play(p))});
+$$('.play').forEach(p=>{if(still)return step(p,+p.dataset.n);step(p,first(p));io.observe(p.querySelector('.stage')||p.querySelector('.rail4,.hb,.tl li')||p);const b=p.querySelector('.again');b&&b.addEventListener('click',()=>play(p))});
 // services sub menu
 const jump=$$('.jump a');
 if(jump.length){const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;jump.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('now',on);if(on){a.setAttribute('aria-current','true');const u=a.closest('ul');u.scrollTo({left:a.offsetLeft-u.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});$$('.svc').forEach(s=>so.observe(s))}
@@ -32,6 +32,7 @@ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria
 // contact form: writes the email, the visitor sends it
 const f=d.getElementById('write');
 if(f){const cs=$$('.chips button',f);cs.forEach(c=>c.addEventListener('click',()=>{const v=c.getAttribute('aria-pressed')!=='true';cs.forEach(x=>x.setAttribute('aria-pressed',v&&x===c))}));
+ const nt=location.hash.match(/^#note=(.+)/);if(nt)try{f.elements.message.value=decodeURIComponent(nt[1]).slice(0,600)}catch{}
  const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');
  f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=cs.find(x=>x.getAttribute('aria-pressed')==='true'),about=c?c.textContent:'General';
   if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent(v.message+'\n\n'+v.name+'\n'+v.email);

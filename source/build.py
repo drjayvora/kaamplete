@@ -7,6 +7,7 @@ H=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(H))
 from services import S,I,T,ico
 import covers
 from pages import PG
+from industries import IN
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
 BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
 import urllib.parse
@@ -88,9 +89,6 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <link rel="icon" href="{R}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Kaamplete blog" href="{R}feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
 <link rel="stylesheet" href="{R}assets/site.css?v={VER}">
 {lds}
 </head>
@@ -102,6 +100,8 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <nav id="nav" aria-label="Main">
 <div class="has"><a href="{R}services/"{at('services')}>Services</a><button type="button" aria-expanded="false" aria-controls="menu" aria-label="Show all services">{CH}</button>
 <div class="menu" id="menu"><div class="wrap"><ul>{mi}</ul><a class="all" href="{R}services/">See all services</a></div></div></div>
+<a href="{R}industries/"{at('industries')}>Industries</a>
+<a href="{R}how-it-works/"{at('how')}>How it works</a>
 <a href="{R}about/"{at('about')}>About</a>
 <a href="{R}blog/"{at('blog')}>Blog</a>
 <a class="cta" href="{R}contact/"{at('contact')}>Contact</a>
@@ -112,8 +112,8 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <footer><div class="wrap">
 <div>{LOGO}<p>Digital transformation and AI automation for companies, by Dr Jay Vora.</p></div>
 <div><h2>Services</h2><ul class="two">{fs}</ul></div>
-<div><h2>Kaamplete</h2><ul><li><a href="{R}about/">About</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-<p class="base">Mumbai, India</p>
+<div><h2>Kaamplete</h2><ul class="two"><li><a href="{R}about/">About</a></li><li><a href="{R}how-it-works/">How it works</a></li><li><a href="{R}industries/">Industries</a></li><li><a href="{R}calculator/">Savings calculator</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+<p class="base">Mumbai, India <a href="{R}privacy/">Privacy</a></p>
 </div></footer>
 <script src="{R}assets/site.js?v={VER}" defer></script>
 {f'<script src="{R}assets/{js}?v={VER}" defer></script>' if js else ''}
@@ -143,9 +143,11 @@ top=re.sub(r'<ul class="kinds">.*?</ul>','',top,flags=re.S)
 for n,t in(('Process automation','Scattered steps become one flow.'),('AI assistants','They draft. You decide.'),('Learning and training','Portals, live training and AI-made lessons for your team.')):
     k=next(x[0] for x in S if x[1]==n)
     top,c=re.subn(f'<h3>{n}</h3><p>.*?</p>',f'<h3><a href="{{R}}services/{k}/">{n}</a></h3><p>{t}</p>',top,flags=re.S);assert c==1,n
+CALC0='<p class="also-do">Curious what one task costs you? <a href="{R}calculator/">Work it out in a minute</a>.</p>'
+CALC0='<p class="also-do">Made for '+', '.join(f'<a href="{{R}}industries/{g["slug"]}/">{g["name"].lower()}</a>' for g in IN[:-1])+f' and <a href="{{R}}industries/{IN[-1]["slug"]}/">{IN[-1]["name"].lower()}</a>.<br>'+CALC0[19:]
 rest=[x for x in S if x[0] not in('process-automation','ai-assistants','learning-and-training')]
 names=[f'<a href="{{R}}services/{x[0]}/">{x[1]}</a>' for x in rest]
-serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See all ten at work</a></p></div></section>'
+serv='<section id="services"><div class="wrap"><div class="intro"><h2>What I can take off your plate.</h2></div>'+top+'</ul><p class="also-do">Also '+', '.join(names[:-1])+' and '+names[-1]+'.</p><p><a class="btn" href="{R}services/">See all ten at work</a></p>'+CALC0+'</div></section>'
 ab='<section class="about"><div class="wrap"><div class="panel"><img src="{R}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt" loading="lazy"><div><h2>AI pays off when people use it.</h2><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across multiple MNCs, with a strong impact on the top and bottom line.</p><a class="btn" href="{R}about/">About me</a></div></div></div></section>'
 top3=[BYP[x] for x in('what-281-firms-taught-me-about-ai','which-process-to-automate-first','manuals-into-training-with-ai')]
 latest='<section class="blog latest"><div class="wrap"><div class="intro"><h2>Read before you spend.</h2><p><a href="{R}blog/">All articles</a></p></div><ul class="posts">'+''.join(tile(p) for p in top3)+'</ul></div></section>'
@@ -161,6 +163,9 @@ page('services/','AI automation, ERP, CRM and training services | Kaamplete','Se
  ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":s[1],"url":BASE+"services/"+s[0]+"/"} for i,s in enumerate(S)]}])
 def faqs(q):return ''.join(f'<details><summary>{a}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></summary><p>{b}</p></details>' for a,b in q)
 def faqld(q):return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in q]}
+def used(k):
+    l=[f'<a href="{{R}}industries/{g["slug"]}/">{g["name"].lower()}</a>' for g in IN if k in [x[0] for x in g['ex']]]
+    return '' if not l else ' Often a first step in '+(l[0] if len(l)==1 else ', '.join(l[:-1])+' and '+l[-1])+'.'
 for s in S:
     g=PG[s[0]];path=f'services/{s[0]}/';low=s[1] if s[1][:2] in('AI','CR','ER','HR') else s[1][0].lower()+s[1][1:]
     b=f'''<section class="sp play" data-n="4"><div class="wrap"><div class="txt"><p class="crumb"><a href="{{R}}services/">Services</a></p><h1>{g['h1']}</h1><p>{s[5]}</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
@@ -169,9 +174,73 @@ for s in S:
 <section class="chg"><div class="wrap"><h2>What changes.</h2><div class="cmp"><div><h3>Today</h3><ul>{''.join(f'<li>{x}</li>' for x in g['today'])}</ul></div><div><h3>After</h3><ul>{''.join(f'<li>{T}{x}</li>' for x in g['after'])}</ul></div></div></div></section>
 <section class="exs"><div class="wrap"><h2>Where it helps.</h2><ul>{''.join(f'<li><h3>{x}</h3><p>{y}</p></li>' for x,y in g['ex'])}</ul></div></section>
 <section class="ask2"><div class="wrap"><h2>Before you ask.</h2><div class="faq">{faqs(g['faq'])}</div></div></section>
-<section class="blog more2"><div class="wrap"><h2>Read more on {low}.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul><p class="also-do">Works well with {'{}, {} and {}'.format(*[f'<a href="{{R}}services/{x}/">{BYS[x][1]}</a>' for x in g['rel']])}.</p></div></section>'''
+<section class="blog more2"><div class="wrap"><h2>Read more on {low}.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul><p class="also-do">Works well with {'{}, {} and {}'.format(*[f'<a href="{{R}}services/{x}/">{BYS[x][1]}</a>' for x in g['rel']])}.{used(s[0])}</p></div></section>'''
     page(path,g['seo']+' | Kaamplete',g['desc'],b+band(),cur='services',crumbs=[('Services','services/'),(s[1],path)],
      ld=[{"@type":"Service","name":s[1],"serviceType":g['seo'],"description":g['desc'],"url":BASE+path,"provider":PROV,"areaServed":AREA},faqld(g['faq'])])
+# ---------- industries
+idx='<div class="wrap ptop"><h1>Your industry, with less busywork.</h1><p>The tools are similar. The daily problems are not. Pick yours.</p></div><section class="all10 five"><div class="wrap"><ul>'
+for g in IN:
+    idx+=f"""<li class="play" data-n="4">{stage((0,)*7+(g['col'],g['scene']))}<h2><a href="{{R}}industries/{g['slug']}/">{g['name']}</a></h2><p>{g['line']}</p></li>"""
+idx+='<li class="other"><h2>Something else?</h2><p>If people do the same task every week, it can probably be made lighter. Tell me what it is.</p><a class="btn" href="{R}contact/">Tell me about it</a></li></ul></div></section>'
+page('industries/','Industries: automation for growing companies | Kaamplete','How automation, ERP and AI help manufacturers, distributors, service firms, education and marketing teams, with a worked example for each.',idx,cur='industries',crumbs=[('Industries','industries/')],
+ ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":g['name'],"url":BASE+"industries/"+g['slug']+"/"} for i,g in enumerate(IN)]}])
+CALC='<p class="also-do">Curious what one task costs you? <a href="{R}calculator/">Work it out in a minute</a>.</p>'
+for g in IN:
+    path=f"industries/{g['slug']}/"
+    b=f"""<section class="sp play" data-n="4"><div class="wrap"><div class="txt"><p class="crumb"><a href="{{R}}industries/">Industries</a></p><h1>{g['h1']}</h1><p>{g['lead']}</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
+{stage((0,)*7+(g['col'],g['scene']))}
+{rail(g['flow'])}</div></section>
+<section class="chg"><div class="wrap"><h2>What changes.</h2><div class="cmp"><div><h3>Today</h3><ul>{''.join(f'<li>{x}</li>' for x in g['today'])}</ul></div><div><h3>After</h3><ul>{''.join(f'<li>{T}{x}</li>' for x in g['after'])}</ul></div></div></div></section>
+<section class="exs"><div class="wrap"><h2>Where I would start.</h2><ul>{''.join(f'<li><h3>{x}</h3><p>{y}</p><a href="{{R}}services/{k}/">{BYS[k][1]}</a></li>' for k,x,y in g['ex'])}</ul></div></section>
+<section class="ask2"><div class="wrap"><h2>Before you ask.</h2><div class="faq">{faqs(g['faq'])}</div></div></section>
+<section class="blog more2"><div class="wrap"><h2>Worth reading.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul>{CALC}</div></section>"""
+    page(path,g['seo']+' | Kaamplete',g['desc'],b+band(),cur='industries',crumbs=[('Industries','industries/'),(g['name'],path)],
+     ld=[{"@type":"Service","name":g['seo'],"description":g['desc'],"url":BASE+path,"provider":PROV,"areaServed":AREA,"audience":{"@type":"BusinessAudience","name":g['name']}},faqld(g['faq'])])
+# ---------- how it works and pricing
+HOW=[('Talk','You show me the task that hurts. I ask a few questions.','A straight yes or no on whether it is worth automating'),
+('Look','We walk through how the work runs today, using real examples.','A one-page map of the process'),
+('Plan','I write down what to automate, what to leave alone, the price and the dates.','A written plan with a fixed price'),
+('Build','I build in small steps, and you see each one working.','A version to try on your own cases'),
+('Teach','Your team learns on their own work, not on slides.','Short guides and lessons they can go back to'),
+('Look after','I watch how it is used, fix what gets in the way, and we pick what comes next.','Monthly care, if you want it')]
+HQ=[('Why is there no price list?','Two companies can ask for the same thing and need very different work. A number without a look at your process would be a guess, and you would pay for my mistake.'),
+('Can we stop after the plan?','Yes. No work starts until you agree to it. If you decide to wait, the plan is yours to use.'),
+('What if the work changes halfway?','Small changes are normal. If something new changes the price or the date, you hear about it first and decide.'),
+('How long does a first project take?','It depends on the process, so the plan gives dates for each step. I keep the first project small on purpose, so your team sees a result early.')]
+hw=f"""<section class="hw play" data-n="6"><div class="wrap"><div class="hs"><h1>From first call to daily use.</h1><p>Six steps. At each one, you know what you get and what comes next.</p><a class="btn" href="{{R}}contact/">Start with a talk</a></div>
+<ol class="tl">{''.join(f'<li data-at="{i}"><i aria-hidden="true">{i}</i><div><h2>{a}</h2><p>{b}</p></div><p class="get"><small>You get</small>{c}</p></li>' for i,(a,b,c) in enumerate(HOW,1))}</ol></div></section>
+<section class="chg" id="pricing"><div class="wrap"><h2>How pricing works.</h2><div class="cmp"><div><h3>The project: one fixed price</h3><ul><li>{T}Agreed in writing before work starts</li><li>{T}Covers building, moving data, testing and training</li><li>{T}Paid in stages, as parts are finished</li></ul></div><div><h3>After launch: monthly care</h3><ul><li>{T}Optional, and you can stop it</li><li>{T}Fixes, small changes and regular checks</li><li>{T}A look at what to improve next</li></ul></div></div>
+<p class="note">Software subscriptions, AI usage and message charges come from other companies. The plan lists them separately, so you see the full cost before you decide.</p></div></section>
+<section class="exs"><div class="wrap"><h2>What moves the price.</h2><ul><li><h3>Tools to connect</h3><p>Two are simpler than six.</p></li><li><h3>State of the data</h3><p>Clean lists move quickly. Messy ones need care.</p></li><li><h3>Exceptions</h3><p>Every “except when” is a rule to build and test.</p></li><li><h3>People to train</h3><p>Ten people in one office, or two hundred in five.</p></li></ul>{CALC}</div></section>
+<section class="ask2"><div class="wrap"><h2>Before you ask.</h2><div class="faq">{faqs(HQ)}</div></div></section>"""
+page('how-it-works/','How it works and pricing | Kaamplete AI automation','How a project with Kaamplete runs, from the first talk to daily use: six steps, what you get at each one, and how fixed pricing works.',hw+band(),cur='how',crumbs=[('How it works','how-it-works/')],ld=[faqld(HQ)])
+# ---------- calculator
+def sl(k,label,lo,hi,st,v,out):return f'<div class="sl"><label for="c-{k}">{label}</label><output for="c-{k}" data-o="{k}">{out}</output><input type="range" id="c-{k}" name="{k}" min="{lo}" max="{hi}" step="{st}" value="{v}"></div>'
+cl=f"""<section class="talk calc"><div class="wrap"><form id="calc"><h1>What is that task costing you?</h1>
+<div class="chips" role="group" aria-label="Start from an example"><button type="button" aria-pressed="false" data-v="8,2,60">Entering bills</button><button type="button" aria-pressed="false" data-v="5,3,70">Weekly reports</button><button type="button" aria-pressed="false" data-v="6,2,50">Chasing payments</button><button type="button" aria-pressed="false" data-v="10,2,40">Answering enquiries</button></div>
+{sl('h','Hours a week, per person',1,40,1,6,'6 hours')}{sl('p','People who do it',1,50,1,3,'3 people')}{sl('c','Monthly cost of one person',10000,300000,5000,40000,'₹40,000')}{sl('s','Share that could run by itself',10,90,5,50,'50%')}
+</form><aside class="res" aria-live="polite" aria-atomic="true"><p>This task costs you</p><p class="big" data-o="cost">₹1,96,364</p><p>a year. That is <b><span data-o="hrs">864</span> hours</b>, or <span data-o="mon">about 5 months</span> of one person’s work.</p>
+<div class="cb" aria-hidden="true"><div><span>Today</span><u style="--v:100%"></u></div><div><span>After</span><u id="left" style="--v:50%"></u></div></div>
+<p>You could free up <b data-o="save">₹98,182</b> and <b><span data-o="shrs">432</span> hours</b> a year.</p><a class="btn" id="sendit" data-to="{{R}}contact/" href="{{R}}contact/">Send me these numbers</a></aside></div></section>
+<section class="ask2"><div class="wrap"><h2>How the sum works.</h2><div class="sum3"><div><h3>The formula</h3><p>Hours a week, times people, times 48 working weeks. Each hour costs one month’s pay divided by 176 hours, which is 22 days of 8 hours.</p></div><div><h3>What it leaves out</h3><p>The cost of building and running the automation. It also skips mistakes, late payments and lost customers, which can cost more than the hours.</p></div><div><h3>How to read it</h3><p>It is an estimate, not a quote. Saved hours are worth money only when people use them for something better.</p></div></div></div></section>"""
+page('calculator/','Automation savings calculator in rupees | Kaamplete','Work out what a repeated task costs your company each year in hours and rupees, and how much you could free up by automating part of it.',cl+band('Is the number bigger than you expected?','Tell me about the task. I will say how much of it can really run by itself.'),crumbs=[('Savings calculator','calculator/')],js='calc.js',
+ ld=[{"@type":"WebApplication","name":"Automation savings calculator","url":BASE+"calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":PROV}])
+# ---------- privacy
+pv=f"""<div class="wrap ptop"><h1>Your details, in plain words.</h1><p>What this website collects, why, and how to have it removed. Updated {DAY.day} {DAY:%B %Y}.</p></div>
+<section class="pv"><div class="wrap"><div class="prose">
+<figure class="fig play" data-n="4"><figcaption>What happens when you send the form</figcaption>{rail([('You press send','Name, email and message.'),('Web3Forms','Passes it on and keeps a copy.'),('My inbox','Only I read it.'),('Your call','Ask, and I delete it.')])}</figure>
+<h2>Who is responsible</h2><p>Kaamplete is the business name of Dr Jay Vora, based in Mumbai, India. For anything about your details, write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+<h2>What I collect</h2><p>Only what you choose to send: your name, email address, the topic you pick and your message. I use it to reply to you and to talk about possible work. I do not sell it, and I do not add you to a mailing list.</p><p>Please leave out private information about customers or staff, passwords and bank details.</p>
+<h2>Who else handles it</h2><ul>
+<li><strong>Web3Forms</strong> delivers the contact form. It keeps a copy of each message, and may record your IP address, browser and the time. It uses servers in the United States. Copies are kept for up to three years, or less if I shorten that. <a href="https://docs.web3forms.com/getting-started/faq">Web3Forms explains this here</a>.</li>
+<li><strong>GitHub</strong> hosts this website and logs visitors’ IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub explains this here</a>.</li>
+<li><strong>Email providers.</strong> Your message reaches me through ordinary email services.</li>
+<li><strong>WhatsApp and LinkedIn</strong> follow their own privacy rules if you contact me there.</li></ul>
+<h2>What this site does not do</h2><p>It sets no cookies, runs no advertising and uses no visitor tracking. The savings calculator works inside your browser. Your numbers reach me only if you choose to send them.</p>
+<h2>How long I keep it</h2><p>For as long as we are talking or working together. After that I keep only what I need for business or legal records.</p>
+<h2>Your choices</h2><p>You can ask what I hold about you, have it corrected, withdraw your consent or have it deleted. Write to me, and I will act on it as soon as I can and within 90 days at most. If my answer does not settle it, Indian law lets you take a complaint to the Data Protection Board of India.</p>
+<h2>Changes</h2><p>If this page changes, the date at the top changes too.</p></div></div></section>"""
+page('privacy/','Privacy: what happens to your details | Kaamplete','What the Kaamplete website collects when you use the contact form, who handles it, how long it is kept and how to have it deleted.',pv,crumbs=[('Privacy','privacy/')])
 # ---------- about
 abt=f'''<div class="wrap who"><div><h1>AI pays off when people use it.</h1><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across <strong>multiple MNCs</strong>, with a <strong>strong impact on both the top and bottom line</strong>. Now I do it for growing companies, directly.</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
 <img src="{{R}}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt"></div>
@@ -196,7 +265,7 @@ ct=f'''<section class="talk"><div class="wrap"><form id="write" data-key="{FORM_
 <div class="pair"><div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div><div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
 <label for="task">What takes too long?</label><textarea id="task" name="message" required></textarea>
 <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="send"><button class="btn" type="submit">{'Send message' if FORM_KEY else 'Open the email'}</button><p id="sent" role="status">{'Goes straight to my inbox, delivered by Web3Forms.' if FORM_KEY else 'This opens your own email app with the message written.'}</p></div></form>
+<div class="send"><button class="btn" type="submit">{'Send message' if FORM_KEY else 'Open the email'}</button><p id="sent" role="status">{'Goes straight to my inbox, delivered by Web3Forms. <a href="{R}privacy/">Privacy</a>' if FORM_KEY else 'This opens your own email app with the message written.'}</p></div></form>
 <aside aria-label="Other ways to reach me"><div class="me"><img src="{{R}}jay-vora.jpg" alt="" width="64" height="64"><p><b>Dr Jay Vora</b><br>I read every message myself.</p></div>
 {way(WA,IC_WA,'WhatsApp me','Opens a chat')}{way('mailto:'+MAIL,IC_EM,'Email me',MAIL,False)}{way(LI,IC_LI,'LinkedIn','in/jayhvora')}
 <p class="at">Mumbai, India. We can meet, call or work online.</p></aside></div></section>
@@ -224,8 +293,8 @@ page('404','Page not found | Kaamplete','This page does not exist.','<div class=
 # ---------- files
 a=OUT/'assets';a.mkdir(exist_ok=True)
 (a/'site.css').write_text((H/'base.css').read_text()+(H/'extra.css').read_text())
-for f in('site.js','demo.js'):shutil.copy(H/f,a/f)
-urls=['','services/']+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
+for f in('site.js','demo.js','calc.js','inter.woff2'):shutil.copy(H/f,a/f)
+urls=['','services/','industries/','how-it-works/','calculator/','privacy/']+[f"industries/{g['slug']}/" for g in IN]+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{DAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 (OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{DAY:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in rest)+'</channel></rss>\n')
 (OUT/'.nojekyll').touch()

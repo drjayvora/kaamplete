@@ -1,0 +1,13 @@
+(()=>{const f=document.getElementById('calc'),o=k=>document.querySelectorAll(`[data-o="${k}"]`),put=(k,v)=>o(k).forEach(x=>x.textContent=v);
+const n=x=>Math.round(x).toLocaleString('en-IN'),r=x=>'₹'+n(x),chips=[...f.querySelectorAll('.chips button')];
+const run=()=>{const v=Object.fromEntries(['h','p','c','s'].map(k=>[k,+f.elements[k].value]));
+ const hrs=v.h*v.p*48,cost=hrs*v.c/176,back=v.s/100;
+ put('h',v.h+(v.h===1?' hour':' hours'));put('p',v.p+(v.p===1?' person':' people'));put('c',r(v.c));put('s',v.s+'%');
+ put('cost',r(cost));put('hrs',n(hrs));const m=hrs/176;put('mon',m<1?'under a month':m<1.5?'about a month':m<12?'about '+Math.round(m)+' months':'about '+(m/12).toFixed(1).replace('.0','')+(m/12<1.05?' year':' years'));
+ put('save',r(cost*back));put('shrs',n(hrs*back));put('left',r(cost*(1-back)));
+ document.getElementById('left').style.setProperty('--v',(100-v.s)+'%');
+ f.querySelectorAll('input').forEach(i=>i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%'));
+ const c=chips.find(x=>x.getAttribute('aria-pressed')==='true');
+ document.getElementById('sendit').href=document.getElementById('sendit').dataset.to+'#note='+encodeURIComponent(`${c?c.textContent+': t':'T'}his task takes ${v.p===1?'one person':v.p+' people'} about ${v.h} ${v.h===1?'hour':'hours'} a week${v.p>1?' each':''}. That is around ${n(hrs)} hours and ${r(cost)} a year. I would like to know how much of it can run by itself.`)};
+chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===b));const[h,p,s]=b.dataset.v.split(',');f.elements.h.value=h;f.elements.p.value=p;f.elements.s.value=s;run()}));
+f.addEventListener('input',run);f.addEventListener('submit',e=>e.preventDefault());run()})();

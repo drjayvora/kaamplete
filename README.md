@@ -2,7 +2,7 @@
 
 Plain HTML, served by GitHub Pages from the root of `main`. The pages are generated from `source/`.
 
-- Articles: `source/posts/*.md`. Services: `source/services.py` and `source/pages.py`. Other pages and menus: `source/build.py`.
+- Articles: `source/posts/*.md`. Services: `source/services.py` , `source/pages.py` and `source/industries.py`. Other pages and menus: `source/build.py`.
 - Look: `source/base.css` and `source/extra.css`. Behaviour: `source/site.js` and `source/demo.js`.
 - Illustrations: `source/covers.py`. `share.jpg` in each article folder and `og.png` are the link preview pictures.
 
@@ -11,3 +11,5 @@ Rebuild after a change: `pip install markdown && python3 source/build.py`
 Contact form: put a Web3Forms access key in `FORM_KEY` in `source/build.py` and rebuild. While it is empty, the form opens the visitor's email app.
 
 Moving to a new domain: change `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
+
+The Inter font is served from this site under the SIL Open Font License (`source/inter-LICENSE.txt`).
