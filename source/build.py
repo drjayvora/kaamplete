@@ -8,7 +8,7 @@ from services import S,I,T,ico
 import covers
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
 BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
-FORM_KEY=''  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
+FORM_KEY='154c8a79-7ee5-4ad3-af45-bece2090129f'  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
 DAY=datetime.date(2026,12,30);MAIL='jayhvora@hotmail.com';LI='https://www.linkedin.com/in/jayhvora'
 e=html.escape
 import hashlib
