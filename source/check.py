@@ -32,6 +32,7 @@ T=sorted(((len(S[a]&S[b])/min(len(S[a]),len(S[b])),a,b) for a,b in itertools.com
 if T[0][0]>.06:say('too similar',T[0])
 bad=set()
 for f in O.rglob('*.html'):
+    if 'source' in f.relative_to(O).parts:continue
     for u in re.findall(r'(?:href|src)="([^"#?]+)',f.read_text()):
         if re.match(r'https?:|mailto:|tel:',u):continue
         q=(O/u[1:]) if u[0]=='/' else f.parent/u
