@@ -4,7 +4,7 @@ Plain HTML, served by GitHub Pages from the root of `main`. The pages are genera
 
 - Articles: `source/posts/*.md`. Services: `source/services.py` , `source/pages.py` and `source/industries.py`. Other pages and menus: `source/build.py`.
 - Look: `source/base.css` and `source/extra.css`. Behaviour: `source/site.js` and `source/demo.js`.
-- Illustrations: `source/covers.py`. `share.jpg` in each article folder and `og.png` are the link preview pictures.
+- Illustrations: `source/covers.py`. `share.jpg` in each article folder and `og.png` are the link preview pictures. New articles use `source/art.py`: an `art:` line in the post names a layout and its objects. Posts take a `date:` line. A new article needs its own `share.jpg` (1200x630, cropped from `cover.svg`).
 
 Rebuild after a change: `pip install markdown && python3 source/build.py`
 

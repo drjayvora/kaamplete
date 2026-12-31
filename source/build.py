@@ -5,7 +5,7 @@ import html,json,os,re,sys,pathlib,datetime,shutil
 import markdown
 H=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(H))
 from services import S,I,T,ico
-import covers
+import covers,art
 from pages import PG
 from industries import IN
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
@@ -44,15 +44,15 @@ def fig(kind,title,body):
     raise SystemExit('unknown figure '+kind)
 def load():
     ps=[]
-    for f in sorted((H/'posts').glob('*.md')):
-        head,body=f.read_text().split('\n---\n',1);m=dict(l.split(': ',1) for l in head.replace("'",'’').strip().splitlines())
-        m['slug']=f.stem.split('-',1)[1];m['n']=int(f.stem.split('-')[0])
+    for f in sorted((H/'posts').glob('*.md'),key=lambda f:int(f.stem.split('-')[0])):
+        head,body=f.read_text().split('\n---\n',1);m=dict(l.split(': ',1) for l in re.sub(r'"([^"]*)"',r'“\1”',head).replace("'",'’').strip().splitlines())
+        m['slug']=f.stem.split('-',1)[1];m['n']=int(f.stem.split('-')[0]);m['day']=datetime.date.fromisoformat(m['date']) if 'date' in m else DAY;m.setdefault('alt',art.alt(m['art']) if 'art' in m else '')
         body,src=body.split('\n## Sources\n') if '\n## Sources\n' in body else (body,'')
         figs=[]
         def keep(x):figs.append(fig(x[1],x[2].strip(),x[3]));return f'\n\nFIG{len(figs)-1}FIG\n\n'
         m['words']=len(re.sub(r':::|\|','',body).split())
         body=re.sub(r'^::: (\w+) (.+?)\n(.*?)^:::$',keep,body,flags=re.S|re.M)
-        h=markdown.markdown(body,extensions=['smarty']);h=re.sub(r'<p>FIG(\d+)FIG</p>',lambda x:figs[int(x[1])],h)
+        h=markdown.markdown(body,extensions=['smarty','sane_lists']);h=re.sub(r'<p>FIG(\d+)FIG</p>',lambda x:figs[int(x[1])],h)
         m['html']=re.sub(r'href="s:([\w-]+)"',r'href="../../services/\1/"',re.sub(r'href="b:([\w-]+)"',r'href="../\1/"',h))
         m['src']=markdown.markdown(src.strip(),extensions=['smarty']) if src else '';ps.append(m)
     return ps
@@ -131,9 +131,10 @@ GRAPH=[{"@type":"WebSite","@id":BASE+"#site","url":BASE,"name":"Kaamplete","inLa
 {"@type":"ProfessionalService","@id":BASE+"#business","name":"Kaamplete","url":BASE,"description":BIZ,"image":BASE+"og.png","logo":BASE+"apple-touch-icon.png","email":MAIL,"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"founder":{"@id":BASE+"#jay"},"knowsAbout":["Digital transformation","AI automation"]+[s[1] for s in S],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s[1],"url":BASE+"services/"+s[0]+"/"}} for s in S]},
 {"@type":"Person","@id":BASE+"#jay","name":"Dr Jay Vora","jobTitle":"Founder","url":BASE+"about/","image":BASE+"jay-vora.jpg","worksFor":{"@id":BASE+"#business"},"sameAs":[LI]}]
 P=load();BYP={p['slug']:p for p in P}
-def tile(p,lead=False):
+def tile(p,lead=False,find=False):
+    q=f' data-q="{e(p["seo"]+" "+p["desc"])}"' if find else ''
     img=f'<img src="{{R}}blog/{p["slug"]}/cover.svg" width="1200" height="675" alt="" loading="{"eager" if lead else "lazy"}">'
-    return f'<li data-c="{p["cat"]}"{" class=lead1 data-lead" if lead else ""}><a href="{{R}}blog/{p["slug"]}/">{img}<div><h3>{p["title"]}</h3>{"<p>"+p["desc"]+"</p>" if lead else ""}<small>{mins(p)} min read</small></div></a></li>'
+    return f'<li data-c="{p["cat"]}"{q}{" class=lead1 data-lead" if lead else ""}><a href="{{R}}blog/{p["slug"]}/">{img}<div><h3>{p["title"]}</h3>{"<p>"+p["desc"]+"</p>" if lead else ""}<small>{mins(p)} min read</small></div></a></li>'
 mins=lambda p:max(2,round(p['words']/220))
 # ---------- home
 old=(H/'home.html').read_text()
@@ -280,32 +281,37 @@ ct=f'''<section class="talk"><div class="wrap"><form id="write" data-key="{FORM_
 page('contact/','Contact Kaamplete | Talk to Dr Jay Vora about automation','Tell Dr Jay Vora which task slows your company down, and find out whether it is worth automating. WhatsApp, email or a call, from Mumbai, India.',ct,cur='contact',crumbs=[('Contact','contact/')],ld=[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}])
 # ---------- blog
 cats=[];[cats.append(p['cat']) for p in P if p['cat'] not in cats]
-lead=BYP['what-281-firms-taught-me-about-ai'];rest=[lead]+[p for p in P if p is not lead]
-bl='<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><h2 class="vh">All articles</h2><ul class="posts">'+''.join(tile(p,p is lead) for p in rest)+'</ul></div></section>'
+lead=BYP['what-281-firms-taught-me-about-ai']
+def mix(ps):  # one from each topic in turn, so neighbours on the page differ
+    q={c:[p for p in ps if p['cat']==c] for c in cats};out=[]
+    while any(q.values()):out+=[v.pop(0) for v in q.values() if v]
+    return out
+rest=[lead]+mix([p for p in P if p is not lead])
+bl=f'<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="find"><label class="vh" for="find">Search the articles</label><input type="search" id="find" placeholder="Search {len(P)} articles" autocomplete="off"></div><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><h2 class="vh">All articles</h2><p class="none" role="status" hidden>Nothing found. Try a shorter word, or <a href="{R}contact/">ask me</a>.</p><ul class="posts" id="all">'+''.join(tile(p,p is lead,True) for p in rest)+'</ul><p class="moreb"><button type="button" class="btn" id="more" hidden>Show more</button></p></div></section>'
 page('blog/','Blog: AI automation, ERP, CRM and training guides | Kaamplete','Practical guides by Dr Jay Vora on AI automation, ERP, CRM, payroll, dashboards and staff training for growing companies in India.',bl+band(),cur='blog',crumbs=[('Blog','blog/')],ld=[{"@type":"Blog","name":"Kaamplete blog","url":BASE+"blog/","author":GRAPH[2]}])
-nice=f'{DAY.day} {DAY:%B %Y}'
 for p in P:
-    s=BYS[p['service']];rel=[BYP[x.strip()] for x in p['related'].split(',')];path=f'blog/{p["slug"]}/'
+    s=BYS[p['service']];rel=[BYP[x.strip()] for x in p['related'].split(',')];path=f'blog/{p["slug"]}/';day=p['day'];nice=f'{day.day} {day:%B %Y}'
     b=f'''<article><div class="wrap"><p class="crumb"><a href="{{R}}blog/">Blog</a></p><h1>{p['title']}</h1><p class="sum">{p['desc']}</p>
-<div class="byl"><img src="{{R}}jay-vora.jpg" width="44" height="44" alt=""><div><a href="{{R}}about/">Dr Jay Vora</a><span><time datetime="{DAY}">{nice}</time>, {mins(p)} min read</span></div></div></div>
+<div class="byl"><img src="{{R}}jay-vora.jpg" width="44" height="44" alt=""><div><a href="{{R}}about/">Dr Jay Vora</a><span><time datetime="{day}">{nice}</time>, {mins(p)} min read</span></div></div></div>
 <div class="cover"><img src="cover.svg" width="1200" height="675" alt="{e(p['alt'])}"></div>
 <div class="wrap"><div class="prose">{p['html']}</div>
 {f'<div class="srcl"><h2>Sources</h2>{p["src"]}</div>' if p['src'] else ''}
 <aside class="next"><h2>{p['ask']}</h2><p>{s[4]} That is what I build under {s[1]}.</p><a class="btn" href="{{R}}services/{s[0]}/">See how it works</a></aside></div></article>
 <section class="more"><div class="wrap"><h2>Read next.</h2><ul class="posts">{''.join(tile(r) for r in rel)}</ul></div></section>'''
     page(path,p['seo']+' | Kaamplete',p['desc'],b,cur='blog',crumbs=[('Blog','blog/'),(p['title'],path)],img=path+'share.jpg',alt=p['title'],typ='article',
-      ld=[{"@type":"BlogPosting","headline":p['title'],"description":p['desc'],"image":BASE+path+'share.jpg',"datePublished":str(DAY),"dateModified":str(DAY),"inLanguage":"en-IN","mainEntityOfPage":BASE+path,"author":{"@type":"Person","name":"Dr Jay Vora","url":BASE+"about/"},"publisher":{"@type":"Organization","name":"Kaamplete","url":BASE,"logo":BASE+"apple-touch-icon.png"}}])
-    (OUT/path/'cover.svg').write_text(covers.cover(p['slug']))
+      ld=[{"@type":"BlogPosting","headline":p['title'],"description":p['desc'],"image":BASE+path+'share.jpg',"datePublished":str(day),"dateModified":str(day),"inLanguage":"en-IN","mainEntityOfPage":BASE+path,"author":{"@type":"Person","name":"Dr Jay Vora","url":BASE+"about/"},"publisher":{"@type":"Organization","name":"Kaamplete","url":BASE,"logo":BASE+"apple-touch-icon.png"}}])
+    (OUT/path/'cover.svg').write_text(art.draw(p['art'],p['n']) if 'art' in p else covers.cover(p['slug']))
 page('404','Page not found | Kaamplete','This page does not exist.','<div class="wrap ptop"><h1>This page is not here.</h1><p>The link may be old. Try the <a href="{R}">home page</a>, the <a href="{R}services/">services</a> or the <a href="{R}blog/">blog</a>.</p></div>',noindex=True)
 # ---------- files
 a=OUT/'assets';a.mkdir(exist_ok=True)
 (a/'site.css').write_text((H/'base.css').read_text()+(H/'extra.css').read_text())
 for f in('site.js','demo.js','calc.js','inter.woff2'):shutil.copy(H/f,a/f)
 urls=['','services/','industries/','how-it-works/','calculator/','privacy/']+[f"industries/{g['slug']}/" for g in IN]+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{PDAY if u=='privacy/' else DAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
-(OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{DAY:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in rest)+'</channel></rss>\n')
+MOD={f'blog/{p["slug"]}/':p['day'] for p in P}|{'privacy/':PDAY,'blog/':max(p['day'] for p in P)}
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{MOD.get(u,DAY)}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+(OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{p["day"]:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in sorted(rest,key=lambda p:-p['n'])[:50])+'</channel></rss>\n')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 (OUT/f'{INDEXNOW}.txt').write_text(INDEXNOW)
 (OUT/'.nojekyll').touch()
 
-print(len(P),'posts',[(p['slug'],p['words']) for p in P])
+print(len(P),'posts')

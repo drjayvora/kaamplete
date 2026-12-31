@@ -347,3 +347,8 @@ footer .base a,#sent a{text-decoration:underline}
 footer .base button{margin-left:18px;padding:0;border:0;background:none;color:#56565b;line-height:32px;text-decoration:underline}
 @media(max-width:560px){.ck{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch;padding:16px}.ck div button{flex:1}}
 @media print{.ck{display:none}}
+
+.find{margin-bottom:18px}.find input{width:100%;max-width:460px;min-height:50px;padding:0 22px;border:0;border-radius:99px;background:var(--mist);font:inherit;font-size:17px;color:var(--ink)}.find input::placeholder{color:var(--soft)}.find input:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+.moreb{margin-top:64px;text-align:center}.moreb [hidden],.posts [hidden],.none[hidden]{display:none}.none{font-size:19px;color:var(--soft)}
+.prose>blockquote{margin:28px 0 0;padding:22px 28px;border-radius:22px;background:var(--sky)}.prose>blockquote p+p{margin-top:12px}
+.prose>pre{margin-top:24px;padding:22px 26px;border-radius:22px;background:var(--mist);font:inherit;white-space:pre-wrap}.prose>h3{margin-top:32px}

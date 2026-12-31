@@ -44,9 +44,15 @@ $$('.play').forEach(p=>{if(still)return step(p,+p.dataset.n);step(p,first(p));io
 // services sub menu
 const jump=$$('.jump a');
 if(jump.length){const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;jump.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('now',on);if(on){a.setAttribute('aria-current','true');const u=a.closest('ul');u.scrollTo({left:a.offsetLeft-u.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});$$('.svc').forEach(s=>so.observe(s))}
-// blog filter
-const fs=$$('.filters button');
-fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;$$('.posts li').forEach(l=>{l.hidden=!!c&&l.dataset.c!==c;l.classList.toggle('lead1',!c&&l.hasAttribute('data-lead'))})}));
+// blog: topic, search and show more (every link stays in the page)
+const al=d.getElementById('all');
+if(al){const fs=$$('.filters button'),li=[...al.children],inp=d.getElementById('find'),mo=d.getElementById('more'),no=d.querySelector('.none');let c='',n=25;
+ li.forEach(l=>l.dataset.t=(l.textContent+' '+l.dataset.q+' '+l.dataset.c).toLowerCase());
+ const show=()=>{const w=inp.value.toLowerCase().split(/\s+/).filter(Boolean),hit=li.filter(l=>(!c||l.dataset.c===c)&&w.every(x=>l.dataset.t.includes(x)));
+  li.forEach(l=>{l.hidden=true;l.classList.toggle('lead1',!c&&!w.length&&l.hasAttribute('data-lead'))});hit.slice(0,n).forEach(l=>l.hidden=false);mo.hidden=hit.length<=n;no.hidden=hit.length>0;return hit};
+ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));c=b.dataset.c;n=c?24:25;show()}));
+ inp.addEventListener('input',()=>{n=24+!c;show()});
+ mo.addEventListener('click',()=>{const o=n;n+=24;const h=show()[o];h&&h.querySelector('a').focus({preventScroll:true})});show()}
 // contact form: writes the email, the visitor sends it
 const f=d.getElementById('write');
 if(f){const ph=f.elements.phone,nm=f.elements.name;
