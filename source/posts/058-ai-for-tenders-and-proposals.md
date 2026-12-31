@@ -7,6 +7,7 @@ related: how-to-write-prompts-for-work, quotation-follow-up, contract-renewal-tr
 ask: Proposals eating your weekends?
 date: 2026-12-31
 art: loop doc spark stamp
+short: Let AI read and list every condition, date and document. Write your understanding, method and price yourself.
 ---
 A tender arrives on Friday: eighty pages, due in ten days. Somewhere on page 61 is a sentence saying that bids without a certain certificate will be rejected. Last time, you found it on day nine.
 

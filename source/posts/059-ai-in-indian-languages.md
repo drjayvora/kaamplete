@@ -7,6 +7,7 @@ related: ai-voice-agent-script, whatsapp-business-automation, first-response-tim
 ask: Customers in more than one language?
 date: 2026-12-31
 art: hub chat globe wave phone book
+short: Yes for typed Hindi and mixed messages, with care for smaller languages and voice. Begin by translating what comes in.
 ---
 A customer types: "Bhaiya mera order abhi tak nahi aaya, tracking bhi kaam nahi kar raha." Your support tool files it under "Other".
 

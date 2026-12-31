@@ -7,6 +7,7 @@ related: kpis-for-small-business, ai-for-meeting-notes, single-source-of-truth
 ask: Want the numbers ready by Monday?
 date: 2026-12-31
 art: loop clock team flag
+short: Five minutes on last week's promises, seven on numbers that crossed a line, the rest on one or two problems, ending with who does what by when.
 ---
 The weekly meeting has a way of filling whatever time it is given. Everybody reports what they did. Two people discuss something that concerns only them. At the end, someone says, "Good, let us take that offline," and nothing has been decided.
 

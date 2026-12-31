@@ -7,6 +7,7 @@ related: missed-calls-and-lost-customers, order-updates-customers-want, ai-assis
 ask: Want WhatsApp tied into your orders?
 date: 2026-12-31
 art: loop chat phone bolt
+short: Order updates, payment links, reminders and out-of-hours replies are good first steps. You pay per message, and marketing costs most.
 ---
 In India, your customers are already on WhatsApp and so are your salespeople, each on their own phone. When one of them leaves, a year of conversations leaves too. That alone is a reason to do this properly.
 
@@ -23,10 +24,24 @@ Meta charges for each delivered message, by type. These rates for India were rep
 ::: bars Price per message in India
 Marketing: offers, news | 100;₹0.86
 Utility: order and payment updates | 13;₹0.115
+Authentication: login codes | 13;₹0.115
 Service: your replies in a chat | 13;₹0.115 | x
 :::
 
-One thing changed recently. Until October 2026, replying to a customer within 24 hours was free. Now each business number gets 1,000 free service replies a month, and further ones are charged. It is not a lot of money, but a chatty bot that sends five short bubbles in place of one message now costs five times as much. Rates change every quarter at most, so check before you plan a budget.
+Two things changed on 1 October 2026. Until then, replying to a customer within 24 hours was free. Now each business number gets 1,000 free service replies a month, and further ones are charged. Order updates sent inside that 24-hour window used to be free as well, and now they cost the same as outside it.
+
+::: sum Estimate your monthly bill
+s | Replies in chats | 5000
+u | Order and payment updates | 2000
+m | Marketing messages | 1000
+= a | Replies, after 1,000 free | max(s-1000,0)*0.115 | ₹{0}
+= b | Updates | u*0.115 | ₹{0}
+= c | Marketing | m*0.8631 | ₹{0}
+= t | Total for Meta | a+b+c | ₹{0}
+note: One business number, rates of late 2026. Tax and your provider's fee come on top.
+:::
+
+It is not a lot of money, but a chatty bot that sends five short bubbles in place of one message now costs five times as much. If you use Meta's own AI agent, that is charged separately, by the amount of text it handles. Rates do change, so check before you plan a budget.
 
 ## What to automate first
 
@@ -56,4 +71,5 @@ Beyond the rules, use restraint. People open WhatsApp for their family. If you s
 Decide what happens to your current number, because moving it to the platform affects how the app works on it. Collect customer chats from personal phones, with care for privacy. And name one person who watches the inbox at any given hour. Automation can say "hello" in one second. It cannot care whether the hello was ever followed by an answer.
 
 ## Sources
+- [Business Standard, WhatsApp business pricing changes from 1 October 2026](https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html).
 - [Flowcall, WhatsApp Business API pricing by country](https://www.flowcall.co/blog/whatsapp-business-api-pricing), for the rates and the October 2026 change.

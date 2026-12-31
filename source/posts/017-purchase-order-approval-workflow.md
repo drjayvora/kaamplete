@@ -7,6 +7,7 @@ related: approval-matrix-delegation-of-authority, three-way-matching-explained, 
 ask: Orders stuck waiting for a signature?
 date: 2026-12-31
 art: flow list stamp cart
+short: Two approval levels are enough for most growing firms. Decide by supplier, budget and price change as well as amount, and name a deputy for each approver.
 ---
 Buying goes wrong in two opposite ways. In one company nobody checks, and the owner finds out about a purchase when the bill lands. In the other, everything needs the owner's yes, so a ₹900 order for printer ink waits behind a ₹9 lakh machine.
 

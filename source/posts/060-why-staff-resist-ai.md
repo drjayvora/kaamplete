@@ -7,6 +7,7 @@ related: change-management-for-new-software, ai-training-for-staff, will-ai-repl
 ask: Tools bought but not used?
 date: 2026-12-31
 art: split team spark
+short: Usually it does not help them, feels risky, threatens their skill or looks like cheating. Ask one person to show you their last try.
 ---
 You bought the tool, sent the link and ran a session. A month later, three people use it. In meetings everyone agrees that it is very interesting.
 

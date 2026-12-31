@@ -7,6 +7,7 @@ related: testing-ai-accuracy, software-contract-what-to-check, ai-cost-for-small
 ask: Want an honest view on a proposal?
 date: 2026-12-31
 art: tiles scale list key shield coin chat
+short: Test it on your own examples, ask what it does badly, and get data use, price at triple volume and exit terms in writing.
 ---
 Every vendor will say yes to "can it do this?" So ask questions that cannot be answered with yes.
 

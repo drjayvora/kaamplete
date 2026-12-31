@@ -7,6 +7,7 @@ related: user-permissions-access-control, dpdp-act-checklist, software-contract-
 ask: Want the basics done properly?
 date: 2026-12-31
 art: fan cloud db shield
+short: Keep three copies on two kinds of storage with one elsewhere, and practise bringing a file back every three months.
 ---
 Imagine that at 9 am tomorrow, the computer with your accounts shows a black screen and a message asking for money. What would you do at 9.05?
 

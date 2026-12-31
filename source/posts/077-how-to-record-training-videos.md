@@ -7,6 +7,7 @@ related: manuals-into-training-with-ai, microlearning-for-busy-teams, knowledge-
 ask: Want your know-how turned into lessons?
 date: 2026-12-31
 art: desk play phone mic
+short: Get close for the sound, face the window, film the hands, and follow five prompts in two minutes.
 ---
 The best teacher in your company is probably someone who has never made a video. They know how to calm the difficult machine, or how to pack glass so that it arrives whole. Nobody is asking for a film. You need two clear minutes.
 

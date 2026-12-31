@@ -1,12 +1,13 @@
 title: Working out whether automation will pay for itself
 seo: How to calculate automation ROI, with example
 desc: A plain payback sum with a worked example in rupees, the costs people forget, and why saved hours are not the same as saved money.
-cat: Planning
+cat: Automation
 service: process-automation
 related: which-process-to-automate-first, ai-cost-for-small-business, digital-transformation-budget-in-stages
 ask: Want help with the numbers?
 date: 2026-12-31
 art: pair line calc
+short: Work out what the task costs today, how much of it will really go, and everything you will spend. Payback is the build cost divided by the yearly gain.
 ---
 Every proposal for automation contains a wonderful number. Divide it by two and ask how it was made.
 
@@ -21,6 +22,17 @@ Four people spend five hours a week entering supplier bills. That is 20 hours a 
 You will not remove all of it. Say 60 per cent. That frees 576 hours, worth about ₹1.31 lakh a year.
 
 Building it costs ₹1.5 lakh. Running it costs ₹3,000 a month, or ₹36,000 a year. The yearly gain is ₹1.31 lakh minus ₹36,000, which is ₹95,000. It pays back in about 19 months.
+
+::: sum Put in your own figures
+hours | Hours a week, all people together | 20
+pay | Monthly cost of one person, ₹ | 40000
+part | Share that will really go, % | 60
+build | Cost to build, ₹ | 150000
+run | Cost to run each month, ₹ | 3000
+= cost | The task costs a year | hours*48*pay/176 | ₹{0}
+= gain | Gain a year, after running costs | cost*part/100-run*12 | ₹{0} | nothing, it costs more than it saves
+= back | It pays back in | build/max(gain,0)*12 | {0} months | it does not pay back
+:::
 
 Is that good? It is fair, and not dramatic. Which is why the next section matters.
 

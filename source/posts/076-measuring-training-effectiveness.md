@@ -7,6 +7,7 @@ related: training-needs-analysis, quiz-questions-that-teach, kpis-for-small-busi
 ask: Want training you can measure?
 date: 2026-12-31
 art: stairs heart book gear chart
+short: Check four things: did they find it useful, can they do it, do they do it a month later, and did your number move?
 ---
 The feedback form says 4.6 out of 5. The room was cool, the trainer was funny, the biscuits were good. Three weeks later everyone is working as they did before.
 

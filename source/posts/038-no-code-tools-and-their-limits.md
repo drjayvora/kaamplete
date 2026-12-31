@@ -7,6 +7,7 @@ related: workflow-automation-vs-rpa, build-vs-buy-custom-app, api-integration-ex
 ask: Outgrowing your no-code setup?
 date: 2026-12-31
 art: tiles puz bolt link gear cloud
+short: They suit low volume and simple rules. Build it properly when volume is high, rules are tangled, or it handles pay and refunds.
 ---
 A form is filled in, a row appears in a sheet, a message pops up in the team chat, and a welcome email goes out. Someone in your office built that on a Friday afternoon without writing any code. That is a good thing, and I encourage it.
 

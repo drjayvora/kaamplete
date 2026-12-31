@@ -7,6 +7,7 @@ related: erp-data-migration, change-management-for-new-software, how-to-write-so
 ask: Going live soon?
 date: 2026-12-31
 art: hero list lap flag
+short: Run about twenty real, awkward cases from start to finish, and agree beforehand what would stop the launch.
 ---
 The supplier says that the software is ready. Your team clicks around for an hour, says it looks nice, and signs. On the first real day, someone tries to enter a return without a bill, and there is no button for it.
 

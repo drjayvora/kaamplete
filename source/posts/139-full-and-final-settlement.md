@@ -7,6 +7,7 @@ related: payroll-compliance-dates-india, knowledge-transfer-when-people-leave, u
 ask: Exits still taking 45 days?
 date: 2026-12-31
 art: flow per calc coin
+short: Wages are due within two working days of leaving and gratuity within 30 days. Prepare the figures during the notice period.
 ---
 "Your full and final will be processed within 45 working days." For years that was a normal sentence. The person has left, has rent to pay, and waits for money that they have earned.
 
@@ -20,8 +21,11 @@ Here is a plain overview. For real cases, ask your labour law adviser, because s
 Within two working days | On its own date
 Salary for the days worked | Gratuity: within 30 days
 Allowances that count as wages | Bonus: with the yearly bonus
-Unused earned leave, for workers | Expenses and incentives: by your own policy
+The final month, in full | Unused leave: see below
+Any earlier wages still open | Expenses and commission: by your own policy
 :::
+
+Unused leave is the surprise. Official answers to common questions say that money for unused leave is not part of wages, so the two-day clock does not cover it. Many companies pay it together with the last salary anyway. I would too, since one payment is less work than two and nobody has to ask.
 
 Whether the clock starts on the day of resignation or on the last working day is a question that comes up. Commentators suggest the last working day. Whatever is right, you will be on the safe side if you are ready on that day.
 
@@ -41,7 +45,11 @@ The third step takes the heat out of it. If someone sees the figures two weeks e
 
 ## What if something is missing?
 
-The laptop has not come back. May you hold back the salary? Be careful. Deductions are limited by law, and "we will wait until everything is clear" is no longer a policy that fits into two days. It is better to have the return of equipment on the list for the last week. Get advice before you deduct anything.
+The laptop has not come back. May you hold back the salary? Be careful. The law lists what may be deducted, and the total may not go above half of the wages. A short notice period is not on that list. And "we will wait until everything is clear" is no longer a policy that fits into two days. It is better to have the return of equipment on the list for the last week. Get advice before you deduct anything.
+
+## If it is late
+
+A person can claim unpaid wages for up to three years. The authority may add compensation of up to ten times the amount, and there can be a fine of up to ₹50,000. For most companies the argument, and the time it eats, costs more than either.
 
 ## When there is no notice
 
@@ -54,5 +62,6 @@ The way people leave gets told. To former colleagues, on review sites, to your n
 Take the last five people who left, and count the days between their last day and the last payment. That number is your starting point. Then look where the longest wait was. It will probably be one signature.
 
 ## Sources
+- [Tax Guru, final wages in two working days under the Code on Wages](https://taxguru.in/corporate-law/final-wages-working-days-full-final-settlement-code-wages.html), for section 17, deductions and penalties.
 - [Rubain Technologies, full and final settlement under the labour codes](https://rubaintechnologies.com/blog/full-and-final-settlement-labour-codes).
 - [Insights Precise, new labour codes explained](https://insightsprecise.com/blog/new-labour-codes-explained/).

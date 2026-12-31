@@ -7,6 +7,7 @@ related: managing-enquiries-from-many-channels, dpdp-act-checklist, payment-remi
 ask: Admission season taking over?
 date: 2026-12-31
 art: stairs per cap star
+short: Put the twelve commonest questions online, keep every enquiry in one list, and handle children's data with special care.
 ---
 In admission season, the office of a school turns into a call centre. The same twelve questions, two hundred times. Forms with missing pages. A father who came in on Tuesday and whom nobody called back. He has since enrolled his daughter somewhere else.
 

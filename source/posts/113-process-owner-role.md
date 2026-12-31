@@ -7,6 +7,7 @@ related: how-to-map-a-business-process, approval-matrix-delegation-of-authority,
 ask: Work getting stuck between teams?
 date: 2026-12-31
 art: hub per cart box truck bill
+short: A process owner looks after the whole journey across departments, watches its numbers and has the right to change its steps.
 ---
 A customer waits eleven days for a simple order. Sales sent it on the same day. Credit checked it in time. The store packed it within its target. Accounts billed it correctly. Every department is green, and the customer is furious.
 

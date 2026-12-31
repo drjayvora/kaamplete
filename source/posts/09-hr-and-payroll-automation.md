@@ -6,6 +6,7 @@ service: hr-and-payroll
 related: elearning-portal-for-staff-training, invoice-approval-automation, keeping-a-person-in-the-loop
 ask: Dreading the last week of the month?
 alt: A month calendar of dots turning into a neat payslip
+short: Collect attendance, leave and claims as they happen, then check only the salaries that changed. Begin with leave and leave payroll for last.
 ---
 In the last week of the month the HR person becomes a detective. Who was on leave on the ninth? Was that a half day? Did the new joiner send their bank details? Did anyone approve the overtime?
 

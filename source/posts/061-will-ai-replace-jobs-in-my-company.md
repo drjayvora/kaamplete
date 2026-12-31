@@ -7,6 +7,7 @@ related: why-staff-resist-ai, ai-training-for-staff, change-management-for-new-s
 ask: Planning a change that affects people?
 date: 2026-12-31
 art: loop team spark cap
+short: Name the tasks that will go, say what is planned and what you do not know, and give a date for the next answer.
 ---
 The question comes up in the corridor, never in the meeting. Someone laughs and says, "So when does the robot take my desk?" Everyone listens very carefully to the answer.
 

@@ -7,6 +7,7 @@ related: approval-matrix-delegation-of-authority, invoice-approval-automation, m
 ask: Claims taking weeks to clear?
 date: 2026-12-31
 art: flow phone bill coin
+short: Take the photo when you pay, let managers see only what breaks the policy, and repay on a fixed day every week.
 ---
 Every month end, somebody sits with an envelope of faded receipts and tries to remember a taxi ride from three weeks ago. Then a manager signs forty lines without reading them. Then accounts sends half of it back.
 

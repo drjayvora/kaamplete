@@ -7,6 +7,7 @@ related: why-leads-go-cold, managing-enquiries-from-many-channels, sales-pipelin
 ask: Too many enquiries, too few hours?
 date: 2026-12-31
 art: fan funnel star phone
+short: Call those who fit you and are ready first, within the hour. Two questions do most of what a scoring system does.
 ---
 Twenty enquiries this morning and time to call eight. Most teams begin at the top of the list, which means that whoever wrote last gets called last, even if it was the best of them all.
 

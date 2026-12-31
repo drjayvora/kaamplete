@@ -7,6 +7,7 @@ related: keeping-a-person-in-the-loop, how-to-map-a-business-process, workflow-a
 ask: Worried about the odd cases?
 date: 2026-12-31
 art: hero bolt bell per
+short: Every stuck case should reach a named person with the reason in plain words and a time limit. Write rules only for frequent ones.
 ---
 A demo shows an order arriving, flowing through six steps and turning into a bill. Everyone claps. Then real life sends an order with two delivery addresses, a customer who wants half next month, and a product code that was retired in March.
 

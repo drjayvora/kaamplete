@@ -7,6 +7,7 @@ related: testing-ai-accuracy, what-is-rag, keeping-a-person-in-the-loop
 ask: Need AI you can check?
 date: 2026-12-31
 art: split shield chat
+short: It writes what sounds likely, whether or not it is true. Give it the source text, let it say no, and check rare facts yourself.
 ---
 Ask an AI tool for three court cases about late delivery and it may give you three beautiful ones, with names, years and page numbers. One of them might exist.
 

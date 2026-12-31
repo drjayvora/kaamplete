@@ -7,6 +7,7 @@ related: ai-voice-agent-script, missed-calls-and-lost-customers, trai-rules-for-
 ask: Want to hear one with your own calls?
 date: 2026-12-31
 art: split wave list
+short: Keep a short menu for two or three simple choices. Add a voice when callers do not know where to go or want something done.
 ---
 You know the feeling. You press 3, then 2, then 9 to hear the options again, and then you shout "customer care" at a machine that has no ears.
 

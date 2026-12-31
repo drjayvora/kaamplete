@@ -7,6 +7,7 @@ related: api-integration-explained, exception-handling-in-automation, no-code-to
 ask: Not sure which kind you need?
 date: 2026-12-31
 art: pair link lap
+short: Workflow automation connects systems directly. RPA clicks on screens like a person, so use it as a bridge when no connection exists.
 ---
 Imagine moving water between two tanks. You could connect them with a pipe. Or you could build a robot that carries a bucket, using the same door and ladder that a person would use.
 

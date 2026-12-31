@@ -7,6 +7,7 @@ related: job-work-gst-tracking, oee-for-small-factories, what-is-erp
 ask: Not sure what a product really costs?
 date: 2026-12-31
 art: hub wrench box list gear coin
+short: A BOM lists everything in a product and how much. Add waste, work and overheads to it, or your price will be too low.
 ---
 Ask a furniture maker what goes into a table. He will say wood, screws, glue and varnish. Ask how much of each, and he will say, "It depends." That "it depends" is where your profit goes missing.
 
@@ -36,6 +37,17 @@ Total | About ₹3,124.
 :::
 
 If you had set your price on ₹2,452, you would have been giving away ₹672 with every table, with a smile.
+
+::: sum Cost and price of one piece
+mat | Materials, ₹ | 2452
+waste | Waste, ₹ | 112
+hours | Hours of work | 3
+rate | Cost of an hour, ₹ | 120
+share | Machine and rent, ₹ | 200
+margin | Margin you want, % | 25
+= cost | Real cost | mat+waste+hours*rate+share | ₹{0}
+= price | Price before tax | cost/(1-margin/100) | ₹{0} | not possible at this margin
+:::
 
 ## Levels
 

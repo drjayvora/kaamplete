@@ -7,6 +7,7 @@ related: barcodes-batch-and-traceability, reorder-level-formula, automation-for-
 ask: Writing off too much each month?
 date: 2026-12-31
 art: fan pill plate cal
+short: Track batch and expiry from the gate, sell the shortest date first, and act at 120, 90 and 60 days.
 ---
 If you sell screws, an old box is an untidy box. If you sell yoghurt or antibiotics, it is a loss, and perhaps a danger. In your trade, stock is never just a quantity. It is a quantity and a date.
 

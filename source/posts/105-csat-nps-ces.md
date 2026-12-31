@@ -7,6 +7,7 @@ related: customer-complaint-process, kpis-for-small-business, first-response-tim
 ask: Collecting scores and doing nothing?
 date: 2026-12-31
 art: fan star heart chart
+short: Use CSAT for one event, CES for effort and NPS for the relationship. Pick one, and call people who score low.
 ---
 "On a scale of 0 to 10, how likely are you to recommend our ball bearings to a friend or colleague?" Please think about whether anyone has ever recommended a ball bearing to a friend.
 
@@ -28,6 +29,14 @@ NPS: how likely are you to recommend us? | The relationship as a whole, over tim
 **NPS** is the odd one. Those who answer 9 or 10 are called promoters, and 0 to 6 are detractors. Subtract the share of detractors from the share of promoters. With 50 per cent promoters and 20 per cent detractors, it is 30. People who say 7 or 8 count in the total but not in the subtraction.
 
 This makes NPS jumpy when you have few answers. With 40 replies, two moody customers can move it by ten points. Do not celebrate or worry over small changes.
+
+::: sum Work out your NPS
+pro | Answers of 9 or 10 | 50
+mid | Answers of 7 or 8 | 30
+low | Answers of 0 to 6 | 20
+= n | Answers in all | pro+mid+low | {0}
+= nps | NPS | (pro-low)/n*100 | {0}
+:::
 
 ## Which one for you?
 

@@ -7,6 +7,7 @@ related: what-is-erp, erp-cost-what-drives-it, when-spreadsheets-stop-working
 ask: Outgrowing your accounts package?
 date: 2026-12-31
 art: split db calc
+short: Accounting software records what happened; ERP helps run what is happening. Wrong stock, orders in chats and unknown job profit are the signs.
 ---
 Your accounting software is probably very good. It produces tax returns, prints bills and keeps your accountant happy. So why does everybody else in the company work from spreadsheets?
 

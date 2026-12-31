@@ -7,6 +7,7 @@ related: digital-transformation-meaning, digital-transformation-budget-in-stages
 ask: Two generations, two opinions?
 date: 2026-12-31
 art: loop house team chart
+short: Begin with a boring job that annoys everyone, such as stock counts or reminders. Ask the elders to set the rules, and let results speak.
 ---
 The father knows each customer, each supplier's children, and which of the three trucks will not start in the rain. He keeps the important figures in a small black book. The daughter has come back from her studies with a laptop and ideas.
 

@@ -6,6 +6,7 @@ service: dashboards
 related: when-spreadsheets-stop-working, why-leads-go-cold, which-process-to-automate-first
 ask: Still building the report by hand?
 alt: A single clean screen with bars and one highlighted bar beside a cluttered one
+short: They show data where people needed an answer. Build one screen for one person's decision, and put a comparison beside every number.
 ---
 The dashboard launch went well. Everyone said it looked impressive. Six weeks later the only regular visitor is the person who built it, and the Monday meeting is back to a spreadsheet sent on Sunday night.
 

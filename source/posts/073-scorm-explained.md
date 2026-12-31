@@ -7,6 +7,7 @@ related: lms-what-it-is-and-do-you-need-one, elearning-portal-for-staff-training
 ask: Courses stuck in the wrong format?
 date: 2026-12-31
 art: loop puz cap box
+short: SCORM lets a course report progress to any platform. Ask for version 1.2 and the source files.
 ---
 You bought a course from one company and a learning platform from another. You upload the file. It opens, but nobody's score is saved. Both suppliers say that it is the other one's fault.
 

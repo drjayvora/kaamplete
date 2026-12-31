@@ -7,6 +7,7 @@ related: abc-analysis-inventory, cycle-counting-stock-accuracy, dead-stock-what-
 ask: Running out of what sells?
 date: 2026-12-31
 art: hero boxes bell calc
+short: Reorder level is daily use times delivery days, plus safety stock. Compare it with stock plus orders on the way, minus what is promised.
 ---
 Two things can go wrong with stock, and most companies manage both at once: shelves full of things that nobody wants, and nothing left of the thing everyone does.
 
@@ -30,6 +31,17 @@ Reorder at | 120 + 132 = 252 filters
 :::
 
 As you see, the reorder level is then simply the bad case. That is a careful choice and an expensive one. For something cheap that customers get angry about, do it. For something expensive or rarely missed, use half of the cushion and accept that you will run out now and then.
+
+::: sum Work out your own reorder level
+use | Sold on a normal day | 12
+days | Normal delivery, days | 10
+busy | Sold on a busy day | 18
+slow | Slow delivery, days | 14
+= need | Normal need | use*days | {0}
+= safe | Full cushion | busy*slow-need | {0} | none needed
+= mid | With half the cushion | need+safe/2 | {0}
+= lev | Reorder at | need+safe | {0}
+:::
 
 ## Count what is already coming
 

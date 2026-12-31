@@ -7,6 +7,7 @@ related: purchase-order-approval-workflow, process-owner-role, user-permissions-
 ask: Is every yes waiting for you?
 date: 2026-12-31
 art: hub key per stamp
+short: List the decisions, the roles and a limit for each on one page. Hand over what is easy to undo first.
 ---
 In a company of ten, the owner approves everything and it works. At sixty people it still goes to the owner, and now every leave request, discount and courier bill is waiting for someone who is in a meeting.
 

@@ -7,6 +7,7 @@ related: month-end-close-checklist, duplicate-payments-how-to-stop-them, receiva
 ask: Still ticking off bank entries by hand?
 date: 2026-12-31
 art: pair scale coin
+short: Match yesterday's entries each morning. Exact matches can pass alone, likely ones need one click, and only the rest need thinking.
 ---
 Your books say there is ₹14,20,000 in the bank. The bank says ₹13,86,500. Reconciliation is the work of explaining the ₹33,500 in between.
 

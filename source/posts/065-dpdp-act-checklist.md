@@ -7,6 +7,7 @@ related: is-it-safe-to-put-company-data-in-ai, user-permissions-access-control, 
 ask: Want systems that are ready for this?
 date: 2026-12-31
 art: fan shield list per
+short: If you hold people's details on a computer, the main duties apply from 13 May 2027. Start by listing what you hold and why.
 ---
 If you keep customers' names and phone numbers in a computer, the Digital Personal Data Protection Act is about you. It does not matter that you are small.
 
@@ -29,7 +30,16 @@ Ask for deletion | Delete it when the purpose is over
 Complain | Name a contact, and answer
 :::
 
-You also have to protect the data and to report a leak: to the Board without delay, with details within 72 hours, and to the people affected.
+You also have to protect the data and to report a leak. Every leak counts, however small. The Board and the people affected must be told without delay, and the Board gets the details within 72 hours.
+
+::: flow When something leaks
+At once | Stop it, and write down what you know and when.
+6 hours | Many security incidents must also reach CERT-In.
+No delay | Tell the Board and each person affected.
+72 hours | Send the Board the full details.
+After | Fix the cause. Keep the record.
+note: The six-hour rule comes from a separate order by CERT-In, India's cyber security agency, and applies today.
+:::
 
 ## Ten things to do before May
 
@@ -59,4 +69,5 @@ Items three and six are where most small firms fall short. Data piles up because
 A folder of policies will not help if the form on your website still asks for a date of birth that nobody uses. The easiest way to comply is to collect less, keep it in one place and let the system delete it on time. Do that, and most of the ten points look after themselves.
 
 ## Sources
+- [Zobyt, DPDP Act and Rules timeline](https://www.zobyt.com/blog/dpdp-act-and-rules-2025-complete-timeline-what-changed-in-november-2026-and-how-to-prepare-before-may-13-2027), for the May 2027 date and breach reporting.
 - [XDQ Labs, DPDP Rules 2025 timeline](https://xdqlabs.com/blog/dpdp-rules-2025-timeline-november-2026-may-2027/), for dates, breach reporting and penalties.

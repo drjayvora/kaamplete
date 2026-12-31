@@ -7,6 +7,7 @@ related: lead-scoring-simple, whatsapp-business-automation, missed-calls-and-los
 ask: Enquiries scattered everywhere?
 date: 2026-12-31
 art: loop chat mail phone
+short: Send every channel into one list, match people by mobile number, give one owner and keep the source until the order.
 ---
 A builder looking for tiles sends a message on your website, finds your number on a business directory, and calls the shop. You now have three enquiries. Two people from your team call him back with two different prices.
 

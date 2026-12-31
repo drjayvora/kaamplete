@@ -7,6 +7,7 @@ related: customer-portal-features, automation-for-distributors, credit-limits-fo
 ask: Dealers still ordering over the phone?
 date: 2026-12-31
 art: hub shop box coin tag truck
+short: Show order, price, stock, balance and scheme money earned. Set it up on the phones of fifteen dealers in one area before you go further.
 ---
 A dealer sells your products and perhaps eleven other brands. When a customer stands at the counter, the dealer recommends whichever is easiest to sell, to get and to earn on. Your advertising matters less than you hope. Being easy to work with matters more.
 

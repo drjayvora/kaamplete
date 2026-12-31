@@ -7,6 +7,7 @@ related: erp-vs-accounting-software, month-end-close-checklist, three-way-matchi
 ask: Want bills registered as they are made?
 date: 2026-12-31
 art: flow bill cloud stamp
+short: You need it once turnover has crossed ₹5 crore in any year since 2017-18. From ₹10 crore, bills must be registered within 30 days.
 ---
 The name misleads people. An e-invoice is not a PDF sent by email. It is a normal bill whose details have been registered with a government portal, which returns a unique reference number and a QR code. Without those, a bill that needed them is not treated as valid, and your customer may struggle to claim the tax credit.
 
@@ -24,9 +25,17 @@ If your turnover is ₹10 crore or more, each bill must be registered within 30 
 
 ## What changes on 1 January 2027
 
-Businesses above ₹5 crore must also register certain self-invoices: reverse-charge purchases from unregistered suppliers, and imports of services. Many firms make these by hand at month end, so find out who does it in yours before January is over.
+Firms that already have to e-invoice must now also register two kinds of self-invoice. Nobody new is brought in, and the ₹5 crore line stays.
 
-E-way bill numbers are also reported to grow from 12 digits to 14. If your software or labels allow only 12, ask your vendor.
+::: compare Which reverse-charge bills?
+Must be registered | Not included
+Purchases from unregistered suppliers | Reverse-charge purchases from registered suppliers
+Services imported from abroad | Ordinary purchase bills
+:::
+
+Many firms make these by hand at month end. That is already risky, because the self-invoice for an unregistered supplier has to be made within 30 days of receiving the goods or service. So find out who does it in yours, and do it weekly.
+
+E-way bill numbers are proposed to grow from 12 digits to 14, and consolidated ones from 10 to 11. No final specification had been published by late December 2026. If your software or labels allow only 12, ask your vendor what they plan.
 
 ::: flow A bill that registers itself
 Make | You create the bill as usual in your system.
@@ -51,4 +60,6 @@ Lastly, check every day that nothing is stuck. A bill that failed on the 3rd and
 ## Sources
 - [Chhota CFO, GST e-invoicing rules, October 2026](https://www.chhotacfo.com/blog/gst-e-invoicing-rules-october-2026/).
 - [Tax Guru, e-invoicing on RCM self-invoices from 1 January 2027](https://taxguru.in/goods-and-service-tax/gst-invoicing-rcm-invoices-1-january-2027-28-faqs.html).
+- [KDK Software, e-invoicing for RCM and import of services](https://www.kdksoftware.com/blog/e-invoicing-rcm-import-of-services/), for Notification 04/2026-Central Tax.
+- [CAclubindia, GST digital compliance updates](https://www.caclubindia.com/articles/gst-digital-compliance-updates-mandatory-irn-for-rcm-selfinvoices-expanded-eway-bill-numbers-metro-rail-mode-56881.asp), for the proposed e-way bill change.
 - [ABM Tech, e-invoice and e-way bill changes, January 2027](https://abmtech.in/blog/gst-e-invoice-e-way-bill-changes-january-2027).

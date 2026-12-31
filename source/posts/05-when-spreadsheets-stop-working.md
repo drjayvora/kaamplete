@@ -6,6 +6,7 @@ service: erp
 related: erp-implementation-checklist, build-vs-buy-custom-app, dashboards-that-get-used
 ask: Is one file holding your company together?
 alt: A spreadsheet grid with one cell cracked and an orderly set of blocks beside it
+short: When four or more of the seven signs fit, the sheet is doing a system's job. Move the shared, money-related sheets first and keep the rest.
 ---
 I like spreadsheets. They are quick, cheap and honest about what they are. Most good systems begin life as one. The trouble starts when a sheet that one person made for one purpose quietly becomes the thing the company runs on.
 

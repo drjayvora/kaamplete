@@ -7,6 +7,7 @@ related: when-spreadsheets-stop-working, no-code-tools-and-their-limits, reduce-
 ask: Has your sheet become a system?
 date: 2026-12-31
 art: tiles dots bolt mail bell cal chart
+short: Drop-downs, forms, protected columns and reminders cost nothing. Move on when several people edit at once or access must differ.
 ---
 I build systems that replace spreadsheets, so let me say something kind about them. For a team of five, a well-made sheet is quick, cheap and flexible. Many of the jobs people do by hand around it can simply be switched on.
 

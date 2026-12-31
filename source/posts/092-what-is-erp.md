@@ -7,6 +7,7 @@ related: erp-vs-accounting-software, erp-implementation-checklist, single-source
 ask: Wondering if you are ready for one?
 date: 2026-12-31
 art: hub db cart box coin factory
+short: ERP is one shared record of orders, stock, purchases and accounts, so the same thing is entered once and everyone sees their part.
 ---
 ERP stands for enterprise resource planning, which explains nothing. So let us follow an order instead.
 

@@ -7,6 +7,7 @@ related: quiz-questions-that-teach, how-to-record-training-videos, ai-training-f
 ask: Training that nobody has time for?
 date: 2026-12-31
 art: tiles clock play cap list bell star
+short: They work when each lesson answers one question and the same idea returns days later, not because they are short.
 ---
 A full-day training costs you a day of work, and a month later people remember the lunch. This is not because they were lazy. Memory works like that. What we do not use, we lose.
 

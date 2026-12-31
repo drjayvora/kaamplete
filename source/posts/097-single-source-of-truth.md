@@ -7,6 +7,7 @@ related: dashboards-that-get-used, master-data-cleaning, kpis-for-small-business
 ask: Meetings lost to arguing about numbers?
 date: 2026-12-31
 art: pair db dots
+short: Most often both are right and the word differs. Define each number in a sentence and give every fact one home.
 ---
 The Monday meeting starts. Sales says that you had 412 orders last month. Accounts says 389. The next twenty minutes go on defending numbers and not on discussing them.
 

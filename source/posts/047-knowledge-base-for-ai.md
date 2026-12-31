@@ -7,6 +7,7 @@ related: what-is-rag, document-management-folder-structure, help-centre-articles
 ask: Need help sorting the shelf?
 date: 2026-12-31
 art: stairs doc book spark
+short: Collect the thirty most asked questions, keep one current document per answer, and leave out drafts and old versions.
 ---
 A company connects an AI assistant to its shared drive. On day one somebody asks about the travel allowance. It answers with the 2019 figure, politely and with a link. By lunch, the whole office has decided that the assistant is useless.
 

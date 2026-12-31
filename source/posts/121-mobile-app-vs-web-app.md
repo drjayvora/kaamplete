@@ -7,6 +7,7 @@ related: offline-field-inspection-app, build-vs-buy-custom-app, how-to-write-sof
 ask: Thinking about an app?
 date: 2026-12-31
 art: split phone lap
+short: For customers who come now and then, a good mobile website is enough. Build an app for daily use without signal or with special devices.
 ---
 "We need an app" often means "we need something that works well on a phone". These are not the same, and the difference can be a large part of your budget.
 

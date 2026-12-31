@@ -6,6 +6,7 @@ service: learning-and-training
 related: elearning-portal-for-staff-training, ai-assistant-vs-chatbot, keeping-a-person-in-the-loop
 ask: Sitting on a pile of manuals?
 alt: A thick manual opening into a video, a quiz and a short lesson
+short: Give AI one task from the manual at a time and let it write the first draft. Your expert corrects it, and two new people try it.
 ---
 Somewhere in your company there is a manual of eighty pages. It is correct, it was hard work to write, and nobody has opened it since the week it was printed.
 

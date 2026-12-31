@@ -7,6 +7,7 @@ related: what-281-firms-taught-me-about-ai, testing-ai-accuracy, change-manageme
 ask: Stuck between a demo and daily use?
 date: 2026-12-31
 art: stairs flag spark team
+short: They fade because nobody measured the start, the old way stayed open and no one had to decide. Fix the decision rule and date in week one.
 ---
 The demo was superb. A small team tried the tool for a month. Everyone said it was "promising". Then the quarter ended, someone changed jobs, and nobody has mentioned it since.
 

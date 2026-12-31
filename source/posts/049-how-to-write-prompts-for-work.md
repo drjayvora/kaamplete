@@ -7,6 +7,7 @@ related: what-is-generative-ai-for-business, ai-policy-for-employees, ai-trainin
 ask: Want your team using AI well?
 date: 2026-12-31
 art: pair spark chat
+short: Say who it is for, what should happen, the facts, the shape and the limits. An example teaches more than an adjective.
 ---
 Suppose a new colleague sits down and you say, "Write something about our new price list." They would ask: for whom? How long? Good news or bad news? An AI tool does not ask. It guesses, and you get four polite paragraphs of nothing.
 

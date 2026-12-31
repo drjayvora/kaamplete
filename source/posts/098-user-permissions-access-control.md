@@ -7,6 +7,7 @@ related: dpdp-act-checklist, backup-plan-for-small-business, approval-matrix-del
 ask: Not sure who can open what?
 date: 2026-12-31
 art: hero key team lock
+short: One login per person, rights by role, and a list for the day someone leaves. Let many see, let few change.
 ---
 In many small companies, the software has three users: "admin", "admin2" and "accounts". Everybody knows the passwords. They are written under the keyboard. When a price is changed on a Friday night, the record says that it was changed by "admin".
 

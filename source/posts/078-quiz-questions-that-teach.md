@@ -7,6 +7,7 @@ related: microlearning-for-busy-teams, measuring-training-effectiveness, complia
 ask: Quizzes everyone passes without reading?
 date: 2026-12-31
 art: pair list star
+short: Ask about a situation, make the wrong answers tempting, explain each one, and ask again after days and weeks.
 ---
 What should you do in case of fire? (a) Panic. (b) Hide. (c) Follow the emergency procedure. (d) Finish your lunch.
 

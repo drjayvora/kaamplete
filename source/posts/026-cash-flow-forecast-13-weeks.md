@@ -7,6 +7,7 @@ related: receivables-ageing-and-dso, month-end-close-checklist, payment-reminder
 ask: Want your cash view to update itself?
 date: 2026-12-31
 art: hero line coin cal
+short: Put expected cash in and out into thirteen weekly columns, using the week money really moves. The lowest balance tells you when to act.
 ---
 Plenty of profitable companies have run out of money. The order book was full, the customers paid in 75 days, and the salaries were due on the first.
 

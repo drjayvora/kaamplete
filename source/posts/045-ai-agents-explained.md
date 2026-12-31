@@ -7,6 +7,7 @@ related: ai-assistant-vs-chatbot, keeping-a-person-in-the-loop, workflow-automat
 ask: Curious what an agent could do for you?
 date: 2026-12-31
 art: hub spark mail db cal bill
+short: An agent takes several steps towards a goal by itself. You need one only when the path differs each time and a mistake can be undone.
 ---
 Ask an ordinary AI tool, "Can you sort out the late delivery for Meera Textiles?" and it will write you a nice email about it. Ask an agent, and it looks up the order, checks the courier's page, finds the next available slot, writes to the customer and updates the record.
 
@@ -28,6 +29,14 @@ Agents earn their place when the path is different every time. Research, chasing
 ## Why they go wrong
 
 Each step may be right most of the time, but steps multiply. Suppose an agent is right 95 times in 100 at each step and a job takes ten steps. The chance that all ten go well is 0.95 multiplied by itself ten times, or about 60 per cent. That is why a five-minute demo looks magical and a month of real use does not.
+
+::: sum How quickly does it add up?
+right | Right at each step, % | 95
+steps | Steps in the job | 10
+jobs | Jobs a month | 200
+= all | Jobs that go right from start to end | 100*(right/100)**steps | {0}%
+= bad | Jobs a month that need repair | jobs*(1-all/100) | {0}
+:::
 
 The answers are known: shorter chains, checks between steps, and a person at the points that matter.
 

@@ -7,6 +7,7 @@ related: why-ai-pilots-fail, which-process-to-automate-first, knowledge-base-for
 ask: Want to talk through your score?
 date: 2026-12-31
 art: hero list spark flag
+short: You need to be ready in one process, not everywhere. An owner with time matters more than perfect data.
 ---
 Two opposite myths keep companies from starting. One says you must put all your data in order first, which takes years. The other says AI will put it in order for you, which it will not.
 

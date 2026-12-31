@@ -7,6 +7,7 @@ related: reduce-data-entry-errors, invoice-approval-automation, testing-ai-accur
 ask: Buried in bills and forms?
 date: 2026-12-31
 art: flow doc spark db
+short: It reads printed bills and forms well and marks what it doubts. Check the arithmetic by rule and let a person see only the doubtful fields.
 ---
 Older scanning software could turn a picture into letters. It would read "12/03/26" perfectly and have no idea whether that was the bill date, the due date or a batch number.
 
@@ -32,6 +33,14 @@ None of these are hopeless. They need a person to look, so plan for that and do 
 A vendor says 98 per cent. Of what? If it means characters, a 15-digit number could be wrong quite often. If it means fields, a bill with 20 fields would contain a mistake about a third of the time.
 
 Here is that sum: 0.98 multiplied by itself 20 times is about 0.67. So 67 bills in 100 would be entirely right.
+
+::: sum Try it with your own bills
+right | Fields read correctly, % | 98
+fields | Fields on each bill | 20
+bills | Bills a month | 500
+= ok | Bills with nothing to fix | 100*(right/100)**fields | {0}%
+= fix | Bills a month a person must correct | bills*(1-ok/100) | {0}
+:::
 
 Ask about the fields that matter to you, and ask how many whole documents come through with nothing to fix.
 

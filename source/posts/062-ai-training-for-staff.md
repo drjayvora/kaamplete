@@ -7,6 +7,7 @@ related: how-to-write-prompts-for-work, microlearning-for-busy-teams, why-staff-
 ask: Want this run for your team?
 date: 2026-12-31
 art: stairs cap spark star
+short: One hour a week for four weeks on their own tasks: try it, steer it, catch its mistakes, keep one habit.
 ---
 The usual AI training is a two-hour talk. A speaker explains what a large language model is, shows a picture of a cat in a spacesuit, and everyone goes back to their desks and works exactly as before.
 

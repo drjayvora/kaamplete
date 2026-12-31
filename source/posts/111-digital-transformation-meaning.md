@@ -7,6 +7,7 @@ related: what-ai-native-means, digital-transformation-roadmap, family-business-g
 ask: Want to know which one you need?
 date: 2026-12-31
 art: stairs doc gear spark
+short: Digitising turns paper into files, digitalising moves the process onto a screen, and transforming changes who decides and which steps exist.
 ---
 Take a paper form for requesting leave. An employee fills it in, the manager signs, and someone in HR puts it in a file.
 

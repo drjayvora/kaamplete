@@ -7,6 +7,7 @@ related: why-leads-go-cold, ivr-vs-ai-voice-agent, ai-voice-agent-for-appointmen
 ask: Losing calls when the team is busy?
 date: 2026-12-31
 art: pair phone coin
+short: Multiply unreturned calls by the share that are new customers, how often they buy and what one is worth. Texting back at once is the cheapest fix.
 ---
 Your phone rings at 1.20 pm. The person who answers it is at lunch. The caller tries the next name on the search page, and that is the end of the story. There is no complaint, no record and no lesson.
 
@@ -24,6 +25,15 @@ You need four numbers. Your phone company or your call log has the first, and yo
 An invented example: 25 unreturned calls a week, 40 per cent of them new customers, one in five would have bought, and each is worth ₹8,000. That is 25 × 0.4 × 0.2 × 8,000 = ₹16,000 a week, or about ₹8 lakh a year.
 
 Halve every guess if you like. ₹50,000 a year is still worth an afternoon's attention.
+
+::: sum What do your missed calls cost?
+calls | Unreturned calls a week | 25
+fresh | New customers among them, % | 40
+buy | Would have bought, % | 20
+worth | Worth in the first year, ₹ | 8000
+= week | Lost each week | calls*fresh/100*buy/100*worth | ₹{0}
+= year | Lost each year, at 50 weeks | week*50 | ₹{0}
+:::
 
 ## Find out when it happens
 

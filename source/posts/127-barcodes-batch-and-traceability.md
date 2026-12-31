@@ -7,6 +7,7 @@ related: cycle-counting-stock-accuracy, bill-of-materials-explained, automation-
 ask: Could you trace a batch by lunchtime?
 date: 2026-12-31
 art: flow bar box pin
+short: A barcode says what an item is. To trace a fault you also need the batch, scanned at the gate, in production and at dispatch.
 ---
 The call comes on a Wednesday. A supplier has found a problem with a raw material delivered in March. Which of your products contain it, and who has them?
 

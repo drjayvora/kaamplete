@@ -24,6 +24,24 @@ LOGO=(H/'logo.svg').read_text()
 BYS={s[0]:s for s in S}
 def rail(steps):
     n=len(steps);return f'<ol class="rail4" style="--n:{n}">'+''.join(f'<li data-at="{i}"><i aria-hidden="true">{T if i==n else i}</i><b>{a}</b><span>{b}</span></li>' for i,(a,b) in enumerate(steps,1))+'</ol>'
+# ---------- small calculators inside articles: the sums run here too, so nothing starts empty
+import math
+def inr(v,d):
+    a=f'{math.floor(abs(v)*10**d+.5+1e-9)/10**d:.{d}f}';w,_,f=a.partition('.')
+    if len(w)>3:w=re.sub(r'(?<=\d)(?=(\d\d)+$)',',',w[:-3])+','+w[-3:]
+    return ('-' if v<0 and float(a) else '')+w+('.'+f if f else '')
+def calc(title,rows,note):
+    env={'min':min,'max':max};ins=outs='';q=lambda x:e(x,quote=True)
+    for r in rows:
+        if not r[0].startswith('='):
+            k,l,v=r;env[k]=float(v);ins+=f'<label><span>{l}</span><input type="number" inputmode="decimal" min="0" step="any" name="{k}" value="{v}"></label>';continue
+        k,l,x,f,*alt=[r[0][1:].strip()]+r[1:]
+        try:v=eval(x,{'__builtins__':{}},env)
+        except ZeroDivisionError:v=math.inf
+        env[k]=v;alt=alt[0] if alt else ''
+        s=re.sub(r'\{(\d)\}',lambda m:inr(v,int(m[1])),f) if math.isfinite(v) and not(alt and v<=0) else alt or 'not possible'
+        outs+=f'<div><dt>{l}</dt><dd data-k="{k}" data-x="{q(x)}" data-f="{q(f)}" data-alt="{q(alt)}">{s}</dd></div>'
+    return f'<figure class="fig sumf"><figcaption>{title}</figcaption><form class="sumi" autocomplete="off">{ins}</form><dl class="sumo" aria-live="polite">{outs}</dl>{note}</figure>'
 # ---------- diagrams used inside articles
 def fig(kind,title,body):
     q=lambda t:re.sub(r"(\w)'(\w)",r'\1’\2',re.sub(r'"([^"]*)"',r'“\1”',t))
@@ -33,6 +51,7 @@ def fig(kind,title,body):
         if r.startswith('note:'):note=f'<p class="note">{r[5:].strip()}</p>'
         else:out.append([c.strip() for c in r.split('|')])
     cap=f'<figcaption>{title}</figcaption>'
+    if kind=='sum':return calc(title,out,note)
     if kind=='flow':return f'<figure class="fig play" data-n="{len(out)}">{cap}{rail(out)}{note}</figure>'
     if kind=='bars':return f'<figure class="fig play" data-n="1">{cap}<div class="hb">'+''.join(f'<div><span>{a}</span><b>{v.split(";")[1] if ";" in v else v+"%"}</b><u style="--v:{v.split(";")[0]}%'+(';--c:#8fb9ea' if len(x) else '')+'"></u></div>' for a,v,*x in out)+f'</div>{note}</figure>'
     if kind=='compare':
@@ -50,7 +69,9 @@ def load():
         body,src=body.split('\n## Sources\n') if '\n## Sources\n' in body else (body,'')
         figs=[]
         def keep(x):figs.append(fig(x[1],x[2].strip(),x[3]));return f'\n\nFIG{len(figs)-1}FIG\n\n'
-        m['words']=len(re.sub(r':::|\|','',body).split())
+        if 'short' not in m:raise SystemExit(f.name+': add a short: line')
+        m['upd']=datetime.date.fromisoformat(m['updated']) if 'updated' in m else m['day']
+        m['words']=len(re.sub(r':::|\|','',re.sub(r'^::: sum .*?^:::$','',body,flags=re.S|re.M)).split())
         body=re.sub(r'^::: (\w+) (.+?)\n(.*?)^:::$',keep,body,flags=re.S|re.M)
         h=markdown.markdown(body,extensions=['smarty','sane_lists']);h=re.sub(r'<p>FIG(\d+)FIG</p>',lambda x:figs[int(x[1])],h)
         m['html']=re.sub(r'href="s:([\w-]+)"',r'href="../../services/\1/"',re.sub(r'href="b:([\w-]+)"',r'href="../\1/"',h))
@@ -166,6 +187,9 @@ page('services/','AI automation, ERP, CRM and training services | Kaamplete','Se
  ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":s[1],"url":BASE+"services/"+s[0]+"/"} for i,s in enumerate(S)]}])
 def faqs(q):return ''.join(f'<details><summary>{a}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></summary><p>{b}</p></details>' for a,b in q)
 def faqld(q):return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in q]}
+def further(k,have):
+    l=[p for p in P if p['service']==k and p['slug'] not in have][:6]
+    return '<ul class="tl3">'+''.join(f'<li><a href="{{R}}blog/{p["slug"]}/">{p["title"]}</a></li>' for p in l)+'</ul>'
 def used(k):
     l=[f'<a href="{{R}}industries/{g["slug"]}/">{g["name"].lower()}</a>' for g in IN if k in [x[0] for x in g['ex']]]
     return '' if not l else ' Often a first step in '+(l[0] if len(l)==1 else ', '.join(l[:-1])+' and '+l[-1])+'.'
@@ -177,7 +201,7 @@ for s in S:
 <section class="chg"><div class="wrap"><h2>What changes.</h2><div class="cmp"><div><h3>Today</h3><ul>{''.join(f'<li>{x}</li>' for x in g['today'])}</ul></div><div><h3>After</h3><ul>{''.join(f'<li>{T}{x}</li>' for x in g['after'])}</ul></div></div></div></section>
 <section class="exs"><div class="wrap"><h2>Where it helps.</h2><ul>{''.join(f'<li><h3>{x}</h3><p>{y}</p></li>' for x,y in g['ex'])}</ul></div></section>
 <section class="ask2"><div class="wrap"><h2>Before you ask.</h2><div class="faq">{faqs(g['faq'])}</div></div></section>
-<section class="blog more2"><div class="wrap"><h2>Read more on {low}.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul><p class="also-do">Works well with {'{}, {} and {}'.format(*[f'<a href="{{R}}services/{x}/">{BYS[x][1]}</a>' for x in g['rel']])}.{used(s[0])}</p></div></section>'''
+<section class="blog more2"><div class="wrap"><h2>Read more on {low}.</h2><ul class="posts">{''.join(tile(BYP[x]) for x in g['posts'])}</ul>{further(s[0],g['posts'])}<p class="also-do">Works well with {'{}, {} and {}'.format(*[f'<a href="{{R}}services/{x}/">{BYS[x][1]}</a>' for x in g['rel']])}.{used(s[0])}</p></div></section>'''
     page(path,g['seo']+' | Kaamplete',g['desc'],b+band(),cur='services',crumbs=[('Services','services/'),(s[1],path)],
      ld=[{"@type":"Service","name":s[1],"serviceType":g['seo'],"description":g['desc'],"url":BASE+path,"provider":PROV,"areaServed":AREA},faqld(g['faq'])])
 # ---------- industries
@@ -286,28 +310,37 @@ def mix(ps):  # one from each topic in turn, so neighbours on the page differ
     q={c:[p for p in ps if p['cat']==c] for c in cats};out=[]
     while any(q.values()):out+=[v.pop(0) for v in q.values() if v]
     return out
+from topics import TOPICS
+TP={t['cat']:t|{'path':f"blog/topics/{t['cat'].lower()}/"} for t in TOPICS};assert set(TP)==set(cats)
+for c,t in TP.items():
+    ps=[p for p in P if p['cat']==c];first=[BYP[x] for x in t['first']];assert all(p['cat']==c for p in first),c;more=[p for p in ps if p not in first]
+    b=f'''<div class="wrap ptop"><p class="crumb"><a href="{{R}}blog/">Blog</a></p><h1>{t['h1']}</h1><p>{t['intro']}</p></div>
+<section class="blog topic"><div class="wrap"><h2>Read these first.</h2><ol class="posts">{''.join(tile(p) for p in first)}</ol>
+<h2>Everything on this topic.</h2><ul class="tl2">{''.join(f'<li><a href="{{R}}blog/{p["slug"]}/"><b>{p["title"]}</b><span>{p["short"]}</span></a></li>' for p in more)}</ul>
+<p class="also-do">Other topics: {', '.join(f'<a href="{{R}}{TP[x]["path"]}">{x}</a>' for x in cats if x!=c)}.</p></div></section>'''
+    page(t['path'],t['seo']+' | Kaamplete',t['desc'],b+band(),cur='blog',crumbs=[('Blog','blog/'),(c,t['path'])],ld=[{"@type":"CollectionPage","name":t['seo'],"url":BASE+t['path'],"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+"blog/"+p['slug']+"/","name":p['title']} for i,p in enumerate(first+more)]}}])
 rest=[lead]+mix([p for p in P if p is not lead])
-bl=f'<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="find"><label class="vh" for="find">Search the articles</label><input type="search" id="find" placeholder="Search {len(P)} articles" autocomplete="off"></div><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><h2 class="vh">All articles</h2><p class="none" role="status" hidden>Nothing found. Try a shorter word, or <a href="{R}contact/">ask me</a>.</p><ul class="posts" id="all">'+''.join(tile(p,p is lead,True) for p in rest)+'</ul><p class="moreb"><button type="button" class="btn" id="more" hidden>Show more</button></p></div></section>'
+bl=f'<div class="wrap ptop"><h1>Plain answers about automation.</h1><p>What to fix first, what to leave alone, and how to get your team to use it.</p></div><section class="blog"><div class="wrap"><div class="find"><label class="vh" for="find">Search the articles</label><input type="search" id="find" placeholder="Search {len(P)} articles" autocomplete="off"></div><div class="filters" role="group" aria-label="Choose a topic"><button type="button" aria-pressed="true" data-c="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats)+'</div><h2 class="vh">All articles</h2><p class="none" role="status" hidden>Nothing found. Try a shorter word, or <a href="{R}contact/">ask me</a>.</p><ul class="posts" id="all">'+''.join(tile(p,p is lead,True) for p in rest)+'</ul><p class="moreb"><button type="button" class="btn" id="more" hidden>Show more</button></p><p class="also-do">Prefer to start with one topic? '+', '.join(f'<a href="{{R}}{TP[c]["path"]}">{c}</a>' for c in cats)+'.</p></div></section>'
 page('blog/','Blog: AI automation, ERP, CRM and training guides | Kaamplete','Practical guides by Dr Jay Vora on AI automation, ERP, CRM, payroll, dashboards and staff training for growing companies in India.',bl+band(),cur='blog',crumbs=[('Blog','blog/')],ld=[{"@type":"Blog","name":"Kaamplete blog","url":BASE+"blog/","author":GRAPH[2]}])
 for p in P:
-    s=BYS[p['service']];rel=[BYP[x.strip()] for x in p['related'].split(',')];path=f'blog/{p["slug"]}/';day=p['day'];nice=f'{day.day} {day:%B %Y}'
-    b=f'''<article><div class="wrap"><p class="crumb"><a href="{{R}}blog/">Blog</a></p><h1>{p['title']}</h1><p class="sum">{p['desc']}</p>
-<div class="byl"><img src="{{R}}jay-vora.jpg" width="44" height="44" alt=""><div><a href="{{R}}about/">Dr Jay Vora</a><span><time datetime="{day}">{nice}</time>, {mins(p)} min read</span></div></div></div>
+    s=BYS[p['service']];rel=[BYP[x.strip()] for x in p['related'].split(',')];path=f'blog/{p["slug"]}/';day=p['day'];upd=p['upd'];nice=f'{day.day} {day:%B %Y}'
+    b=f'''<article><div class="wrap"><p class="crumb"><a href="{{R}}blog/">Blog</a> <span aria-hidden="true">/</span> <a href="{{R}}{TP[p['cat']]['path']}">{p['cat']}</a></p><h1>{p['title']}</h1><p class="sum">{p['desc']}</p>
+<div class="byl"><img src="{{R}}jay-vora.jpg" width="44" height="44" alt=""><div><a href="{{R}}about/">Dr Jay Vora</a><span>{f'Updated <time datetime="{upd}">{upd.day} {upd:%B %Y}</time>' if upd>day else f'<time datetime="{day}">{nice}</time>'}, {mins(p)} min read</span></div></div></div>
 <div class="cover"><img src="cover.svg" width="1200" height="675" alt="{e(p['alt'])}"></div>
-<div class="wrap"><div class="prose">{p['html']}</div>
+<div class="wrap"><div class="tldr"><h2>In short</h2><p>{p['short']}</p></div><div class="prose">{p['html']}</div>
 {f'<div class="srcl"><h2>Sources</h2>{p["src"]}</div>' if p['src'] else ''}
 <aside class="next"><h2>{p['ask']}</h2><p>{s[4]} That is what I build under {s[1]}.</p><a class="btn" href="{{R}}services/{s[0]}/">See how it works</a></aside></div></article>
 <section class="more"><div class="wrap"><h2>Read next.</h2><ul class="posts">{''.join(tile(r) for r in rel)}</ul></div></section>'''
-    page(path,p['seo']+' | Kaamplete',p['desc'],b,cur='blog',crumbs=[('Blog','blog/'),(p['title'],path)],img=path+'share.jpg',alt=p['title'],typ='article',
-      ld=[{"@type":"BlogPosting","headline":p['title'],"description":p['desc'],"image":BASE+path+'share.jpg',"datePublished":str(day),"dateModified":str(day),"inLanguage":"en-IN","mainEntityOfPage":BASE+path,"author":{"@type":"Person","name":"Dr Jay Vora","url":BASE+"about/"},"publisher":{"@type":"Organization","name":"Kaamplete","url":BASE,"logo":BASE+"apple-touch-icon.png"}}])
+    page(path,p['seo']+' | Kaamplete',p['desc'],b,cur='blog',crumbs=[('Blog','blog/'),(p['cat'],TP[p['cat']]['path']),(p['title'],path)],img=path+'share.jpg',alt=p['title'],typ='article',
+      ld=[{"@type":"BlogPosting","headline":p['title'],"description":p['desc'],"image":BASE+path+'share.jpg',"datePublished":str(day),"dateModified":str(upd),"articleSection":p["cat"],"inLanguage":"en-IN","mainEntityOfPage":BASE+path,"author":{"@type":"Person","name":"Dr Jay Vora","url":BASE+"about/"},"publisher":{"@type":"Organization","name":"Kaamplete","url":BASE,"logo":BASE+"apple-touch-icon.png"}}])
     (OUT/path/'cover.svg').write_text(art.draw(p['art'],p['n']) if 'art' in p else covers.cover(p['slug']))
 page('404','Page not found | Kaamplete','This page does not exist.','<div class="wrap ptop"><h1>This page is not here.</h1><p>The link may be old. Try the <a href="{R}">home page</a>, the <a href="{R}services/">services</a> or the <a href="{R}blog/">blog</a>.</p></div>',noindex=True)
 # ---------- files
 a=OUT/'assets';a.mkdir(exist_ok=True)
 (a/'site.css').write_text((H/'base.css').read_text()+(H/'extra.css').read_text())
 for f in('site.js','demo.js','calc.js','inter.woff2'):shutil.copy(H/f,a/f)
-urls=['','services/','industries/','how-it-works/','calculator/','privacy/']+[f"industries/{g['slug']}/" for g in IN]+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
-MOD={f'blog/{p["slug"]}/':p['day'] for p in P}|{'privacy/':PDAY,'blog/':max(p['day'] for p in P)}
+urls=['','services/','industries/','how-it-works/','calculator/','privacy/']+[f"industries/{g['slug']}/" for g in IN]+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[t['path'] for t in TP.values()]+[f'blog/{p["slug"]}/' for p in P]
+MOD={f'blog/{p["slug"]}/':p['upd'] for p in P}|{t['path']:max(p['upd'] for p in P if p['cat']==c) for c,t in TP.items()}|{'privacy/':PDAY,'blog/':max(p['upd'] for p in P)}
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{MOD.get(u,DAY)}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 (OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{p["day"]:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in sorted(rest,key=lambda p:-p['n'])[:50])+'</channel></rss>\n')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')

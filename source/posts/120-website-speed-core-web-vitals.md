@@ -7,6 +7,7 @@ related: website-that-brings-enquiries, google-business-profile-local-seo, mobil
 ask: Want a site that opens at once?
 date: 2026-12-31
 art: hero bolt lap clock
+short: Good means the main thing appears within 2.5 seconds, taps react within 200 milliseconds and little jumps about. Start with the pictures.
 ---
 Your website opens quickly on the computer in your office, with fibre internet and everything already saved from last time. Your customer is on a two-year-old phone, in a lift, with one bar of signal.
 

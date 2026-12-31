@@ -7,6 +7,7 @@ related: measuring-training-effectiveness, lms-what-it-is-and-do-you-need-one, h
 ask: Want to find the real gap first?
 date: 2026-12-31
 art: hero mag team list
+short: Ask whether they could do it if their life depended on it. If yes, fix the tools, targets or expectations instead.
 ---
 "The team needs communication training." Does it? Or do they need to be told about price changes before the customers are?
 

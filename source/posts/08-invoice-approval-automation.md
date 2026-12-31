@@ -1,11 +1,12 @@
 title: Invoice approvals without the chasing
 seo: Invoice approval automation: a practical guide
 desc: The bill is on someone's desk. Nobody knows whose. How to design an approval flow that is quick for normal bills and strict with odd ones.
-cat: Automation
+cat: Money
 service: process-automation
 related: business-process-automation-explained, erp-implementation-checklist, keeping-a-person-in-the-loop
 ask: Tired of asking who has the bill?
 alt: An invoice passing through a gate, most sheets sliding through and one held aside
+short: Let bills that match the order and delivery go straight through, and send only the odd ones to a person with the reason shown.
 ---
 Every accounts team knows the sentence "I sent it to you last week." Somewhere between a supplier's email and a payment there is a bill waiting for a yes, and the only way to find it is to ask around.
 

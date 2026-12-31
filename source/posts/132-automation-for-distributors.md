@@ -7,6 +7,7 @@ related: dealer-portal-basics, credit-limits-for-customers, reorder-level-formul
 ask: Which leak costs you the most?
 date: 2026-12-31
 art: flow boxes truck coin
+short: Put a yearly amount on each of seven leaks. Unclaimed manufacturer schemes are often the easiest to recover.
 ---
 A distributor buys at 100 and sells at 106. In between there is rent, a van, a driver, two salespeople and a customer who pays after 70 days. Nobody in this trade can afford to be careless with the six.
 

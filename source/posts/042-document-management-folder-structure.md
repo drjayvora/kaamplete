@@ -7,6 +7,7 @@ related: contract-renewal-tracking, knowledge-base-for-ai, user-permissions-acce
 ask: Is finding a file a daily hunt?
 date: 2026-12-31
 art: split doc boxes
+short: One shared home, three folder levels at most, and names in the order date, who, what, version.
 ---
 Quotation_final.pdf. Quotation_final2.pdf. Quotation_final_REAL_send this.pdf. You know which one was sent. The person covering for you next week does not.
 

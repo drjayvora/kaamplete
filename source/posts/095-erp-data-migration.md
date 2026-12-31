@@ -7,6 +7,7 @@ related: master-data-cleaning, user-acceptance-testing, erp-implementation-check
 ask: Nervous about the switch?
 date: 2026-12-31
 art: flow db list flag
+short: Bring clean lists and everything still open, not years of finished transactions. Prove four totals to the last rupee.
 ---
 On the night before a new system goes live, someone always asks, "Shall we bring all the old transactions too?" It sounds safe. It is usually the most expensive sentence in the project.
 

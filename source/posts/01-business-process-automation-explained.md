@@ -6,6 +6,7 @@ service: process-automation
 related: which-process-to-automate-first, invoice-approval-automation, digital-transformation-roadmap
 ask: Have a process that lives in email?
 alt: Papers from three sources flowing into one tidy stack marked with a tick
+short: It means letting software run the steps that follow a rule and carry work to the next step at once. Most of the gain is in waiting time, not typing time.
 ---
 Follow one supplier bill through a normal office. It arrives by email. Someone downloads it, types the amount into a spreadsheet, prints it for a signature, waits, scans the signed copy, then types the same amount into the accounts software.
 

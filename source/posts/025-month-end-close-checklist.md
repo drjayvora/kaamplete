@@ -7,6 +7,7 @@ related: bank-reconciliation-automation, cash-flow-forecast-13-weeks, single-sou
 ask: Getting last month's numbers too late?
 date: 2026-12-31
 art: stairs list calc cal
+short: Move matching, counting and recurring entries into the month, accept good estimates, and lock the books on day five.
 ---
 If April's results reach you on 20 May, you are steering by a photograph of where the car was three weeks ago. You can admire it. You cannot act on it.
 

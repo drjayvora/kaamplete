@@ -7,6 +7,7 @@ related: erp-vs-accounting-software, software-contract-what-to-check, digital-tr
 ask: Holding two very different quotes?
 date: 2026-12-31
 art: hero coin gear scale
+short: The price follows the number of flows, special wishes, connections, sites and the state of your data. Compare totals over three years.
 ---
 Two companies quote for "an ERP". One says ₹3 lakh, the other ₹30 lakh. Neither is necessarily wrong. They have imagined different projects, because nobody told them which one you want.
 

@@ -6,6 +6,7 @@ service: portals-and-websites
 related: which-process-to-automate-first, erp-implementation-checklist, what-281-firms-taught-me-about-ai
 ask: Want a plan that fits your company?
 alt: A road with four markers rising toward a tick
+short: Spend one quarter seeing how work happens, one fixing a single process, one joining your systems and one opening them to customers.
 ---
 "Digital transformation" has been used to sell so many things that it barely means anything. Here is the meaning I use: a year from now, work in your company moves without someone chasing it, and you can see how the business is doing without asking anyone.
 

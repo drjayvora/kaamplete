@@ -7,6 +7,7 @@ related: reorder-level-formula, cycle-counting-stock-accuracy, dead-stock-what-t
 ask: Too many items to keep an eye on?
 date: 2026-12-31
 art: stairs dots boxes star
+short: Sort items by yearly value. Watch the few that make up about 80 per cent closely, and let a simple rule look after the rest.
 ---
 You have 2,000 different things in the store and treat them all in the same way. The gold-plated connector and the box of paper clips are counted once a year, on the same Sunday, by the same tired people.
 

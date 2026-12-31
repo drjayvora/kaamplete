@@ -7,6 +7,7 @@ related: how-to-write-an-sop, how-to-record-training-videos, contract-renewal-tr
 ask: Too much depending on one person?
 date: 2026-12-31
 art: flow per book team
+short: Record them doing the work in week one, and let the successor do it while they still watch in week three.
 ---
 Suresh has run dispatch for nineteen years. He knows which driver to send to which customer, why the Nashik order always needs an extra pallet, and whom to call when the gate is shut. On the 1st he hands in his notice.
 

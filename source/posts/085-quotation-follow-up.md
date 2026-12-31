@@ -7,6 +7,7 @@ related: why-leads-go-cold, sales-pipeline-stages, payment-reminder-messages
 ask: Quotes disappearing into silence?
 date: 2026-12-31
 art: flow doc plane chat
+short: Agree the follow-up call before you send it, and bring something new each time. On day seven ask whether it is price, timing or something missed.
 ---
 A quotation takes you three hours. The customer reads the last page first, looks at the total, says "I'll get back to you", and does not.
 

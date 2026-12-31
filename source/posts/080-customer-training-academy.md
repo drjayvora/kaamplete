@@ -7,6 +7,7 @@ related: help-centre-articles, microlearning-for-busy-teams, dealer-portal-basic
 ask: Same customer questions every week?
 date: 2026-12-31
 art: hub cap play book chat per
+short: Start with the twenty most asked questions, send each lesson when the question arises, and certify dealers.
 ---
 Look at last month's support calls. How many were about something broken, and how many were "how do I…"?
 

@@ -7,6 +7,7 @@ related: how-to-choose-an-ai-vendor, how-to-write-software-requirements, contrac
 ask: Want a second opinion on a proposal?
 date: 2026-12-31
 art: hero doc key scale
+short: Never give way on owning your data and accounts. Insist that "finished" means tested with your own cases, and pay in stages.
 ---
 Contracts are written for the day when people no longer like each other. That day may never come. If it does, you will be glad about twenty minutes spent today.
 

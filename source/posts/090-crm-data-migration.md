@@ -7,6 +7,7 @@ related: master-data-cleaning, crm-do-you-need-one, erp-data-migration
 ask: Moving from sheets or an old system?
 date: 2026-12-31
 art: flow boxes funnel db
+short: Move active customers and open quotes, clean before the move, rehearse with ten hard records, then make the old list read-only.
 ---
 Moving house is a good time to throw things away. Moving data is the same, and yet most companies pack every box, carry it across town and open none of them.
 

@@ -6,6 +6,7 @@ service: process-automation
 related: which-process-to-automate-first, keeping-a-person-in-the-loop, digital-transformation-roadmap
 ask: Paying for AI that nobody uses?
 alt: Many small dots passing through a bridge and rising on the other side
+short: Buying AI was not linked to growth by itself. Growth went with daily work becoming easier, and that needed deep use by a team.
 ---
 For my doctorate I surveyed 281 firms in software, IT services and financial services. I wanted to understand a puzzle. Companies that looked alike were spending on similar AI and getting completely different results. Some grew. Others had impressive tools and the same old working day.
 

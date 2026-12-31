@@ -7,6 +7,7 @@ related: is-it-safe-to-put-company-data-in-ai, how-to-write-prompts-for-work, dp
 ask: Need a policy and the training to match?
 date: 2026-12-31
 art: fan shield list spark
+short: Say which tools are allowed, what must never be pasted, that people own what they send, and whom to ask.
 ---
 If you have no policy on AI, you still have one. It is "do what you like and do not tell us". People use personal accounts, paste in what they should not, and keep quiet about it, because they are not sure it is allowed.
 

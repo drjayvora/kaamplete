@@ -7,6 +7,7 @@ related: ai-voice-agent-for-appointments, dpdp-act-checklist, whatsapp-business-
 ask: Front desk stretched too thin?
 date: 2026-12-31
 art: hub med cal bell doc phone
+short: Automate booking, reminders, forms and receipts. Leave symptoms, urgent calls and bad news to people.
 ---
 At 10.15 the receptionist is on the phone, two people are waiting to pay, someone wants to know whether their report has come, and a child is crying. The doctor steps out and asks for the next file.
 

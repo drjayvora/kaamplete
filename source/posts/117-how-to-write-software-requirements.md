@@ -7,6 +7,7 @@ related: build-vs-buy-custom-app, user-acceptance-testing, software-contract-wha
 ask: Have an idea for an app?
 date: 2026-12-31
 art: flow per list lap
+short: Two pages: the problem, the people, a day told as a story, the exceptions, the connections and how you will know it worked.
 ---
 "We need an app like Uber, but for our service engineers." The developer nods and imagines one thing. You imagine another. Three months later, you meet both of them.
 

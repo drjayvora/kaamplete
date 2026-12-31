@@ -7,6 +7,7 @@ related: bill-of-materials-explained, kpis-for-small-business, job-work-gst-trac
 ask: Want machine data without the paperwork?
 date: 2026-12-31
 art: hero gear chart clock
+short: OEE is availability times performance times quality. Work it out for your bottleneck machine only, and compare it with its own last month.
 ---
 The machine runs all day. It is noisy, it is warm, and everybody near it looks busy. Still, at the end of the shift there are fewer good parts than there should be. Where did they go?
 
@@ -38,6 +39,19 @@ OEE, all three together | 70 | x
 :::
 
 Each of the three looks respectable. Together, almost a third of what was possible has gone. That is the point of multiplying.
+
+::: sum Work out your own shift
+plan | Planned minutes, without breaks | 450
+stop | Minutes it stood still | 60
+speed | Parts a minute it can make | 2
+made | Parts made | 660
+bad | Parts rejected | 33
+= av | Availability | (plan-stop)/plan*100 | {0}%
+= pf | Performance | made/((plan-stop)*speed)*100 | {0}%
+= ql | Quality | (made-bad)/made*100 | {0}%
+= oee | OEE | av*pf*ql/10000 | {0}%
+= lost | Good parts you did not get | plan*speed-(made-bad) | {0} | none
+:::
 
 ## Forget the world record
 

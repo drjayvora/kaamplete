@@ -7,6 +7,7 @@ related: master-data-cleaning, when-spreadsheets-stop-working, what-is-document-
 ask: Fixing the same mistakes every week?
 date: 2026-12-31
 art: split list lap
+short: Do not type what already exists, scan what you can, offer lists and delete unused fields. Asking people to be careful works for a week.
 ---
 Someone types ₹54,000 as ₹45,000. You ask them to be more careful. They are, for a week.
 

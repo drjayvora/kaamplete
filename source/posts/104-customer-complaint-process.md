@@ -7,6 +7,7 @@ related: first-response-time-and-sla, support-ticket-categories, csat-nps-ces
 ask: Complaints falling through the gaps?
 date: 2026-12-31
 art: loop heart chat list
+short: Give it one owner, put it right or offer a choice, say by when, and let the customer decide when it is settled.
 ---
 Most unhappy customers never tell you. They tell their friends, and they buy elsewhere. The one who complains has taken the trouble to give you another chance. It rarely feels like that at the time.
 

@@ -7,6 +7,7 @@ related: dashboards-that-get-used, weekly-review-meeting-agenda, cash-flow-forec
 ask: Want all seven on one screen?
 date: 2026-12-31
 art: hero chart star coin
+short: Cash in weeks, new orders, gross margin, promises kept, overdue money, returning customers and people leaving.
 ---
 A car has hundreds of parts that could be measured. The dashboard shows speed, fuel and a few warning lights, because that is what you need in order to drive.
 

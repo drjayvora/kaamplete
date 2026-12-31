@@ -1,11 +1,12 @@
 title: When a shared inbox stops being enough
 seo: Helpdesk vs shared inbox: when to switch
 desc: An inbox tells you what arrived. A helpdesk tells you what is still owed. How to know when to move, and how to do it without annoying customers.
-cat: Systems
+cat: Customers
 service: customer-support
 related: ai-assistant-vs-chatbot, why-leads-go-cold, dashboards-that-get-used
 ask: Losing track of customer requests?
 alt: A messy pile of envelopes beside a tidy queue with owners
+short: Move when customers write twice, two people answer the same message, or nobody can say how many requests are open.
 ---
 A shared address like support@ is a fine way to start. Two or three people can keep it in their heads. They call across the room: "I have got this one."
 

@@ -7,6 +7,7 @@ related: automation-roi-how-to-calculate, how-to-choose-an-ai-vendor, digital-tr
 ask: Want a clear figure for your case?
 date: 2026-12-31
 art: stairs coin spark calc
+short: There are three levels: a licence per person, AI inside software you own, or something built for you. In a build, setup and care cost more than usage.
 ---
 "How much does AI cost?" is like asking what transport costs. A bus ticket and a truck are both correct answers.
 

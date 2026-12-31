@@ -7,6 +7,7 @@ related: ivr-vs-ai-voice-agent, dpdp-act-checklist, whatsapp-business-automation
 ask: Want voice automation done by the rules?
 date: 2026-12-31
 art: hero phone scale flag
+short: Use the right number series, keep proof of consent, and declare automated or AI calls to your operator before you start.
 ---
 Spam calls have made everyone suspicious of unknown numbers. The regulator, TRAI, has responded with tighter rules. If your company calls customers, or plans to let software do it, some of your habits may now be a problem.
 
@@ -27,15 +28,26 @@ The fourth line catches many small firms. A sales team calling strangers from pe
 
 Customers can block promotional calls, wholly or by category. If someone has asked about your product in writing or online, you may contact them about it for seven days, and you should keep the record of their enquiry. Beyond that, get clear consent and store it. If they opt out, you may not ask again for 90 days.
 
-Do not assume that calls to businesses are exempt. The commentary I read found no such exemption.
+Do not assume that calls to businesses are exempt. Commentaries on the rules mention no such exemption.
 
 By default the window for promotional calls runs from 10 am to 9 pm, and customers can narrow it further.
 
 ## AI and automatic calls
 
-The newest change concerns calls started by software: auto-diallers, recorded messages and AI voices. A company must tell its operator in advance that it makes such calls and from which numbers. Automated calls that were not declared may be treated as spam. The duty rests on the company that is calling, not on the firm that supplied the software.
+The newest change concerns calls started by software: auto-diallers, recorded messages and AI voices. Under the rules amended in September 2026, a company must tell its operator in advance that it makes such calls and from which numbers. Automated calls that were not declared are treated as spam. The duty rests on the company that is calling, not on the firm that supplied the software.
 
 So when a vendor says "you can start tomorrow", ask who makes the declaration and when.
+
+## What happens if people complain
+
+::: fork It gets serious quickly
+3 complaints in 10 days, plus a spam flag | The operator starts an investigation
+5 complaints in 10 days | Numbers can be suspended
+First offence | Outgoing calls barred for 15 days
+Again | Disconnection, and a year on a blacklist
+:::
+
+Three angry people are enough to start it. A single bad list, bought from somebody, can cost you the phone numbers your real customers use.
 
 ## Incoming calls are simpler
 
@@ -56,5 +68,7 @@ An AI that answers when customers ring you is a different matter. They chose to 
 Rules aside, ask how you feel when an unknown number rings during dinner. A message with a clear subject, or a call at a time the customer chose, respects people and usually works better. The best call is the one they were expecting.
 
 ## Sources
+- [TRAI, press release 119 of 2026](https://www.trai.gov.in/sites/default/files/2026-09/PR_No119of2026.pdf), on the amended rules.
+- [Auto Interview AI, TRAI rules for AI calls](https://www.autointerviewai.com/blog/trai-ai-calls-a2p-rules-fully-in-force-december-2026), for the complaint limits and penalties.
 - [Business Standard, "AI is calling: how India plans to tell legitimate automated calls from spam"](https://www.business-standard.com/technology/tech-news/ai-calls-how-to-identify-legitimate-calls-spam-scams-126091500686_1.html), September 2026.
 - [Mantis AI, TRAI rules for cold calling, December 2026](https://mantisai.in/resources/trai-cold-calling-rules).

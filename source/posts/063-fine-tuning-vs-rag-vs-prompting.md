@@ -7,6 +7,7 @@ related: what-is-rag, how-to-write-prompts-for-work, ai-cost-for-small-business
 ask: Unsure which approach you need?
 date: 2026-12-31
 art: stairs chat mag gear
+short: Start with clear instructions, add search when it lacks facts, and train only for a narrow job at high volume.
 ---
 "We want to train AI on our company data." It sounds sensible. In most cases the person wants something simpler, cheaper and better: an AI that can look at their data when it answers.
 

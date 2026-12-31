@@ -7,6 +7,7 @@ related: dealer-portal-basics, order-updates-customers-want, help-centre-article
 ask: Customers calling for copies of bills?
 date: 2026-12-31
 art: hub lap bill truck coin chat
+short: Begin with what customers phone about: bill copies, order status, repeat orders, dues and documents. Make getting in easy and leave out your news.
 ---
 Many companies have a customer portal. Few have customers in it. It was built with everything the company wanted to show and not much that customers wanted to do.
 

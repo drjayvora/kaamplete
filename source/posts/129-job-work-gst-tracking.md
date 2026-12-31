@@ -7,6 +7,7 @@ related: bill-of-materials-explained, gst-e-invoicing-guide, cycle-counting-stoc
 ask: Material out with ten job workers?
 date: 2026-12-31
 art: loop truck factory cal
+short: Materials must return within one year and machines within three, or GST is due from the dispatch date. Track every return against its challan.
 ---
 You send 2,000 brackets to be plated. 1,400 come back in two weeks, another 400 a month later. The remaining 200 are "coming". A year passes. Now they are not only missing. For GST they may count as sold, from the day you sent them.
 

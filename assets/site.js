@@ -53,6 +53,13 @@ if(al){const fs=$$('.filters button'),li=[...al.children],inp=d.getElementById('
  fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));c=b.dataset.c;n=c?24:25;show()}));
  inp.addEventListener('input',()=>{n=24+!c;show()});
  mo.addEventListener('click',()=>{const o=n;n+=24;const h=show()[o];h&&h.querySelector('a').focus({preventScroll:true})});show()}
+// small calculators in articles: the formula sits on each result
+$$('.sumf').forEach(f=>{const inp=[...f.querySelectorAll('input')],o=[...f.querySelectorAll('dd')].map(x=>({x,k:x.dataset.k})),ks=inp.map(i=>i.name).concat(o.map(r=>r.k),'min','max');
+ o.forEach(r=>r.go=new Function(...ks,'return '+r.x.dataset.x));
+ f.addEventListener('submit',e=>e.preventDefault());
+ f.addEventListener('input',()=>{const v={min:Math.min,max:Math.max};inp.forEach(i=>v[i.name]=Math.max(0,+i.value||0));
+  o.forEach(({x,k,go})=>{const n=v[k]=go(...ks.map(z=>v[z])),{f:t,alt}=x.dataset;
+   x.textContent=isFinite(n)&&!(alt&&n<=0)?t.replace(/\{(\d)\}/,(_,d)=>(Math.abs(n)<1e-9?0:n).toLocaleString('en-IN',{minimumFractionDigits:+d,maximumFractionDigits:+d})):alt||'not possible'})})});
 // contact form: writes the email, the visitor sends it
 const f=d.getElementById('write');
 if(f){const ph=f.elements.phone,nm=f.elements.name;

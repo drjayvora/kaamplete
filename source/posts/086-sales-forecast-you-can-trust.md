@@ -7,6 +7,7 @@ related: sales-pipeline-stages, cash-flow-forecast-13-weeks, kpis-for-small-busi
 ask: Forecast wrong again this month?
 date: 2026-12-31
 art: hero line funnel cal
+short: Multiply the value in each stage by the share you have won from that stage before, and show very large deals separately.
 ---
 Each month the salespeople give a number. The manager cuts it a little. The owner cuts it again. Then reality arrives and is something else.
 
@@ -24,6 +25,17 @@ Agreeing | 80
 :::
 
 Now multiply. If you have ₹40 lakh at "quoted" and ₹10 lakh at "agreeing", expect 40 × 0.45 + 10 × 0.80 = ₹26 lakh. Not ₹50 lakh, and not a feeling.
+
+::: sum Your forecast in three lines
+fits | Value at "fits", ₹ lakh | 0
+quoted | Value at "quoted", ₹ lakh | 40
+agree | Value at "agreeing", ₹ lakh | 10
+a | You win from "fits", % | 30
+b | You win from "quoted", % | 45
+c | You win from "agreeing", % | 80
+= hope | If everything came in | fits+quoted+agree | ₹{0} lakh
+= likely | What to expect | (fits*a+quoted*b+agree*c)/100 | ₹{1} lakh
+:::
 
 This works only if [everyone uses the stages in the same way](b:sales-pipeline-stages), so settle that first.
 

@@ -6,6 +6,7 @@ service: ai-assistants
 related: ai-assistant-vs-chatbot, invoice-approval-automation, what-281-firms-taught-me-about-ai
 ask: Want AI with sensible limits?
 alt: A loop of steps with a person standing at the one point where it pauses
+short: Put people where a mistake would be serious or hard to undo, and show them the reason and the source. Let safe, reversible work run.
 ---
 "A person will check it" is the most common safety plan for AI, and one of the weakest. A tired person looking at the ninetieth correct answer of the day will wave through the ninety-first, which is wrong.
 

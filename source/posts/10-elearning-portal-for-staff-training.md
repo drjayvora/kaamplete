@@ -6,6 +6,7 @@ service: learning-and-training
 related: manuals-into-training-with-ai, hr-and-payroll-automation, what-281-firms-taught-me-about-ai
 ask: Want your own academy?
 alt: A staircase of lesson cards leading up to a certificate
+short: Plan it around tasks people must be able to do, in lessons of five to eight minutes with questions that return later.
 ---
 Every company trains people. Mostly it happens by sitting the new person beside a patient colleague for two weeks. This works, until the patient colleague is busy, or leaves, or has taught the same thing eleven times and starts skipping parts.
 

@@ -7,6 +7,7 @@ related: lms-what-it-is-and-do-you-need-one, quiz-questions-that-teach, employee
 ask: Certificates expiring without warning?
 date: 2026-12-31
 art: fan shield cap cal
+short: Record who, what, which version, when, by whom, the result and the expiry date, with a reminder 30 days before.
 ---
 An inspector, an auditor or a large customer asks a simple question: "Can you show me who was trained, on what, and when?" Somebody goes looking for a register with signatures. Two pages are missing, and three of the names belong to people who had already left.
 

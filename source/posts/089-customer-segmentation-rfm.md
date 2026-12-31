@@ -7,6 +7,7 @@ related: kpis-for-small-business, sales-forecast-you-can-trust, retail-automatio
 ask: Want this worked out every month?
 date: 2026-12-31
 art: loop star cal coin
+short: Rank each customer by how recently, how often and how much they bought. Call first those who bought often and have gone quiet.
 ---
 Your accounts software already knows who your best customers are. It also knows who used to be one and has quietly stopped. It just does not mention it.
 

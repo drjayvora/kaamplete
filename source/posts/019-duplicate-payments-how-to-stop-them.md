@@ -7,6 +7,7 @@ related: three-way-matching-explained, bank-reconciliation-automation, vendor-on
 ask: Not sure if you have paid a bill twice?
 date: 2026-12-31
 art: split bill bill
+short: Look for the same amount and supplier, not only the same bill number. Then give all bills one front door and each supplier one record.
 ---
 Nobody decides to pay a supplier twice. It happens because the second bill does not look like the first.
 

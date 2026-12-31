@@ -7,6 +7,7 @@ related: support-ticket-categories, knowledge-base-for-ai, customer-training-aca
 ask: Want fewer repeat questions?
 date: 2026-12-31
 art: tiles book chat mag list star book
+short: Use the customer's own words as the title, put the answer in the first line, and always show how to reach a person.
 ---
 Nobody reads a help page for pleasure. They are standing beside a machine that beeps, or they have been charged twice. They have one hand free and very little patience.
 

@@ -1,11 +1,12 @@
 title: Why leads go cold, and how to keep them warm
 seo: Why sales leads go cold and how to follow up
 desc: Most lost enquiries are not lost to a rival. They are lost to silence. What the research says about speed, and a follow-up routine you can copy.
-cat: Systems
+cat: Customers
 service: crm-and-sales
 related: helpdesk-vs-shared-inbox, ai-assistant-vs-chatbot, dashboards-that-get-used
 ask: Are enquiries slipping through?
 alt: A row of message bubbles fading from blue to grey with one caught and marked with a tick
+short: Mostly because the first answer comes too late or nobody owns the next step. Reply within the hour and put a date on every open quote.
 ---
 Someone fills in the form on your website at 4 pm on a Tuesday. At that moment they are thinking about their problem, they have your page open, and they are ready to talk. By Thursday they have spoken to someone else, or the problem has slipped behind a new one.
 

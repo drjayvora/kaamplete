@@ -7,6 +7,7 @@ related: workflow-automation-vs-rpa, no-code-tools-and-their-limits, single-sour
 ask: Systems that do not talk to each other?
 date: 2026-12-31
 art: loop plug db cloud
+short: An API is a list of requests one system agrees to answer. Before paying, ask what is on the list and which system wins when two disagree.
 ---
 Your web store knows about an order. Your accounts software does not. Someone copies it across every evening. When a developer says "we can do an API integration", they mean that this person can stop.
 

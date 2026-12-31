@@ -7,6 +7,7 @@ related: ai-voice-agent-script, missed-calls-and-lost-customers, automation-for-
 ask: Phone ringing with booking calls?
 date: 2026-12-31
 art: loop cal mic bell
+short: Write down your calendar rules, let every channel book into one calendar, and begin after hours. Reminders with a "change it" button cut empty slots.
 ---
 Booking an appointment is a small, clear conversation with a definite ending. That makes it an ideal first job for an AI voice. It also happens at inconvenient times: in the evening, when you are with a customer, and while the other line is busy.
 
@@ -38,6 +39,15 @@ The voice agent, the website and the front desk must all write to the same calen
 ## No-shows
 
 An empty slot costs you as much as a lost customer. A few things help, in this order.
+
+::: sum What do empty slots cost you?
+slots | Appointments a week | 120
+miss | People who do not come, % | 15
+fee | Value of one visit, ₹ | 600
+half | Share you could win back, % | 40
+= week | Empty slots cost a week | slots*miss/100*fee | ₹{0}
+= back | You could win back a year | week*50*half/100 | ₹{0}
+:::
 
 1. A reminder the day before with two buttons: "I will come" and "Change it". Making it easy to cancel sounds odd, but a cancelled slot can be filled.
 2. A waiting list. When a slot opens, the first three people get a message and the first to say yes gets it.

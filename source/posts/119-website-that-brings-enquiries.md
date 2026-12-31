@@ -7,6 +7,7 @@ related: google-business-profile-local-seo, website-speed-core-web-vitals, why-l
 ask: Want a site that earns its keep?
 date: 2026-12-31
 art: pair lap mail
+short: Usually they cannot tell whether they are in the right place. Rewrite the first line for them, shorten the form and say when you will reply.
 ---
 "We are a leading provider of innovative, customer-centric solutions with a commitment to excellence." The company could be selling pumps, insurance or wedding cakes. The visitor goes back and clicks on the next result.
 

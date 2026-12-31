@@ -7,6 +7,7 @@ related: digital-transformation-meaning, what-281-firms-taught-me-about-ai, ai-r
 ask: Ready to rethink how work runs?
 date: 2026-12-31
 art: hub spark team gear chart chat
+short: The process is redesigned so AI prepares and people decide, instead of a chatbot sitting beside the old way.
 ---
 When electric motors arrived, factories took out the steam engine and put one big electric motor in the same place. Same shafts, same belts, same layout. Little improved. It took years before someone asked a different question: if each machine can have its own small motor, why is the factory arranged like this at all?
 

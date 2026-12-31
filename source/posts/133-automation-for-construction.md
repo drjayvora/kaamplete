@@ -7,6 +7,7 @@ related: offline-field-inspection-app, three-way-matching-explained, how-to-writ
 ask: Finding out too late what a job cost?
 date: 2026-12-31
 art: pair crane phone
+short: Begin with a two-minute daily report from the site by phone. It speeds up bills and records delays and extras.
 ---
 On site, the engineer knows that forty bags of cement were used, that eleven people came, and that the crane was idle until noon. In the office someone will learn this on Saturday, from a register with a coffee stain, when it no longer helps anybody.
 

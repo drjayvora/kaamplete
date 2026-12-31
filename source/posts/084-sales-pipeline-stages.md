@@ -7,6 +7,7 @@ related: sales-forecast-you-can-trust, crm-do-you-need-one, quotation-follow-up
 ask: Pipeline full of hopeful guesses?
 date: 2026-12-31
 art: stairs funnel list flag
+short: Define each stage by something the customer did. Five to seven stages, each with a time limit.
 ---
 Two salespeople each say that they have a deal "in final negotiation". One is waiting for a signed order. The other had a pleasant lunch.
 

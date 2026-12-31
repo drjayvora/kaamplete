@@ -7,6 +7,7 @@ related: first-response-time-and-sla, helpdesk-vs-shared-inbox, customer-complai
 ask: Want tickets sorted by themselves?
 date: 2026-12-31
 art: tiles tag chat funnel tag chat mag
+short: Use about eight reasons for contact, add the real cause when closing, and fix the tallest cause per hundred orders.
 ---
 Someone, once, made a list of 64 ticket categories with sub-categories. Your team chooses the first one that looks acceptable, or "Other". At the end of the quarter you have a chart that says nothing.
 

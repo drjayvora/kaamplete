@@ -7,6 +7,7 @@ related: helpdesk-vs-shared-inbox, support-ticket-categories, customer-complaint
 ask: Want a clock on every request?
 date: 2026-12-31
 art: hero clock chat flag
+short: Measure two weeks, then promise a little more than your usual time and keep it always. State which hours count.
 ---
 A customer who writes "any update?" is not usually complaining about the problem. They are complaining about the silence.
 

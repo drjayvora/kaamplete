@@ -7,6 +7,7 @@ related: receivables-ageing-and-dso, msme-45-day-payment-rule, cash-flow-forecas
 ask: Tired of chasing payments?
 date: 2026-12-31
 art: flow mail bell coin
+short: Write about five days before the due date, then on the day, then ask for a date a week later. From day fifteen, a person should call.
 ---
 Most overdue bills are not refusals. The bill is in somebody's inbox, waiting for a purchase order number, or stuck behind a manager on leave. A reminder that assumes bad intent makes an enemy out of someone who was going to pay on Friday.
 

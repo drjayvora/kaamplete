@@ -7,6 +7,7 @@ related: purchase-order-approval-workflow, duplicate-payments-how-to-stop-them, 
 ask: Supplier details scattered across emails?
 date: 2026-12-31
 art: hero shield doc key
+short: Collect identity, bank, status, contacts and fit, then verify the GSTIN and the name on the account. Confirm any bank change by calling a number you already had.
 ---
 A new supplier is usually added in a hurry, because somebody needs something today. The details come over WhatsApp, one field is guessed, and the record is "to be completed later". Later never comes. Two years on you have four versions of the same company and a tax notice about one of them.
 

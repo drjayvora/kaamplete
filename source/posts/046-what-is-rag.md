@@ -7,6 +7,7 @@ related: knowledge-base-for-ai, ai-hallucinations-explained, fine-tuning-vs-rag-
 ask: Want answers from your own files?
 date: 2026-12-31
 art: flow mag book chat
+short: The system finds the right pages first and the AI answers only from them. It reduces invented answers but does not end them.
 ---
 Give a clever student a closed-book exam on your company's leave policy and you will get a confident essay about leave policies in general. Give them the policy and an open-book exam, and you get the right answer with a page number.
 

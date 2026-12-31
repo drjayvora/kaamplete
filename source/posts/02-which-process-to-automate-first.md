@@ -6,6 +6,7 @@ service: process-automation
 related: business-process-automation-explained, what-281-firms-taught-me-about-ai, digital-transformation-roadmap
 ask: Stuck between two options?
 alt: Several task cards on a grid with one lifted out in blue
+short: Start with work that costs many hours, follows steady steps and has one owner. The loudest problem is often the wrong first project.
 ---
 Ask a management team what to automate and the answer is usually the largest headache in the building. It is a natural choice and often the wrong one. The largest headache tends to have the most exceptions, the most owners and the most opinions.
 

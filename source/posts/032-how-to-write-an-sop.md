@@ -7,6 +7,7 @@ related: how-to-map-a-business-process, knowledge-transfer-when-people-leave, ma
 ask: Know-how stuck in a few heads?
 date: 2026-12-31
 art: fan list book play
+short: One page: when to use it, who does it, what is needed, numbered steps, when to stop and ask, and how you know it is done.
 ---
 "All personnel shall ensure that the relevant documentation is duly completed in accordance with applicable procedures." That is a real style of sentence, and it tells you nothing. Which form? By when? What if a field is blank?
 

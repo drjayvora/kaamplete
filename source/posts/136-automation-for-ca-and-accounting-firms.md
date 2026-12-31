@@ -7,6 +7,7 @@ related: customer-portal-features, what-is-document-ai-ocr, ai-hallucinations-ex
 ask: Deadlines ruled by missing papers?
 date: 2026-12-31
 art: flow mail boxes stamp
+short: Ask for three named papers on one upload page, remind by itself, and stop when the last one arrives.
 ---
 Your team can prepare a return in two hours. Getting the bank statement, the two missing bills and the login from the client takes three weeks and eleven messages. Then everything arrives on the 19th at 11 pm, from forty clients at once.
 

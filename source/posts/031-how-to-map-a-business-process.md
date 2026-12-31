@@ -7,6 +7,7 @@ related: how-to-write-an-sop, which-process-to-automate-first, exception-handlin
 ask: Want a second pair of eyes on your process?
 date: 2026-12-31
 art: tiles list pin per
+short: Follow one real case on a wall with the people who do the work, and mark working time and waiting time separately.
 ---
 Ask three people how an order is handled and you will get three answers. The manager describes how it should work. The team describes how it works on a good day. The newest person describes what really happens, including the bit where they call Ramesh because only Ramesh knows.
 

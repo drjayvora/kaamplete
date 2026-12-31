@@ -7,6 +7,7 @@ related: receivables-ageing-and-dso, payment-reminder-messages, customer-portal-
 ask: Want credit checks built into your orders?
 date: 2026-12-31
 art: hero scale coin per
+short: Take normal monthly sales times the payment days, add a little room, then ask whether you could afford to lose it.
 ---
 Every sale on credit is a small loan. You would not lend a stranger ₹5 lakh because they sounded nice on the phone, yet companies do it every day by shipping first and asking later.
 
@@ -17,6 +18,14 @@ A credit limit is the most you are willing to have outstanding with one customer
 Start with what they will normally need. If a customer buys about ₹2 lakh a month on 45-day terms, they will usually owe you about ₹3 lakh. A limit below that will block every second order, so begin around ₹3.5 lakh.
 
 Then ask how much you could lose without real harm. If ₹3.5 lakh from this customer would hurt, ask for part payment in advance or shorter terms.
+
+::: sum Work out a starting limit
+month | They buy each month, ₹ | 200000
+days | Payment terms, days | 45
+room | Extra room, % | 15
+= usual | They will usually owe | month*days/30 | ₹{0}
+= lim | A limit to start with | usual*(1+room/100) | ₹{0}
+:::
 
 ::: matrix Two questions, four answers
 Pays well, buys a lot | Give room. Review once a year. | best

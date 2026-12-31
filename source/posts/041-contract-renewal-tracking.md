@@ -7,6 +7,7 @@ related: document-management-folder-structure, google-sheets-automation-ideas, v
 ask: Contracts in five different places?
 date: 2026-12-31
 art: hero cal doc bell
+short: Track the last date to decide, which is the end date minus the notice period minus time to think. Give each contract an owner.
 ---
 The software you stopped using in February renewed itself in June for another year. The notice period was 60 days, and the email about it went to someone who left.
 

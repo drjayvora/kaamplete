@@ -7,6 +7,7 @@ related: why-staff-resist-ai, user-acceptance-testing, process-owner-role
 ask: Planning a switch this year?
 date: 2026-12-31
 art: loop team lap heart
+short: Say why early, train one trusted helper per team, plan extra support for week three and close the old way on a fixed date.
 ---
 Nobody likes being bad at their job. On the day new software arrives, everyone who was quick and sure yesterday becomes slow and unsure. That is the real difficulty, and it has little to do with buttons.
 

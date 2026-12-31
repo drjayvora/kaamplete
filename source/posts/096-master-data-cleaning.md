@@ -7,6 +7,7 @@ related: reduce-data-entry-errors, crm-data-migration, erp-data-migration
 ask: Lists nobody trusts?
 date: 2026-12-31
 art: tiles tag box dots mag list
+short: Freeze new entries, agree a naming pattern, join duplicates and block the rest. Give the list one owner.
 ---
 The store orders 500 bolts. There are already 800 on the shelf, listed under another name.
 

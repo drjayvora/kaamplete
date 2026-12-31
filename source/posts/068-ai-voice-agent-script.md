@@ -7,6 +7,7 @@ related: ivr-vs-ai-voice-agent, ai-voice-agent-for-appointments, ai-in-indian-la
 ask: Want help shaping the conversation?
 date: 2026-12-31
 art: flow mic list wave
+short: Open in under eight seconds, ask one thing at a time, offer two choices, repeat what matters and pass to a person after the third misunderstanding.
 ---
 On a page, a reader can skip ahead. On the phone, a listener has to wait for every word. That is why a script that looks fine in a document sounds unbearable on a call.
 

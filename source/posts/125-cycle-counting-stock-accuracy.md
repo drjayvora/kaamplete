@@ -7,6 +7,7 @@ related: abc-analysis-inventory, reorder-level-formula, barcodes-batch-and-trace
 ask: Screen says 40, shelf says 31?
 date: 2026-12-31
 art: loop list boxes clock
+short: Count about ten items a day without showing the expected number, and fix the cause of each large gap while it is fresh.
 ---
 Once a year, the store closes for two days. Everyone counts. By evening they are tired and write down what they think is there. The differences are corrected with one big entry, and the accountant sighs. By February the numbers are wrong again.
 

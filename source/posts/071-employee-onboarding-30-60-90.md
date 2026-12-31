@@ -7,6 +7,7 @@ related: how-to-write-an-sop, microlearning-for-busy-teams, training-needs-analy
 ask: Want onboarding that runs itself?
 date: 2026-12-31
 art: stairs per cal star
+short: Prepare desk and logins before day one, let people do real work in week one, and agree in writing what day 30, 60 and 90 look like.
 ---
 You spent two months finding this person. They arrive on Monday. The desk is not ready, their manager is travelling, and someone hands them a 90-page handbook "to go through".
 

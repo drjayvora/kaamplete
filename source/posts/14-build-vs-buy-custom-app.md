@@ -6,6 +6,7 @@ service: custom-apps
 related: when-spreadsheets-stop-working, erp-implementation-checklist, digital-transformation-roadmap
 ask: Not sure whether to build?
 alt: A ready-made block and a hand-shaped block fitting the same gap
+short: Buy what every company does the same way. Build only the part that wins you customers, ideally as a small app on top of a standard system.
 ---
 Someone selling ready-made software will tell you that building is slow and risky. Someone selling development will tell you that ready-made software will never fit. Both are describing something real, and both would like your money.
 

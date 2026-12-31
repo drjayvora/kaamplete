@@ -7,6 +7,7 @@ related: automation-roi-how-to-calculate, erp-cost-what-drives-it, digital-trans
 ask: Want a plan you can stop at any point?
 date: 2026-12-31
 art: stairs coin calc star
+short: Pay for the next proof, not the whole plan. Look, try, launch and spread, with rules for stopping written down before you start.
 ---
 There are two bad ways to pay for a digital project. One is to approve a large amount at the beginning and hope. The other is to approve nothing until every detail is certain, which it never is.
 

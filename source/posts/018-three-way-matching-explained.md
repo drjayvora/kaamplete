@@ -7,10 +7,22 @@ related: invoice-approval-automation, purchase-order-approval-workflow, duplicat
 ask: Paying bills on trust?
 date: 2026-12-31
 art: loop bill box doc
+short: Compare the order, the receipt and the bill line by line before you pay. Allow a small difference with a cap in rupees.
 ---
 You ordered 100 boxes of bolts at ₹240. The storekeeper counted 96. The bill says 100 boxes at ₹255. Nobody lied and nobody was careless, but if you pay that bill as it stands, you lose ₹2,460.
 
 Check the arithmetic. The bill asks for ₹25,500. What you owe is 96 boxes at the agreed ₹240, which is ₹23,040.
+
+::: sum What should you pay on this line?
+order | Ordered | 100
+got | Received | 96
+price | Agreed price, ₹ | 240
+billed | Quantity on the bill | 100
+bprice | Price on the bill, ₹ | 255
+= bill | The bill asks for | billed*bprice | ₹{0}
+= owe | You owe | min(order,got)*price | ₹{0}
+= diff | Ask about | bill-owe | ₹{0} | nothing, it is below what you owe
+:::
 
 Three-way matching is the habit that catches this. Before paying, you compare three records that come from three different people.
 

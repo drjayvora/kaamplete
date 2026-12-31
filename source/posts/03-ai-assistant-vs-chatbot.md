@@ -6,6 +6,7 @@ service: ai-assistants
 related: keeping-a-person-in-the-loop, helpdesk-vs-shared-inbox, what-281-firms-taught-me-about-ai
 ask: Wondering what an assistant could do for you?
 alt: A plain chat bubble beside a richer one connected to documents and a tick
+short: A chatbot follows paths written in advance. An assistant reads your documents, drafts an answer and can say when it is unsure, so it needs checking.
 ---
 You have met the chatbot. It pops up in the corner, offers four buttons, and when your problem is not one of the four it says it did not understand. It was built as a tree: if the customer says this, show that.
 

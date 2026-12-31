@@ -7,6 +7,7 @@ related: crm-do-you-need-one, sales-pipeline-stages, change-management-for-new-s
 ask: Paying for a CRM nobody fills in?
 date: 2026-12-31
 art: pair per lap
+short: It takes their time and gives nothing back. Delete half the fields, log calls by themselves and send a useful list each morning.
 ---
 Ask a sales manager what the CRM is for, and they will say "visibility". Ask a salesperson, and they will say "so the manager can check on me". They mean the same thing.
 

@@ -7,6 +7,7 @@ related: ai-hallucinations-explained, why-ai-pilots-fail, how-to-choose-an-ai-ve
 ask: Want proof before you rely on it?
 date: 2026-12-31
 art: fan list spark mag
+short: Write the right answers to fifty real cases first, then mark each reply right, close, wrong or harmful. Compare with your team, not with perfection.
 ---
 Someone tries an AI tool with three questions, gets three good answers and says it works. Someone else tries three, gets one silly answer and says it does not. Both are judging a book by one page.
 
@@ -41,7 +42,15 @@ Give the same fifty cases to the people who do the work now. They will not score
 
 ## Small numbers can fool you
 
-With fifty cases, a score of 90 per cent does not mean exactly 90. The true figure could reasonably be anywhere from about 78 to 97. So do not choose one tool over another because it scored 91 against 89. Look for big gaps and for harmful errors. If the decision is a costly one, use two hundred cases.
+With fifty cases, a score of 90 per cent does not mean exactly 90. The true figure could reasonably be anywhere from about 79 to 96. So do not choose one tool over another because it scored 91 against 89. Look for big gaps and for harmful errors. If the decision is a costly one, use two hundred cases.
+
+::: sum How far can you trust the score?
+n | Cases tested | 50
+right | Of these, right | 45
+= score | Score | right/n*100 | {0}%
+= lo | The true figure could be as low as | (right/n+1.9208/n-1.96*(right/n*(1-right/n)/n+0.9604/n**2)**0.5)/(1+3.8416/n)*100 | {0}%
+= hi | Or as high as | (right/n+1.9208/n+1.96*(right/n*(1-right/n)/n+0.9604/n**2)**0.5)/(1+3.8416/n)*100 | {0}%
+:::
 
 ## Keep the set and run it again
 

@@ -7,6 +7,7 @@ related: whatsapp-business-automation, customer-portal-features, first-response-
 ask: Answering the same question all day?
 date: 2026-12-31
 art: flow box truck bell
+short: Send a date when the order arrives, a time window when it leaves, and any bad news before the promised hour.
 ---
 If your company delivers things, look at last week's messages. Near the top there will be some form of "where is my order?"
 

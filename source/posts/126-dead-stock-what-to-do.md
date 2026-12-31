@@ -7,6 +7,7 @@ related: abc-analysis-inventory, reorder-level-formula, customer-segmentation-rf
 ask: Cash sleeping on your shelves?
 date: 2026-12-31
 art: split coin boxes
+short: Sort by date of last sale. Return it, use it, bundle it, find the one customer or sell it all at once. Next year it is worth less.
 ---
 Every store has a corner like this. Forty lamps in a colour that was modern for one summer. Spare parts for a machine that was sold in 2022. Everyone knows about it, and everyone says, "You never know."
 

@@ -7,6 +7,7 @@ related: ai-hallucinations-explained, how-to-write-prompts-for-work, ai-readines
 ask: Want to know where AI fits your work?
 date: 2026-12-31
 art: hero spark chat doc
+short: It predicts likely words, so it drafts and summarises well and is a poor judge of facts. Use it where checking is much faster than doing.
 ---
 Think of a very well-read assistant who joined this morning. They write quickly, know a little about everything, speak many languages and never get tired. They know nothing about your company, will not admit when they are guessing, and forget you when they go home.
 

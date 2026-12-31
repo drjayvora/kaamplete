@@ -7,6 +7,7 @@ related: ai-policy-for-employees, dpdp-act-checklist, how-to-choose-an-ai-vendor
 ask: Want AI set up safely?
 date: 2026-12-31
 art: hero lock spark db
+short: Often yes on a business plan with a contract, and no in a personal account. Mask names and numbers whenever the task does not need them.
 ---
 The honest answer is "sometimes", which is not much help at 5 pm with a contract open on your screen. So let us split it into three smaller questions: which tool, which plan, and which data?
 

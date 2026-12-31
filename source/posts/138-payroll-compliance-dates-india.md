@@ -7,6 +7,7 @@ related: hr-and-payroll-automation, full-and-final-settlement, expense-claims-pr
 ask: Payroll week always a scramble?
 date: 2026-12-31
 art: tiles cal coin list bell calc shield
+short: Pay wages and deposit salary TDS by the 7th, and pay PF and ESI by the 15th. Aim for two working days earlier.
 ---
 Payroll has two kinds of deadline: the one your people notice, and the ones the government notices. Miss the first and morale suffers. Miss the others and you pay interest or worse.
 
@@ -29,7 +30,18 @@ Then there are the quarterly salary TDS statements: 31 July, 31 October, 31 Janu
 
 **New forms.** The Income-tax Act, 2025 applies since April 2026, and forms have new numbers. The salary TDS statement, once 24Q, is now Form 138. Form 16 for employees has become Form 130. If your software still shows the old names for the current year, ask.
 
-**A higher PF ceiling.** The wage ceiling was reported to have gone up to ₹25,000 from 17 September 2026. Check who should now be covered.
+**A higher PF ceiling.** Since 17 September 2026 the wage ceiling is ₹25,000 and no longer ₹15,000. Everyone with PF wages up to ₹25,000 has to be enrolled, and they do not need to apply for it. People whose contribution was held at the old ceiling now contribute on their actual wages, up to the new one. Tell them before the payslip does, because their take-home pay falls a little.
+
+::: sum What does PF cost for one person?
+wage | PF wages a month, ₹ | 25000
+= base | Counted up to the ceiling | min(wage,25000) | ₹{0}
+= emp | From the employee, 12% | base*0.12 | ₹{0}
+= pen | From you, for pension, 8.33% | base*0.0833 | ₹{0}
+= pf | From you, for PF, 3.67% | base*0.0367 | ₹{0}
+= oth | Insurance and charges, 1% | base*0.01 | ₹{0}
+= all | You pay in all | base*0.13 | ₹{0}
+note: The usual rates. Some firms and older staff follow different ones, and small minimum charges apply.
+:::
 
 **A new idea of wages.** The four labour codes are in force since 21 November 2025. If allowances make up more than half of the total pay, the part above half counts as wages. This can change PF, gratuity and bonus, so look again at how your salaries are built.
 
@@ -56,5 +68,6 @@ Put your own dates two working days earlier: the 5th and the 13th. Portals are s
 And have a second person who can do it. Once a year they should run the payroll alone, while the first is on leave and not answering the phone. There is no better test, and it costs you nothing but a slightly nervous morning. More on this in [fixing the payroll scramble](b:hr-and-payroll-automation).
 
 ## Sources
+- [SGCMS, EPFO's answers on the ₹25,000 wage ceiling](https://www.sgcms.com/regulatory-updates/faqs-by-epfo-wage-ceiling-raised-to-25000/).
 - [HR Engage, statutory compliance calendar 2026-27](https://hrengage.ai/blog/statutory-compliance-calendar-2026-27), for due dates, rates and form names.
 - [Insights Precise, new labour codes explained](https://insightsprecise.com/blog/new-labour-codes-explained/).

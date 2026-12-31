@@ -7,6 +7,7 @@ related: how-to-write-prompts-for-work, weekly-review-meeting-agenda, is-it-safe
 ask: Actions vanishing after meetings?
 date: 2026-12-31
 art: flow mic doc list
+short: Ask only for decisions, actions with one owner and a date, and open questions. One person checks the list within the hour.
 ---
 AI note-takers are good now. They hear who said what, write a tidy summary and email it to everyone. And then nobody reads it, because it is a page and a half long and arrives with six others.
 

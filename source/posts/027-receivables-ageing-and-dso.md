@@ -7,6 +7,7 @@ related: payment-reminder-messages, cash-flow-forecast-13-weeks, credit-limits-f
 ask: Want to see overdue bills at a glance?
 date: 2026-12-31
 art: hub coin clock bill
+short: Ageing splits what customers owe by how late it is. DSO is the amount owed, divided by credit sales, times the days in the period.
 ---
 "Customers owe us ₹62 lakh" is not useful information. If it is all from last week, you are doing well. If a third of it is from last winter, you have a problem that will not fix itself.
 
@@ -33,9 +34,19 @@ Days sales outstanding tells you how long, on average, you wait for your money.
 
 DSO = amount owed ÷ credit sales in the period × days in the period.
 
-Say customers owe you ₹62 lakh, and your credit sales in the last 90 days were ₹1.2 crore. That gives 62 ÷ 120 × 90, or about 46 days. If your terms are 30 days, customers are taking about 16 days more than they agreed.
+Say customers owe you ₹62 lakh, and your credit sales in the last 90 days were ₹1.2 crore. That gives 62 ÷ 120 × 90, or about 47 days. If your terms are 30 days, customers are taking about 17 days more than they agreed.
 
 What is each day worth? Sales of ₹1.2 crore in 90 days is ₹1.33 lakh a day. Bringing DSO down by ten days would put about ₹13 lakh back in your account, once.
+
+::: sum Try your own DSO
+owed | Customers owe you, ₹ lakh | 62
+sales | Credit sales in the period, ₹ lakh | 120
+days | Days in the period | 90
+terms | Your payment terms, days | 30
+= dso | DSO | owed/sales*days | {0} days
+= late | Beyond your terms | dso-terms | {0} days | within your terms
+= ten | Ten days faster would free | sales/days*10 | ₹{1} lakh
+:::
 
 ## Where DSO misleads
 

@@ -7,6 +7,7 @@ related: vendor-onboarding-checklist, duplicate-payments-how-to-stop-them, msme-
 ask: Accounts team answering supplier calls?
 date: 2026-12-31
 art: split lap phone
+short: Show each supplier the payment date, or the reason a bill is stuck. In return, bills arrive with order numbers and fewer mistakes.
 ---
 Listen to the phone in your accounts department for one day. Many of the calls will be the same: "Sir, any update on our bill?" Someone looks it up, says "it is in process", and hangs up. Neither side has gained anything.
 

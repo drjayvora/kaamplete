@@ -7,6 +7,7 @@ related: why-salespeople-hate-the-crm, sales-pipeline-stages, why-leads-go-cold
 ask: Customers falling between the cracks?
 date: 2026-12-31
 art: split funnel dots
+short: One person with fifteen customers does not. Four or more of these signs, such as forgotten quotes and lost history, mean you do.
 ---
 A CRM is a shared memory of your customers: who they are, what was said, and what happens next. If one person sells to fifteen customers, their own memory does the job and is faster.
 

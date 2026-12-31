@@ -7,6 +7,7 @@ related: customer-segmentation-rfm, reorder-level-formula, whatsapp-business-aut
 ask: Running the shop from memory?
 date: 2026-12-31
 art: desk shop bar heart
+short: Scan every sale. The order list, bestsellers, slow items and useful customer messages all follow from it.
 ---
 You know that Mrs D'Souza likes the red rice and that the boy from number 14 always forgets the milk. No supermarket can do that. What they can do is know, each evening, which of their 8,000 products sold and which did not.
 

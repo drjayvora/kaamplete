@@ -7,6 +7,7 @@ related: mobile-app-vs-web-app, how-to-write-software-requirements, automation-f
 ask: Field reports arriving on Friday?
 date: 2026-12-31
 art: hub phone pin list cloud wrench
+short: Everything must open and save on the phone, show what is waiting and send itself later. Try a ready-made form app for a month first.
 ---
 An engineer finishes checking a lift in a basement. She fills in the report on her phone and presses "save". A small wheel turns, and turns. She goes upstairs, the app has started again, and the report is gone.
 

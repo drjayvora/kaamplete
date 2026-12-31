@@ -6,6 +6,7 @@ service: erp
 related: when-spreadsheets-stop-working, digital-transformation-roadmap, invoice-approval-automation
 ask: Planning a move to ERP?
 alt: Four building blocks labelled by icons joining into one larger cube
+short: Name one owner, clean your lists, keep standard settings and rehearse a real week. Go live when the stock is counted, not when the date arrives.
 ---
 ERP stands for enterprise resource planning, which tells you nothing. In plain words, it is one system where selling, buying, stock, production and accounts share the same information. Sell ten chairs and the stock, the reorder and the ledger all know.
 

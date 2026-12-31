@@ -7,6 +7,7 @@ related: elearning-portal-for-staff-training, scorm-explained, compliance-traini
 ask: Wondering what your team would use?
 date: 2026-12-31
 art: pair cap boxes
+short: An LMS links lessons, learners and records. You need one when you must prove who was trained, or people join every month.
 ---
 LMS stands for learning management system. Take away the grand name and it is three lists joined together: what there is to learn, who should learn it, and who has.
 
