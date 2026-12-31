@@ -454,8 +454,9 @@ footer .wrap{padding-block:64px 28px}
 .talk h1{font-size:clamp(32px,3.7vw,48px);line-height:1.06}
 .talk .chips{justify-content:flex-start;gap:8px;max-width:none;margin:22px 0}.talk .chips button{min-height:44px;padding:0 16px;border:0;background:var(--mist);color:var(--ink);font-size:16px}.talk .chips button:hover{background:#e8e8ed}.talk .chips [aria-pressed=true],.talk .chips [aria-pressed=true]:hover{background:var(--blue);color:#fff}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.talk label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}
-.talk input:not(.trap),.talk textarea{display:block;width:100%;min-height:48px;padding:11px 15px;border:1px solid #8e8e93;border-radius:13px;background:#fff;color:inherit;font:inherit;letter-spacing:inherit}.talk textarea{min-height:124px;resize:vertical}
+.talk label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}.talk label small{font-size:15px;font-weight:400;color:var(--soft)}.fld{margin-bottom:16px}.fld.top{margin-top:22px}
+.talk input:not(.trap),.talk textarea,.talk select{display:block;width:100%;min-height:48px;padding:11px 15px;border:1px solid #8e8e93;border-radius:13px;background:#fff;color:inherit;font:inherit;letter-spacing:inherit}.talk textarea{min-height:104px;resize:vertical}
+.talk select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230071e3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500'/%3E%3C/svg%3E") no-repeat right 16px center/13px}
 .send{display:flex;align-items:center;gap:18px;margin-top:20px}.send .btn{flex:none;min-height:50px;padding:0 28px}.send p{font-size:15px;line-height:1.35;color:#5d5d62}
 .talk aside{display:flex;flex-direction:column;padding:26px 26px 24px}
 .me{display:flex;align-items:center;gap:14px;margin-bottom:14px}.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%}.me p{font-size:16px;line-height:1.35;color:var(--soft)}.me b{font-size:18px;font-weight:600;color:var(--ink)}

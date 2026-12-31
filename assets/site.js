@@ -31,15 +31,18 @@ const fs=$$('.filters button');
 fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;$$('.posts li').forEach(l=>{l.hidden=!!c&&l.dataset.c!==c;l.classList.toggle('lead1',!c&&l.hasAttribute('data-lead'))})}));
 // contact form: writes the email, the visitor sends it
 const f=d.getElementById('write');
-if(f){const cs=$$('.chips button',f);cs.forEach(c=>c.addEventListener('click',()=>{const v=c.getAttribute('aria-pressed')!=='true';cs.forEach(x=>x.setAttribute('aria-pressed',v&&x===c))}));
+if(f){const ph=f.elements.phone,nm=f.elements.name;
+ // a name of only spaces, or a phone number that cannot be one, is caught before sending
+ const check=()=>{const n=ph.value.replace(/\D/g,'').length;ph.setCustomValidity(ph.value&&(n<8||n>15||/[^\d\s+().-]/.test(ph.value))?'Please enter a phone number with 8 to 15 digits.':'');nm.setCustomValidity(nm.value&&!nm.value.trim()?'Please enter your name.':'')};
+ f.addEventListener('input',check);
  const nt=location.hash.match(/^#note=(.+)/);if(nt)try{f.elements.message.value=decodeURIComponent(nt[1]).slice(0,600)}catch{}
- const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');
- f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=cs.find(x=>x.getAttribute('aria-pressed')==='true'),about=c?c.textContent:'General';
-  if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent(v.message+'\n\n'+v.name+'\n'+v.email);
+ const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');check();
+ f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]).filter(([,x])=>x)),about=v.about||'General';
+  if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent([v.message&&v.message+'\n',v.name,v.phone,v.email].filter(Boolean).join('\n'));
    return say('Your email app should now be open with the message written. If it is not, write to me directly at jayhvora@hotmail.com.')}
   btn.disabled=true;say('Sending');
-  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',about,...v,botcheck:!!v.botcheck})});
-   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();cs.forEach(x=>x.setAttribute('aria-pressed',false));say('Message sent. I will reply to your email.')}
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',...v,about,botcheck:!!v.botcheck})});
+   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();say('Message sent. I will get back to you.')}
   catch{say('That did not go through, and your message is still here. Try again, or write to jayhvora@hotmail.com.')}
   btn.disabled=false})}
 const cp=d.getElementById('copy');
