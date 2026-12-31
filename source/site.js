@@ -1,5 +1,23 @@
 {
 const d=document,$$=(s,r=d)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Google Analytics: nothing loads and no cookie is set until the visitor presses Allow
+const ga=d.documentElement.dataset.ga,mem={get:()=>{try{return localStorage.getItem('analytics')}catch{return null}},set:v=>{try{localStorage.setItem('analytics',v)}catch{}}};
+let live=false;
+const gtag=function(){window.dataLayer.push(arguments)},track=(n,p)=>{if(live)gtag('event',n,p)};
+const count=()=>{if(!ga||live)return;live=true;window['ga-disable-'+ga]=false;window.dataLayer=window.dataLayer||[];
+ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ gtag('js',new Date());
+ // the part after # can hold a note the visitor is about to send, so it is never passed on
+ gtag('config',ga,{page_location:location.origin+location.pathname+location.search,allow_google_signals:false,allow_ad_personalization_signals:false});
+ const s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ga;d.head.append(s)};
+const stop=()=>{live=false;window['ga-disable-'+ga]=true;d.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(c=>/^_ga/.test(c)).forEach(c=>[location.hostname,'.'+location.hostname].forEach(h=>d.cookie=`${c}=;path=/;domain=${h};max-age=0`))};
+const askGa=()=>{if(d.querySelector('.ck'))return;const b=d.createElement('section');b.className='ck';b.setAttribute('aria-label','Cookies');
+ b.innerHTML='<p>May I use Google Analytics cookies to see which pages help people? <a>Privacy</a></p><div><button type="button" data-v="no">No thanks</button><button type="button" data-v="yes">Allow</button></div>';
+ b.querySelector('a').href=d.querySelector('footer .base a').href;
+ b.addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;mem.set(v);b.remove();v==='yes'?count():stop()});d.body.append(b);return b};
+if(ga){const v=mem.get();v==='yes'?count():v||askGa();
+ d.getElementById('cookies')?.addEventListener('click',()=>{const b=askGa();b&&b.querySelector('button').focus()});
+ d.addEventListener('click',e=>{const h=e.target.closest?.('a')?.href||'';if(/^https:\/\/wa\.me/.test(h))track('contact_click',{method:'whatsapp'});else if(h.startsWith('mailto:'))track('contact_click',{method:'email'})})}
 // menu
 const burger=d.querySelector('.burger'),has=d.querySelector('.has'),drop=has.querySelector('button'),wide=matchMedia('(min-width:821px)');
 const menu=has.querySelector('.menu');
@@ -42,7 +60,7 @@ if(f){const ph=f.elements.phone,nm=f.elements.name;
    return say('Your email app should now be open with the message written. If it is not, write to me directly at jayhvora@hotmail.com.')}
   btn.disabled=true;say('Sending');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',...v,about,botcheck:!!v.botcheck})});
-   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();say('Message sent. I will get back to you.')}
+   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();say('Message sent. I will get back to you.');track('generate_lead',{method:'form',topic:about})}
   catch{say('That did not go through, and your message is still here. Try again, or write to jayhvora@hotmail.com.')}
   btn.disabled=false})}
 const cp=d.getElementById('copy');

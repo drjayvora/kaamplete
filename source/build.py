@@ -13,6 +13,8 @@ BASE='https://kaamplete.in/';ROOT='/'
 import urllib.parse
 WA='https://wa.me/919653212225?text='+urllib.parse.quote('Hi Dr Jay, I found you on the Kaamplete website. I would like to talk about automating some of our work.')
 FORM_KEY='154c8a79-7ee5-4ad3-af45-bece2090129f'  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
+GA='G-9SGNPKMT0F'  # Google Analytics 4 measurement ID. Loads only after the visitor allows it (site.js). Empty: no analytics, no question.
+INDEXNOW='7d1f4c0be29a4e5f9b63a8c2d5170e4b'  # public key that lets Bing and others accept page updates
 DAY=datetime.date(2026,12,30);MAIL='jayhvora@hotmail.com';LI='https://www.linkedin.com/in/jayhvora'
 e=html.escape
 import hashlib
@@ -66,7 +68,7 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
     lds=f'<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)}</script>' if g else ''
     fs=''.join(f'<li><a href="{R}services/{s[0]}/">{s[1]}</a></li>' for s in S)
     d=f'''<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN"{f' data-ga="{GA}"' if GA else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -113,7 +115,7 @@ def page(path,title,desc,body,cur='',crumbs=None,img='og.png',alt='Kaamplete: th
 <div>{LOGO}<p>Digital transformation and AI automation for companies, by Dr Jay Vora.</p></div>
 <div><h2>Services</h2><ul class="two">{fs}</ul></div>
 <div><h2>Kaamplete</h2><ul class="two"><li><a href="{R}about/">About</a></li><li><a href="{R}how-it-works/">How it works</a></li><li><a href="{R}industries/">Industries</a></li><li><a href="{R}calculator/">Savings calculator</a></li><li><a href="{R}blog/">Blog</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-<p class="base">Mumbai, India <a href="{R}privacy/">Privacy</a></p>
+<p class="base">Mumbai, India <a href="{R}privacy/">Privacy</a>{'<button type="button" id="cookies">Cookies</button>' if GA else ''}</p>
 </div></footer>
 <script src="{R}assets/site.js?v={VER}" defer></script>
 {f'<script src="{R}assets/{js}?v={VER}" defer></script>' if js else ''}
@@ -235,13 +237,15 @@ pv=f"""<div class="wrap ptop"><h1>Your details, in plain words.</h1><p>What this
 <h2>Who else handles it</h2><ul>
 <li><strong>Web3Forms</strong> delivers the contact form. It keeps a copy of each message, and may record your IP address, browser and the time. It uses servers in the United States. Copies are kept for up to three years, or less if I shorten that. <a href="https://docs.web3forms.com/getting-started/faq">Web3Forms explains this here</a>.</li>
 <li><strong>GitHub</strong> hosts this website and logs visitors’ IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub explains this here</a>.</li>
+<li><strong>Google Analytics</strong> runs only if you press Allow. It tells me which pages are read, roughly where visitors are, what device they use and how they found the site. It sets cookies that last up to two years and may process this outside India. I never send it your name, phone number, email address or message. <a href="https://support.google.com/analytics/answer/6004245">Google explains this here</a>.</li>
 <li><strong>Email providers.</strong> Your message reaches me through ordinary email services.</li>
 <li><strong>WhatsApp and LinkedIn</strong> follow their own privacy rules if you contact me there.</li></ul>
-<h2>What this site does not do</h2><p>It sets no cookies, runs no advertising and uses no visitor tracking. The savings calculator works inside your browser. Your numbers reach me only if you choose to send them.</p>
+<h2>Cookies and visitor counts</h2><p>No analytics or cookies run until you choose. If you press No thanks, nothing is counted, and the site works just the same. Your browser remembers your answer. To change it, use the Cookies button at the bottom of any page.</p>
+<h2>What this site does not do</h2><p>It runs no advertising. The savings calculator works inside your browser. Your numbers reach me only if you choose to send them.</p>
 <h2>How long I keep it</h2><p>For as long as we are talking or working together. After that I keep only what I need for business or legal records.</p>
 <h2>Your choices</h2><p>You can ask what I hold about you, have it corrected, withdraw your consent or have it deleted. Write to me, and I will act on it as soon as I can and within 90 days at most. If my answer does not settle it, Indian law lets you take a complaint to the Data Protection Board of India.</p>
 <h2>Changes</h2><p>If this page changes, the date at the top changes too.</p></div></div></section>"""
-page('privacy/','Privacy: what happens to your details | Kaamplete','What the Kaamplete website collects when you use the contact form, who handles it, how long it is kept and how to have it deleted.',pv,crumbs=[('Privacy','privacy/')])
+page('privacy/','Privacy: what happens to your details | Kaamplete','What the Kaamplete website collects, how the contact form and cookies work, who handles it, how long it is kept and how to have it deleted.',pv,crumbs=[('Privacy','privacy/')])
 # ---------- about
 abt=f'''<div class="wrap who"><div><h1>AI pays off when people use it.</h1><p>I’m <strong>Dr Jay Vora</strong>. I have transformed how work gets done across <strong>multiple MNCs</strong>, with a <strong>strong impact on both the top and bottom line</strong>. Now I do it for growing companies, directly.</p><a class="btn" href="{{R}}contact/">Talk to me</a></div>
 <img src="{{R}}jay-vora.jpg" width="720" height="900" alt="Dr Jay Vora, smiling, in a navy suit and light blue shirt"></div>
@@ -298,8 +302,10 @@ a=OUT/'assets';a.mkdir(exist_ok=True)
 (a/'site.css').write_text((H/'base.css').read_text()+(H/'extra.css').read_text())
 for f in('site.js','demo.js','calc.js','inter.woff2'):shutil.copy(H/f,a/f)
 urls=['','services/','industries/','how-it-works/','calculator/','privacy/']+[f"industries/{g['slug']}/" for g in IN]+[f'services/{x[0]}/' for x in S]+['about/','contact/','blog/']+[f'blog/{p["slug"]}/' for p in P]
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{DAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{PDAY if u=='privacy/' else DAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 (OUT/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Kaamplete blog</title><link>{BASE}blog/</link><description>Plain answers about automation, by Dr Jay Vora.</description><language>en-in</language>'+''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}blog/{p["slug"]}/</link><guid>{BASE}blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description><pubDate>{DAY:%a, %d %b %Y} 00:00:00 +0530</pubDate></item>' for p in rest)+'</channel></rss>\n')
+(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+(OUT/f'{INDEXNOW}.txt').write_text(INDEXNOW)
 (OUT/'.nojekyll').touch()
 
 print(len(P),'posts',[(p['slug'],p['words']) for p in P])

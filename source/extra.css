@@ -339,3 +339,11 @@ footer .base a,#sent a{text-decoration:underline}
 .js .play .stage.ink .now:not(svg,span){box-shadow:0 0 0 3px rgba(255,255,255,.5)}
 @media(min-width:1001px){.menu ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.wv i{animation:none!important}}
+
+/* cookie question */
+.ck{position:fixed;z-index:8;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:14px 24px;max-width:640px;margin:auto;padding:16px 16px 16px 22px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(0,40,90,.08),0 24px 60px -18px rgba(0,50,110,.4);font-size:15px;line-height:1.4}
+.ck p{flex:1;color:var(--ink)}.ck p a{text-decoration:underline}.ck div{display:flex;gap:8px;flex:none}
+.ck button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--pale);color:#0058b0}.ck button:hover{background:var(--sky)}
+footer .base button{margin-left:18px;padding:0;border:0;background:none;color:#56565b;line-height:32px;text-decoration:underline}
+@media(max-width:560px){.ck{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch;padding:16px}.ck div button{flex:1}}
+@media print{.ck{display:none}}

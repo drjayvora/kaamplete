@@ -12,4 +12,6 @@ Contact form: put a Web3Forms access key in `FORM_KEY` in `source/build.py` and 
 
 The site is served at https://kaamplete.in/ (`CNAME` file; DNS at Hostinger). Moving to another domain: change `CNAME` and `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
 
+Google Analytics: the measurement ID is `GA` in `source/build.py`. It loads only after a visitor presses Allow. The privacy page describes it, so change both together.
+
 The Inter font is served from this site under the SIL Open Font License (`source/inter-LICENSE.txt`).
