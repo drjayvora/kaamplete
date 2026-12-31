@@ -15,7 +15,7 @@ WA='https://wa.me/919653212225?text='+urllib.parse.quote('Hi Dr Jay, I found you
 FORM_KEY='154c8a79-7ee5-4ad3-af45-bece2090129f'  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
 GA='G-9SGNPKMT0F'  # Google Analytics 4 measurement ID. Loads only after the visitor allows it (site.js). Empty: no analytics, no question.
 INDEXNOW='7d1f4c0be29a4e5f9b63a8c2d5170e4b'  # public key that lets Bing and others accept page updates
-DAY=datetime.date(2026,12,30);MAIL='jayhvora@hotmail.com';LI='https://www.linkedin.com/in/jayhvora'
+DAY=datetime.date(2026,12,30);MAIL='jay@kaamplete.in';LI='https://www.linkedin.com/in/jayhvora'
 e=html.escape
 import hashlib
 VER=hashlib.md5(b''.join((H/f).read_bytes() for f in('base.css','extra.css','site.js','demo.js'))).hexdigest()[:8]

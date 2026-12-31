@@ -69,13 +69,13 @@ if(f){const ph=f.elements.phone,nm=f.elements.name;
  const nt=location.hash.match(/^#note=(.+)/);if(nt)try{f.elements.message.value=decodeURIComponent(nt[1]).slice(0,600)}catch{}
  const say=t=>d.getElementById('sent').textContent=t,btn=f.querySelector('.btn');check();
  f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]).filter(([,x])=>x)),about=v.about||'General';
-  if(!f.dataset.key){location.href='mailto:jayhvora@hotmail.com?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent([v.message&&v.message+'\n',v.name,v.phone,v.email].filter(Boolean).join('\n'));
-   return say('Your email app should now be open with the message written. If it is not, write to me directly at jayhvora@hotmail.com.')}
+  if(!f.dataset.key){location.href='mailto:jay@kaamplete.in?subject='+encodeURIComponent('Website enquiry: '+about)+'&body='+encodeURIComponent([v.message&&v.message+'\n',v.name,v.phone,v.email].filter(Boolean).join('\n'));
+   return say('Your email app should now be open with the message written. If it is not, write to me directly at jay@kaamplete.in.')}
   btn.disabled=true;say('Sending');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'Website enquiry: '+about,from_name:'Kaamplete website',...v,about,botcheck:!!v.botcheck})});
    const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();say('Message sent. I will get back to you.');track('generate_lead',{method:'form',topic:about})}
-  catch{say('That did not go through, and your message is still here. Try again, or write to jayhvora@hotmail.com.')}
+  catch{say('That did not go through, and your message is still here. Try again, or write to jay@kaamplete.in.')}
   btn.disabled=false})}
 const cp=d.getElementById('copy');
-cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jayhvora@hotmail.com');cp.textContent='Copied'}catch{cp.textContent='Select the address above to copy it'}});
+cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jay@kaamplete.in');cp.textContent='Copied'}catch{cp.textContent='Select the address above to copy it'}});
 }
