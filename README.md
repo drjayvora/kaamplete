@@ -10,6 +10,6 @@ Rebuild after a change: `pip install markdown && python3 source/build.py`
 
 Contact form: put a Web3Forms access key in `FORM_KEY` in `source/build.py` and rebuild. While it is empty, the form opens the visitor's email app.
 
-Moving to a new domain: change `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
+The site is served at https://kaamplete.in/ (`CNAME` file; DNS at Hostinger). Moving to another domain: change `CNAME` and `BASE` and `ROOT` at the top of `source/build.py`, rebuild, and set the domain in the repository's Pages settings.
 
 The Inter font is served from this site under the SIL Open Font License (`source/inter-LICENSE.txt`).

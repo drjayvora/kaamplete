@@ -9,7 +9,7 @@ import covers
 from pages import PG
 from industries import IN
 OUT=pathlib.Path(os.environ.get('OUT',H.parent))
-BASE='https://drjayvora.github.io/kaamplete/';ROOT='/kaamplete/'
+BASE='https://kaamplete.in/';ROOT='/'
 import urllib.parse
 WA='https://wa.me/919653212225?text='+urllib.parse.quote('Hi Dr Jay, I found you on the Kaamplete website. I would like to talk about automating some of our work.')
 FORM_KEY='154c8a79-7ee5-4ad3-af45-bece2090129f'  # Web3Forms access key (made to be public). Empty: the form opens the visitor's email app.
